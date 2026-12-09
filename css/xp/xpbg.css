@@ -133,3 +133,19 @@ html[data-bg="xp"] .sub,html[data-bg="xp"] .count,html[data-bg="xp"] footer smal
 html[data-xps="invierno"]:not([data-theme="dark"]) .sub,html[data-xps="invierno"]:not([data-theme="dark"]) .count,html[data-xps="invierno"]:not([data-theme="dark"]) footer small,html[data-xps="invierno"]:not([data-theme="dark"]) .empty,
 html[data-xps="navidad"]:not([data-theme="dark"]) .sub,html[data-xps="navidad"]:not([data-theme="dark"]) .count,html[data-xps="navidad"]:not([data-theme="dark"]) footer small,html[data-xps="navidad"]:not([data-theme="dark"]) .empty{
   color:#1b2a66;text-shadow:1px 1px 0 rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.7)}
+
+/* ---- homenaje a Charles «Chuck» O'Rear (autor de Bliss): margarita en la cresta + nota breve (homenaje.js) ---- */
+.xp-hom{position:fixed;left:var(--hx,70%);top:var(--hy,60%);z-index:4;width:34px;height:40px;margin:0 0 0 -17px;padding:0;border:0;background:none;
+  cursor:pointer;display:grid;place-items:center;opacity:.9;transition:opacity .2s}
+.xp-hom:hover,.xp-hom:focus-visible,.xp-hom[aria-expanded="true"]{opacity:1}
+.xp-hom:focus-visible{outline:2px solid #fff;outline-offset:1px;border-radius:6px}
+.xp-hom svg{width:20px;height:24px;filter:drop-shadow(1px 0 0 #4a3a7a) drop-shadow(-1px 0 0 #4a3a7a) drop-shadow(0 1px 0 #4a3a7a) drop-shadow(0 -1px 0 #4a3a7a);transform-origin:50% 100%;animation:xphom 5s ease-in-out infinite alternate}
+@keyframes xphom{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.xp-hom[hidden],.xp-hom-nota[hidden]{display:none}
+.xp-hom-nota{position:fixed;left:clamp(12px,calc(var(--hx,70%) - 140px),calc(100vw - 292px));top:calc(var(--hy,60%) + 44px);z-index:7400;width:min(280px,calc(100vw - 24px));
+  box-sizing:border-box;padding:10px 12px;background:#ffffe1;color:#1d1d1d;border:1px solid #000;border-radius:8px;box-shadow:3px 3px 6px rgba(0,0,0,.4);
+  font:13px/1.45 Tahoma,Verdana,"Segoe UI",sans-serif}
+.xp-hom-nota.arriba{top:auto;bottom:calc(100vh - var(--hy,60%) + 6px)}
+.xp-hom-nota b{display:block;margin-bottom:4px;font-size:13.5px}
+.xp-hom-nota p{margin:0 0 6px}.xp-hom-nota p:last-child{margin:0}
+@media (prefers-reduced-motion:reduce){.xp-hom svg{animation:none}}
