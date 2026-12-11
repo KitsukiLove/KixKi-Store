@@ -6,7 +6,9 @@
     "calidad": "node tools/calidad.mjs",
     "lint": "node tools/lint.mjs",
     "formato": "prettier --write \"js/**/*.js\" \"tools/*.mjs\"",
-    "sw": "node tools/bump-sw.mjs"
+    "sw": "node tools/bump-sw.mjs",
+    "sync": "node tools/sync.mjs",
+    "test:sync": "node tools/test-sync.mjs && node tools/test-actualizaciones.mjs"
   },
   "devDependencies": {
     "eslint": "^10.0.0",
