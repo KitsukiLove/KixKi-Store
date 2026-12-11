@@ -102,7 +102,7 @@ img{-webkit-user-drag:none}
 .btn.p,.xp-button.default{background-image:var(--xp-gloss)}
 .tag,.bdg span,.chip{background-image:var(--xp-gloss-s)}
 .btn:hover,.pick:hover,.tg:hover{filter:brightness(1.06)}
-.new{background-image:var(--xp-gloss)}
+.new,.upd{background-image:var(--xp-gloss)}
 
 /* el consejo de cada app y los avisos: globo amarillo de la bandeja */
 .toast,.kq-tb{background:#ffffe1;color:#2a1650;background-image:none}
