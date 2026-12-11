@@ -13,6 +13,7 @@ const TRADUCCIONES = {
   "Favoritas": "Favorites",
   "Novedades": "New",
   "Nueva": "New",
+  "Nueva actualización": "New update",
   "Tiendas.exe": "Stores.exe",
   "Tiendas open source": "Open-source stores",
   "Repositorios": "Repositories",
@@ -492,6 +493,15 @@ const ESTADOS = { "sí": "on", "no": "off" };
 const ETIQUETAS = { "Música": "Music", "Efectos": "Effects", "Logos pixel": "Pixel logos" };
 
 const PATRONES = [
+  [
+    /^Versión (.+) · publicada (hoy|ayer|hace (\d+) días)$/,
+    (m, v, c, n) =>
+      `Version ${v} · released ${c === "hoy" ? "today" : c === "ayer" ? "yesterday" : n + " days ago"}`,
+  ],
+  [
+    /^Actualizada (hoy|ayer|hace (\d+) días)$/,
+    (m, c, n) => `Updated ${c === "hoy" ? "today" : c === "ayer" ? "yesterday" : n + " days ago"}`,
+  ],
   [/^(\d+) apps?$/, (m, n) => `${n} app${Number(n) === 1 ? "" : "s"}`],
   [/^(\d+) packs?$/, (m, n) => `${n} pack${Number(n) === 1 ? "" : "s"}`],
   [
