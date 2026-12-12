@@ -48,6 +48,11 @@ for (const c of cat.categories)
     if (a.name === "Aurora Store") a.added = dias(0).slice(0, 10);
   }
 fs.writeFileSync(path.join(dir, "apps.json"), JSON.stringify(cat, null, 1));
+/* Komi Store: el último commit es de hace 150 días pero su release es de hace 3: la tarjeta debe mostrar la release */
+const komi = cat.categories.flatMap((c) => c.apps).find((a) => a.name === "Komi Store");
+const rk = komi.links.map((l) => l[1].match(/github\.com\/([^/]+)\/([^/?#]+)/)).find(Boolean);
+meta.repos[rk[1] + "/" + rk[2]] = { s: 1500, p: dias(150), a: false };
+fs.writeFileSync(path.join(dir, "data/meta.json"), JSON.stringify(meta));
 
 const t = await open({ mobile, dir, init: `localStorage.setItem("kixki-fav",'["Komi Store"]');` });
 const ev = (f, a) => t.pg.evaluate(f, a);
@@ -92,6 +97,18 @@ check(
 check(
   await ev(() => !!document.querySelector("#favs .upd")),
   "tarjeta de Komi Store dentro de Favoritas con etiqueta"
+);
+
+const gh = await ev(() => {
+  const a = [...document.querySelectorAll("#app .app")].find(
+    (x) => x.querySelector("h3").textContent === "Komi Store"
+  );
+  return (a.querySelector(".gh") || {}).textContent || "";
+});
+check(
+  /Última versión v2\.0\.0 \(hace 3 días\)/.test(gh) && !/hace 5 meses/.test(gh),
+  "la línea ★ muestra la fecha de la release, no la del último commit",
+  gh
 );
 
 /* inglés */
