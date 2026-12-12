@@ -8,7 +8,7 @@
 */
 
 import { metaApps } from "./datos.js";
-const slug = (s) =>
+export const slug = (s) =>
   s
     .toLowerCase()
     .normalize("NFD")

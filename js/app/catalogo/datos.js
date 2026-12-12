@@ -70,7 +70,10 @@ export async function iniciar() {
   } catch (e) {
     // Migración de favoritos antigua: si los datos están dañados se descartan.
   }
-  metaApps = Object.assign({ logos: {}, repos: {} }, await getJ("data/meta.json"));
+  metaApps = Object.assign(
+    { logos: {}, repos: {}, upd: {}, logoInfo: {} },
+    await getJ("data/meta.json")
+  );
   categorias = catalogoJson.categories.map((c) => ({
     id: c.id,
     e: c.e,
