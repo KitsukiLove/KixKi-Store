@@ -6,6 +6,7 @@
 import { borrar } from "../../core/store.js";
 import { $$ } from "../../core/util.js";
 import { metaApps } from "../catalogo/datos.js";
+import { slug } from "../catalogo/logos.js";
 import { appsOriginales } from "./base.js";
 
 /* --- estado desde GitHub (con caché de 1 día) --- */
@@ -23,15 +24,20 @@ const ago = (d) => {
 function ghShow(r, d) {
   const old = (Date.now() - Date.parse(d.p)) / 864e5 > 365,
     w = old || d.a;
-  const t =
-    `★ ${d.s >= 1e3 ? (d.s / 1e3).toFixed(1) + "k" : d.s} · Actualizada ${ago(d.p)}` +
-    (d.a ? " · Archivada" : old ? " · sin cambios en más de un año" : "");
+  const estrellas = `★ ${d.s >= 1e3 ? (d.s / 1e3).toFixed(1) + "k" : d.s}`;
+  const aviso = d.a ? " · Archivada" : old ? " · sin cambios en más de un año" : "";
   $$(`.app[data-repo="${r}"]`).forEach((a) => {
+    /* si se conoce la última versión estable (data/meta.json → upd) se muestra ESA fecha: un commit suelto no es una actualización */
+    const u = metaApps.upd[slug(a.querySelector("h3").textContent.trim())];
+    const cuando =
+      u && u.d
+        ? `Última versión ${String(u.v).slice(0, 18)} (${ago(u.d)})`
+        : `Actualizada ${ago(d.p)}`;
     const o = a.querySelector(".gh");
     if (o) o.remove();
     a.querySelector(".links").insertAdjacentHTML(
       "beforebegin",
-      `<div class="gh${w ? " old" : ""}">${w ? "⚠ " : ""}${t}</div>`
+      `<div class="gh${w ? " old" : ""}">${w ? "⚠ " : ""}${estrellas} · ${cuando}${aviso}</div>`
     );
   });
 }
