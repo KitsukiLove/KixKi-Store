@@ -2,6 +2,7 @@
   Extras del escritorio: sonido, novedades, dock, menú de ajustes, ejecutar, mascota, filtros, instalación y avisos.
 */
 
+import { iniciar as iniciar_actualizaciones } from "./extras/actualizaciones.js";
 import { iniciar as iniciar_avisomovil } from "./extras/aviso-movil.js";
 import { iniciar as iniciar_base } from "./extras/base.js";
 import { iniciar as iniciar_radio } from "./extras/boton-sonido.js";
@@ -36,5 +37,6 @@ export function iniciar() {
   iniciar_avisomovil();
   iniciar_instalar();
   iniciar_github();
+  iniciar_actualizaciones();
   iniciar_swreg();
 }
