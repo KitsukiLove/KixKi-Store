@@ -18,6 +18,7 @@ import "./modos/vallas.js";
 import "./modos/lluvia.js";
 import "./xp/xpbg.js";
 import "./modos/pxbg.js";
+import "./fiestas/anonuevo.js";
 import { cargaDiferida } from "./core/carga.js";
 
 /* Catálogo y escritorio: se arranca aquí, ya con todos los módulos de arriba cargados. */

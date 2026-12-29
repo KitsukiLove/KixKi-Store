@@ -5,6 +5,29 @@
 import { count, ST } from "./estado.js";
 import { LOGROS, definir } from "./lista.js";
 export function iniciar() {
+  /* — Año Nuevo (súper especial, oculto): lo marca js/fiestas/anonuevo.js — */
+  definir(
+    "anonuevo",
+    "trophy",
+    "e",
+    ["Aquí en Año Nuevo", "Here on New Year"],
+    ["Estuviste en la KixKi Store justo al empezar el año. ✨", "You were at KixKi Store right as the year began. ✨"],
+    () => {
+      try {
+        return !!localStorage.getItem("kixki-ny");
+      } catch (e) {
+        return false;
+      }
+    },
+    {
+      hid: 1,
+      big: 1,
+      k: [
+        "¡Recibimos el año juntos! Este logro es súper especial. 🥂🐑",
+        "We welcomed the year together! This achievement is super special. 🥂🐑",
+      ],
+    }
+  );
   /* — Explorar — */
   definir(
     "fold1",
