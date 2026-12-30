@@ -1,22 +1,19 @@
-/* KIXKI · Año Nuevo: escena de 1 minuto para la medianoche del 1 de enero (hora del dispositivo).
-   Si la página ya está abierta, empieza 11 s antes, hace la cuenta atrás en el ascensor y las puertas
+/* KIXKI · Año Nuevo: escena de 70 segundos para la medianoche del 1 de enero (hora del dispositivo).
+   Si la página ya está abierta, empieza 21 s antes, hace la cuenta atrás en el ascensor y las puertas
    se abren a las 00:00 en punto. Si alguien llega dentro del primer minuto, la ve sin cuenta atrás.
    Probar sin ganar el logro: añade ?anonuevo a la dirección, o KXNY.probar() en la consola. */
 import { FOTOGRAMAS, svg } from "../kixki/oveja/sprites.js";
 import { idioma } from "../core/util.js";
-import { pintar } from "./escena.js";
-import { CSS_ENTRADA, HTML_CAB, TRAJE_KX, LLEGADA, otraOveja, crearEntrada } from "./entrada.js";
+import { pintar, pixel } from "./escena.js";
+import { CSS_ENTRADA, HTML_CAB, LLEGADA, otraOveja, crearEntrada } from "./entrada.js";
+import { TRAJE_KX } from "./trajes.js";
+import { dialogos } from "./dialogos.js";
 import { crearSonido } from "./sonido.js";
 
 const KEY = "kixki-ny";
-const DURA = 60000;
-/* [desde, hasta, quién habla (0 Kixki · 1 Ovejita · 2 las dos), [es, en]] */
-const DIALOGOS = [
-  [13000, 19500, 0, ["Kixki: ¡Feliz Año Nuevo! 🥂 Qué bonito que estés aquí con nosotras.", "Kixki: Happy New Year! 🥂 How lovely that you're here with us."]],
-  [20000, 26500, 1, ["Ovejita: ¡Beee! ¡Feliz año! Me puse elegante solo para ti. 🎩", "Ovejita: Baaa! Happy New Year! I dressed up just for you. 🎩"]],
-  [27000, 33500, 0, ["Kixki: Brindo por ti y por todo lo que viene. 🐑✨", "Kixki: Here's to you and everything ahead. 🐑✨"]],
-  [34000, 40500, 2, ["Las dos: ¡Salud! Gracias por pasar este momento en la KixKi Store. 🎆", "Both: Cheers! Thanks for spending this moment at KixKi Store. 🎆"]],
-];
+const TITULO = 51000; /* salen los cohetes que forman el título */
+const VUELTA = 64500; /* todo regresa a la portada */
+const DURA = VUELTA + 6000;
 const COLORES = ["#ff6fae", "#ffd45e", "#7ee8fa", "#b79cff", "#8dffa8", "#ff8a5c"];
 const COPA = `<svg class="ny-copa" viewBox="0 0 5 8" shape-rendering="crispEdges"><path fill="#cfe8ff" d="M0 0h1v4H0zM4 0h1v4H4zM1 3h3v1H1zM2 4h1v3H2zM1 7h3v1H1z"/><path fill="#a3154a" d="M1 1h3v2H1z"/></svg>`;
 const CSS = `#ny{position:fixed;inset:0;z-index:2147483647;overflow:hidden;transition:opacity 1.2s}
@@ -26,11 +23,14 @@ const CSS = `#ny{position:fixed;inset:0;z-index:2147483647;overflow:hidden;trans
 #ny .ny-kx .ny-copa{position:absolute;right:-30px;bottom:6px;width:26px;height:42px}
 #ny .ny-ov svg.ny-copa{inset:auto;right:-20px;bottom:6px;width:22px;height:35px}
 #ny .ny-conf{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-#ny .ny-bub{position:absolute;left:8px;bottom:180px;width:min(320px,calc(100% - 16px));box-sizing:border-box;padding:12px 14px;background:#fffaf0;color:#2b1a5e;border:3px solid #2b1a5e;box-shadow:5px 5px 0 #0006;font:19px/1.25 'Pixelify Sans',monospace;transition:opacity .5s}
+#ny .ny-gesto .ny-ov{transform:translateX(20px)}#ny .ny-gesto .ny-ov .ny-copa{visibility:hidden}
+#ny .ny-manos b{position:absolute;translate:-50% 0;color:#ffd45e;font:52px/1 'Jersey 10',monospace;text-shadow:3px 3px 0 #7a1f5c,0 0 10px #150c33}
+#ny .ny-sonar{position:absolute;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));z-index:4;padding:8px 14px;background:#ffd45e;color:#2b1a5e;border:2px solid #fff;font:16px 'Pixelify Sans',monospace;cursor:pointer}
+#ny .ny-bub{position:absolute;z-index:3;left:8px;bottom:180px;width:min(320px,calc(100% - 16px));box-sizing:border-box;padding:12px 14px;background:#fffaf0;color:#2b1a5e;border:3px solid #2b1a5e;box-shadow:5px 5px 0 #0006;font:19px/1.25 'Pixelify Sans',monospace;transition:opacity .5s}
 #ny .ny-bub::after{content:"";position:absolute;top:100%;left:var(--cola,50%);margin-left:-9px;border:9px solid transparent;border-top-color:#2b1a5e}
 #ny .ny-feliz{position:absolute;left:0;right:0;text-align:center;color:#ffd45e;font:clamp(40px,9vw,88px)/1 'Jersey 10',monospace;text-shadow:4px 4px 0 #7a1f5c,0 0 18px #150c33,0 0 30px #150c33;opacity:0;scale:.6;transition:opacity .5s,scale .5s cubic-bezier(.3,1.8,.5,1)}
 #ny .ny-feliz.ya{opacity:1;scale:1}
-#ny .ny-saltar{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));z-index:2;padding:8px 14px;background:#150c33cc;color:#fffaf0;border:2px solid #fffaf088;font:16px 'Pixelify Sans',monospace;cursor:pointer}
+#ny .ny-saltar{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));z-index:4;padding:8px 14px;background:#150c33cc;color:#fffaf0;border:2px solid #fffaf088;font:16px 'Pixelify Sans',monospace;cursor:pointer}
 #ny .ny-saltar:focus-visible{outline:3px solid #ffd45e}
 #ny .ny-vive{animation:ny-respira 2.4s steps(2,jump-none) infinite}
 #ny .ny-habla{animation:ny-brinco .55s ease-in-out infinite}
@@ -67,7 +67,7 @@ function mostrar(real, faltan) {
   d.tabIndex = -1;
   d.setAttribute("role", "dialog");
   d.setAttribute("aria-label", en ? "Happy New Year" : "Feliz Año Nuevo");
-  d.innerHTML = `<canvas></canvas><canvas class="ny-fx"></canvas><canvas></canvas><canvas></canvas><canvas></canvas>${HTML_CAB}<div class="ny-duo"><div class="ny-kx">${svg(FOTOGRAMAS.happy, "happy")}${svg(FOTOGRAMAS.idle, "idle")}${TRAJE_KX}${COPA}</div>${otraOveja(COPA)}</div><canvas class="ny-conf"></canvas><b class="ny-feliz"></b><div class="ny-bub" style="opacity:0" aria-live="polite"></div><button type="button" class="ny-saltar">${en ? "Skip ✕" : "Saltar ✕"}</button><i class="ny-puerta" hidden></i><i class="ny-puerta d" hidden></i>`;
+  d.innerHTML = `<canvas></canvas><canvas class="ny-fx"></canvas><canvas></canvas><canvas></canvas><canvas></canvas><canvas></canvas>${HTML_CAB}<div class="ny-duo"><div class="ny-kx">${svg(FOTOGRAMAS.happy, "happy")}${svg(FOTOGRAMAS.idle, "idle")}${TRAJE_KX}${COPA}</div>${otraOveja(COPA)}</div><canvas class="ny-conf"></canvas><b class="ny-feliz"></b><div class="ny-manos" hidden><b>6</b><b>7</b></div><button type="button" class="ny-sonar" hidden>${en ? "🔊 Turn sound on" : "🔊 Activar sonido"}</button><div class="ny-bub" style="opacity:0" aria-live="polite"></div><button type="button" class="ny-saltar">${en ? "Skip ✕" : "Saltar ✕"}</button><i class="ny-puerta" hidden></i><i class="ny-puerta d" hidden></i>`;
   /* todo lo demás queda desactivado */
   const otros = [...document.body.children].filter((n) => !n.inert);
   otros.forEach((n) => (n.inert = true));
@@ -78,7 +78,7 @@ function mostrar(real, faltan) {
   d.focus();
   d.classList.add("on");
 
-  const [cielo, fx, lejos, medio, frente] = d.querySelectorAll("canvas");
+  const [cielo, fx, lejos, medio, vivo, frente] = d.querySelectorAll("canvas");
   const f = fx.getContext("2d");
   const bub = d.querySelector(".ny-bub");
   const hoy = new Date();
@@ -86,7 +86,8 @@ function mostrar(real, faltan) {
   const calma = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cuenta = faltan !== null;
   const t0 = cuenta ? Math.max(0, LLEGADA - faltan) : 0;
-  const entrada = crearEntrada(d, anio, { cuenta, calma });
+  const entrada = crearEntrada(d, anio, { cuenta, calma, vuelta: VUELTA });
+  const lineas = dialogos(anio, cuenta);
   const sonido = crearSonido();
   const wm = document.querySelector("h1 .wm");
   const conf = d.querySelector(".ny-conf");
@@ -99,25 +100,30 @@ function mostrar(real, faltan) {
   if (real) intentado = anio;
   let W, H, raf, letras = null, cohetes = [], chispas = [], papeles = [];
   let ultimoTic = 0, llego = false, brindo = false, wmOpacidad = null;
+  let animar = null, ultimaVida = -1000, antes = performance.now();
+  const manos = d.querySelector(".ny-manos");
+  const sonar = d.querySelector(".ny-sonar");
+  sonar.hidden = !sonido.bloqueado();
 
   function fondo() {
     W = fx.width = conf.width = innerWidth;
     H = fx.height = conf.height = innerHeight;
-    pintar([cielo, lejos, medio, frente], W, H);
+    d.style.setProperty("--u", `${pixel()}px`); /* el píxel de las ovejas, también para el CSS */
+    animar = pintar([cielo, lejos, medio, vivo, frente], W, H);
+    ultimaVida = -1000;
   }
 
   const azar = (a, z) => a + Math.random() * (z - a);
-  function explotar(x, y, color) {
-    const halo = f.createRadialGradient(x, y, 0, x, y, 130);
-    halo.addColorStop(0, color + "44");
-    halo.addColorStop(1, color + "00");
-    f.fillStyle = halo;
-    f.fillRect(x - 130, y - 130, 260, 260);
-    sonido.pum();
+  /* lado para el sonido: -1 izquierda … 1 derecha */
+  const lado = (x) => (x / W) * 2 - 1;
+  const punto = Math.round((pixel() * 2) / 3); /* píxel de los fuegos, igual que el de la ciudad */
+  const rejilla = (v) => Math.round(v / punto) * punto;
+  function explotar(x, y, color, lejos = 0, mudo = false) {
+    if (!mudo) sonido.estallar(lado(x), lejos);
     for (let i = 0; i < 70; i++) {
       const a = Math.random() * 6.283;
-      const v = azar(0.5, 4);
-      chispas.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: azar(50, 90), color });
+      const v = azar(0.5, 4) * (1 - lejos * 0.5);
+      chispas.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: azar(50, 90), color, lado: lejos > 0.5 ? punto / 2 : punto });
     }
   }
 
@@ -162,12 +168,12 @@ function mostrar(real, faltan) {
   function titulo(t) {
     letras = letras || armarTitulo();
     const S = Math.min(W * 0.9 / 54, (H * 0.32) / 28, 600 / 54);
-    const x0 = (W - 54 * S) / 2, y0 = H * 0.06;
-    const vuelta = suave((t - 54000) / 4000);
+    const x0 = (W - 54 * S) / 2, y0 = H * 0.06 + pixel() * 5; /* bajo la guirnalda */
+    const vuelta = suave((t - VUELTA) / 4000);
     const r = vuelta ? wm?.getBoundingClientRect() : null;
     const hay = r && r.width && r.bottom > 0 && r.top < H;
     letras.forEach((L, i) => {
-      const sale = 41000 + i * 650;
+      const sale = TITULO + i * 650;
       if (t < sale) return;
       const cx = x0 + L.ux * S, cy = y0 + L.uy * S;
       const sube = (t - sale) / 900;
@@ -217,26 +223,40 @@ function mostrar(real, faltan) {
     bub.style.setProperty("--cola", `${x - izq}px`);
   }
 
-  function actuar(t, dl) {
+  function actuar(t, dl, dt) {
     const quien = dl ? dl[2] : -1;
-    const terraza = t > 13800 && t < 54000;
+    const terraza = t > LLEGADA + 2600 && t < VUELTA;
     ovejas.forEach((o, i) => {
-      const habla = terraza && (quien === i || quien === 2);
-      o.classList.toggle("ny-habla", habla);
+      const habla = quien === i || quien === 2;
+      o.classList.toggle("ny-habla", terraza && habla);
       o.classList.toggle("ny-vive", terraza && !habla);
     });
     /* la boca de Kixki se mueve mientras habla */
     const cierra = (quien === 0 || quien === 2) && Math.floor(t / 220) % 2;
     kxFeliz.style.display = cierra ? "none" : "";
     kxCallada.style.display = cierra ? "" : "none";
-    duo.classList.toggle("ny-brindis", t > 34300 && t < 40500);
-    if (!brindo && t > 34750 && t < 40500) {
+
+    /* ¡six seven!: Ovejita sube y baja el 6 y el 7 como si fueran sus manitas */
+    const seis = t > 11600 && t < 14800;
+    manos.hidden = !seis;
+    duo.classList.toggle("ny-gesto", seis); /* suelta la copa: necesita las dos manos */
+    if (seis) {
+      const c = ovejas[1].getBoundingClientRect();
+      const sube = calma ? 0 : Math.sin(t / 110) * 18;
+      [...manos.children].forEach((n, i) => {
+        n.style.left = `${i ? c.right + 16 : c.left - 16}px`;
+        n.style.top = `${c.top + c.height * 0.25 + (i ? sube : -sube)}px`;
+      });
+    }
+
+    duo.classList.toggle("ny-brindis", t > 46300 && t < 50800);
+    if (!brindo && t > 46750 && t < 50800) {
       brindo = true;
       sonido.clink();
       window.KXS?.baa?.();
       const a = ovejas[0].querySelector(".ny-copa").getBoundingClientRect();
       const b = ovejas[1].querySelector(".ny-copa").getBoundingClientRect();
-      explotar((a.left + b.right) / 2, a.top, "#ffd45e");
+      explotar((a.left + b.right) / 2, a.top, "#ffd45e", 0, true);
       if (!calma)
         papeles = Array.from({ length: 110 }, (_, i) => ({
           x: azar(0, W), y: azar(-H * 0.8, -10), v: azar(1, 2.6), f: azar(0, 6.283),
@@ -245,8 +265,8 @@ function mostrar(real, faltan) {
     }
     k.clearRect(0, 0, W, H);
     papeles = papeles.filter((p) => {
-      p.y += p.v;
-      p.f += 0.09;
+      p.y += p.v * dt;
+      p.f += 0.09 * dt;
       k.fillStyle = p.color;
       k.fillRect(p.x + Math.sin(p.f) * 14, p.y, 7, Math.abs(Math.cos(p.f)) * 7 + 2);
       return p.y < H;
@@ -257,14 +277,16 @@ function mostrar(real, faltan) {
   let proximo = 0;
   function cuadro(ahora) {
     const t = ahora - ini;
+    /* pasos según el reloj: igual de rápido en pantallas de 60 o de 120 Hz */
+    const dt = Math.min(3, Math.max(0, (ahora - antes) / 16.667));
+    antes = ahora;
     f.globalCompositeOperation = "destination-out";
-    f.fillStyle = "rgba(0,0,0,.22)";
+    f.fillStyle = `rgba(0,0,0,${1 - 0.78 ** dt})`;
     f.fillRect(0, 0, W, H);
     f.globalCompositeOperation = "source-over";
-    const final = t > 40000;
     entrada.cuadro(t);
     const quedan = Math.ceil((LLEGADA - t) / 1000);
-    if (cuenta && t > 5400 && quedan > 0 && quedan !== ultimoTic) {
+    if (cuenta && quedan > 0 && quedan <= 5 && quedan !== ultimoTic) {
       ultimoTic = quedan;
       sonido.tic();
     }
@@ -279,51 +301,68 @@ function mostrar(real, faltan) {
           /* sin almacenamiento */
         }
     }
-    [cielo, fx, lejos, medio, frente].forEach((capa) => (capa.hidden = t < 11100));
-    const llega = suave((t - 11100) / 2600);
+    const capas = [cielo, lejos, medio, vivo, frente];
+    [...capas, fx].forEach((capa) => (capa.hidden = t < LLEGADA - 100));
+    /* las luces vivas van a saltitos (8 por segundo), como en un juego */
+    if (t >= LLEGADA - 100 && t - ultimaVida > (calma ? 1e9 : 120)) {
+      ultimaVida = t;
+      animar(t);
+    }
+    const llega = suave((t - LLEGADA + 100) / 2600);
     if (!calma)
-      [cielo, lejos, medio, frente].forEach((capa, i) => {
+      capas.forEach((capa, i) => {
         const falta = 1 - llega;
-        capa.style.transform = `translate(${Math.sin(t / 4000) * [2, 6, 11, 17][i]}px, ${falta * [2, 5, 8, 7][i]}%) scale(${1 + falta * [0.05, 0.12, 0.25, 0.15][i]})`;
+        capa.style.transform = `translate(${Math.sin(t / 4000) * [2, 6, 11, 11, 17][i]}px, ${falta * [2, 5, 8, 8, 7][i]}%) scale(${1 + falta * [0.05, 0.12, 0.25, 0.25, 0.15][i]})`;
       });
     /* el título real se esconde hasta que los puntos aterrizan encima (sin doble imagen) */
-    if (wm && t > 53000 && t < 57900 && wmOpacidad === null) {
+    if (wm && t > VUELTA - 1000 && t < VUELTA + 3900 && wmOpacidad === null) {
       wmOpacidad = wm.style.opacity;
       wm.style.opacity = "0";
     }
-    if (wm && t >= 57900 && wmOpacidad !== null) wm.style.opacity = wmOpacidad;
-    feliz.classList.toggle("ya", t > 48500 && t < 54000);
-    if (t > 54000) d.classList.add("fin");
-    if (t > 58600) d.classList.remove("on");
-    if (ahora > proximo && t > 11500 && t < 52000) {
-      cohetes.push({ x: azar(W * 0.08, W * 0.92), y: H * 0.7, tope: azar(H * (final ? 0.05 : 0.1), H * (final ? 0.15 : 0.42)), color: COLORES[(Math.random() * 6) | 0] });
-      proximo = ahora + (calma || final ? 1600 : azar(250, 750));
+    if (wm && t >= VUELTA + 3900 && wmOpacidad !== null) wm.style.opacity = wmOpacidad;
+    feliz.classList.toggle("ya", t > TITULO + 7500 && t < VUELTA);
+    if (t > VUELTA) d.classList.add("fin");
+    if (t > VUELTA + 4600) d.classList.remove("on");
+    const final = t > TITULO - 1000;
+    if (ahora > proximo && t > LLEGADA + 300 && t < VUELTA - 2000) {
+      const c = {
+        x: azar(W * 0.08, W * 0.92),
+        y: H * 0.7,
+        tope: azar(H * (final ? 0.05 : 0.1), H * (final ? 0.15 : 0.42)),
+        color: COLORES[(Math.random() * 6) | 0],
+        lejos: Math.random() ** 1.5,
+      };
+      cohetes.push(c);
+      sonido.subir(lado(c.x), (c.y - c.tope) / (7 * 60), c.lejos);
+      proximo = ahora + (calma || final ? 1600 : azar(450, 1100));
     }
     cohetes = cohetes.filter((c) => {
-      c.y -= 7;
+      c.y -= 7 * dt;
       f.fillStyle = c.color;
-      f.fillRect(c.x, c.y, 3, 8);
+      f.fillRect(rejilla(c.x), rejilla(c.y), punto, punto * 2);
       if (c.y > c.tope) return true;
-      explotar(c.x, c.y, c.color);
+      explotar(c.x, c.y, c.color, c.lejos);
       return false;
     });
-    chispas = chispas.filter((s) => {
-      s.x += s.vx;
-      s.y += s.vy;
-      s.vx *= 0.97;
-      s.vy = s.vy * 0.97 + 0.04;
-      f.fillStyle = s.color;
-      f.fillRect(s.x, s.y, 3, 3);
-      return --s.t > 0;
+    chispas = chispas.filter((p) => {
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.vx *= 0.97 ** dt;
+      p.vy = p.vy * 0.97 ** dt + 0.04 * dt;
+      f.fillStyle = p.color;
+      f.fillRect(rejilla(p.x), rejilla(p.y), p.lado, p.lado);
+      p.t -= dt;
+      return p.t > 0;
     });
-    if (t > 41000) titulo(t);
-    const dl = DIALOGOS.find(([a, z]) => t >= a && t < z);
+    if (t > TITULO) titulo(t);
+    const dl = lineas.find(([a, z]) => t >= a && t < z);
     if (dl) {
       if (bub.textContent !== dl[3][en]) bub.textContent = dl[3][en];
       colocar(dl[2]);
     }
     bub.style.opacity = dl ? 1 : 0;
-    actuar(t, dl);
+    if (!sonar.hidden && !sonido.bloqueado()) sonar.hidden = true;
+    actuar(t, dl, dt);
     raf = requestAnimationFrame(cuadro);
   }
 
@@ -358,6 +397,10 @@ function mostrar(real, faltan) {
     if (e.key === "Escape") cerrar();
   };
   d.querySelector(".ny-saltar").addEventListener("click", cerrar);
+  /* cualquier toque en la escena despierta el audio */
+  d.addEventListener("click", () => {
+    if (abierto) sonido.despertar();
+  });
   addEventListener("resize", ajustar);
   addEventListener("keydown", tecla, true);
   const fin = setTimeout(cerrar, DURA - t0);

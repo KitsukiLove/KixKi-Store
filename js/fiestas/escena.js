@@ -1,154 +1,297 @@
-/* Decorado 2.5D de Año Nuevo: cielo, ciudad lejana, ciudad con río y balcón. Cada capa es un lienzo. */
+/* Decorado de Año Nuevo en píxeles: cielo, montañas, ciudad con río y puente, luces vivas y terraza.
+   Mismo lenguaje que Kixki y Ovejita: píxeles grandes, colores planos y contornos oscuros; sin
+   degradados ni transparencias. La terraza usa EXACTAMENTE el tamaño de píxel de las ovejas y la
+   ciudad uno algo menor, para que se vea lejos. */
 const R = Math.random;
-const grad = (g, x0, y0, x1, y1, ...c) => {
-  const l = g.createLinearGradient(x0, y0, x1, y1);
-  c.forEach((v, i) => l.addColorStop(i / (c.length - 1), v));
-  return l;
-};
-const cara = (g, color, ...p) => {
+const entre = (a, b) => a + R() * (b - a);
+const azar = (lista) => lista[(R() * lista.length) | 0];
+const LUCES = ["#ffd45e", "#ffd45e", "#ffd45e", "#7ee8fa", "#ff8fc7"];
+const TINTA = "#160f38";
+
+/* lo que mide en pantalla un píxel de las ovejas (en escritorio van escaladas ×1.5) */
+export const pixel = () => (matchMedia("(min-width:900px) and (min-height:560px)").matches ? 9 : 6);
+
+export const caja = (g, color, x, y, w, h) => {
   g.fillStyle = color;
-  g.beginPath();
-  p.forEach(([x, y]) => g.lineTo(x, y));
-  g.fill();
+  g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
 };
-const luz = (g, x, y, r, color) => {
-  const l = g.createRadialGradient(x, y, 0, x, y, r);
-  l.addColorStop(0, color);
-  l.addColorStop(1, "#0000");
-  g.fillStyle = l;
-  g.fillRect(x - r, y - r, r * 2, r * 2);
-};
-
-const mezcla = (a, b, k) => `rgb(${a.map((v, i) => (v + (b[i] - v) * k) | 0)})`;
-const BRUMA = [132, 78, 140];
-const linea = (g, color, ancho, ...p) => {
-  g.strokeStyle = color;
-  g.lineWidth = ancho;
-  g.beginPath();
-  p.forEach(([x, y]) => g.lineTo(x, y));
-  g.stroke();
-};
-
-/* ciudad vista desde arriba: cajas 3D proyectadas, de lejos a cerca */
-function ciudad(g, W, H, hy) {
-  const F = H * 0.9, C = 60;
-  const P = (x, y, z) => [W / 2 + (F * x) / z, hy + (F * (C - y)) / z];
-  const suelo = hy + (F * C) / 1800;
-  g.fillStyle = grad(g, 0, suelo, 0, H, "#6b3f78", "#1a1240", "#080620");
-  g.fillRect(-20, suelo, W + 40, H - suelo);
-  const calle = (x) => Math.abs((((x + 22) % 110) + 110) % 110 - 55) < 11;
-  /* avenidas con faros y luces traseras */
-  for (let x = -1463; x < 1500; x += 110) {
-    linea(g, "#ffb45e55", 5, P(x, 0, 1800), P(x, 0, 90));
-    for (let z = 100; z < 1500; z *= 1.045)
-      for (const [dx, col] of [[-4, "#fff3c4"], [4, "#ff5d6e"]])
-        if (R() < 0.6) linea(g, col, Math.min(3, 500 / z), P(x + dx, 0, z), P(x + dx, 0, z * 1.015));
-  }
-  const rio = [330, 440];
-  let puente = false, torre = false;
-  const caja = (x, z, w, d, h, luces) => {
-    const k = Math.min(1, z / 1700);
-    const lx = x > 0 ? x : x + w;
-    cara(g, mezcla([22, 15, 54], BRUMA, k), P(lx, h, z), P(lx, h, z + d), P(lx, 0, z + d), P(lx, 0, z));
-    cara(g, mezcla([104, 82, 168], BRUMA, k), P(x, h, z), P(x + w, h, z), P(x + w, h, z + d), P(x, h, z + d));
-    const [a, t] = P(x, h, z), [b, base] = P(x + w, 0, z);
-    g.fillStyle = mezcla([44, 29, 92], BRUMA, k);
-    g.fillRect(a, t, b - a, base - t);
-    linea(g, "#c9b6ff55", 1, [a, t], [b, t]);
-    const paso = z < 260 ? 7 : 5, tam = Math.max(1.2, Math.min(3.5, 420 / z));
-    for (let i = a + 2; i < b - tam; i += paso)
-      for (let j = t + 3; j < Math.min(base - 2, H); j += paso)
-        if (R() < luces) {
-          g.fillStyle = R() < 0.75 ? "#ffd98a" : R() < 0.5 ? "#9fe8ff" : "#ff9ec8";
-          g.fillRect(i, j, tam, tam);
-        }
-  };
-  for (let z = 1700; z > 95; z *= 0.925) {
-    if (!torre && z < 560) {
-      torre = true;
-      const x = -70;
-      caja(x, z, 26, 24, 75, 0.5);
-      caja(x + 5, z + 4, 16, 16, 100, 0.55);
-      linea(g, "#e9ddff", 2, P(x + 13, 100, z + 4), P(x + 13, 128, z + 4));
-      luz(g, ...P(x + 13, 128, z + 4), 14, "#ff5d8f");
-    }
-    if (z < rio[1] && z > rio[0]) {
-      if (!puente) {
-        puente = true;
-        const [, y0] = P(0, 0, rio[1]), [, y1] = P(0, 0, rio[0]);
-        g.fillStyle = grad(g, 0, y0, 0, y1, "#8a5aa0", "#17245a");
-        g.fillRect(-20, y0, W + 40, y1 - y0);
-        for (let i = 0; i < W / 3; i++) {
-          g.fillStyle = ["#ffd98a88", "#ff9ec866", "#9fe8ff66"][i % 3];
-          g.fillRect(R() * W, y0 + R() * (y1 - y0), 2 + R() * 10, 1.5);
-        }
-        const x = 40;
-        cara(g, "#1b1145", P(x, 6, rio[1]), P(x + 16, 6, rio[1]), P(x + 16, 6, rio[0]), P(x, 6, rio[0]));
-        for (const lado of [x, x + 16])
-          for (let q = rio[0]; q <= rio[1]; q += 9) luz(g, ...P(lado, 8, q), 5, "#ffd45e");
-      }
-      continue;
-    }
-    const medio = ((W / 2 + 40) * z) / F;
-    for (let x = -Math.ceil(medio / 22) * 22; x < medio; x += 22) {
-      if (calle(x + 8) || R() < 0.08) continue;
-      const alto = R() < 0.05 && z > 220 ? 50 + R() * 30 : 5 + R() * R() * (z < 200 ? 24 : 36);
-      caja(x, z, 11 + R() * 6, z * 0.045, alto, 0.12 + R() * 0.3);
-    }
-  }
+/* lienzo de «celdas» que se agranda en múltiplos exactos: cada celda mide u píxeles en pantalla */
+export function lienzo(cv, W, H, u) {
+  cv.width = Math.ceil(W / u);
+  cv.height = Math.ceil(H / u);
+  cv.style.width = `${cv.width * u}px`;
+  cv.style.height = `${cv.height * u}px`;
+  cv.style.imageRendering = "pixelated";
+  return cv.getContext("2d");
 }
-
-/* terraza en lo alto de nuestra torre: suelo, fachada que cae, barandal de cristal y luces */
-function balcon(g, W, H) {
-  const riel = H * 0.79, piso = H * 0.89, fin = W + 14;
-  g.fillStyle = grad(g, 0, piso, 0, H, "#6b529e", "#33235f");
-  g.fillRect(-20, piso, W + 40, H - piso);
-  for (let i = -8; i <= 8; i++) linea(g, "#2a1c55", 2, [W / 2 + i * W * 0.11, piso], [W / 2 + i * W * 0.2, H]);
-  linea(g, "#e9ddff", 4, [-20, piso], [W + 20, piso]);
-  /* cristal */
-  g.fillStyle = grad(g, 0, riel, 0, piso, "#bfe4ff30", "#bfe4ff0a");
-  g.fillRect(-20, riel, fin + 20, piso - riel);
-  for (let x = 6; x <= fin; x += (fin - 6) / 4) {
-    linea(g, "#ffffff2e", 9, [x + 46, riel + 8], [x + 20, piso - 6]);
-    g.fillStyle = grad(g, x - 4, 0, x + 4, 0, "#f4edff", "#5f46a0");
-    g.fillRect(x - 4, riel, 8, piso - riel);
+const disco = (g, color, cx, cy, r) => {
+  for (let y = -r; y <= r; y++) {
+    const m = Math.round(Math.sqrt(r * r - y * y + r * 0.8));
+    caja(g, color, cx - m, cy + y, m * 2 + 1, 1);
   }
-  linea(g, "#f4edff", 9, [-20, riel], [fin, riel], [fin + 4, riel + 3]);
-  linea(g, "#6b529e", 4, [-20, riel + 7], [fin, riel + 7]);
-  /* guirnalda de luces */
-  linea(g, "#150d33", 2, ...Array.from({ length: 21 }, (_, i) => [-20 + ((W + 40) * i) / 20, 8 + (i / 20) * (1 - i / 20) * H * 0.22]));
-  for (let i = 0; i <= 10; i++) {
-    const t = i / 10, x = -20 + (W + 40) * t, y = 13 + t * (1 - t) * H * 0.22;
-    luz(g, x, y, 16, "#ffd45e99");
-    g.fillStyle = "#fff3c4";
-    g.fillRect(x - 3, y - 3, 6, 7);
-  }
-}
-
-export function pintar([cielo, lejos, medio, frente], W, H) {
-  const [c, l, m, f] = [cielo, lejos, medio, frente].map((k) => {
-    k.width = W + 40;
-    k.height = H;
-    const g = k.getContext("2d");
-    g.translate(20, 0);
-    return g;
+};
+const dibujo = (g, filas, colores, x, y) =>
+  filas.forEach((fila, j) => {
+    for (let i = 0; i < fila.length; i++)
+      if (fila[i] !== ".") caja(g, colores[fila[i]], x + i, y + j, 1, 1);
   });
-  const hy = H * 0.48;
-  c.fillStyle = grad(c, 0, 0, 0, H * 0.56, "#07061f", "#231856", "#7a3f8c", "#f08aa8");
-  c.fillRect(-20, 0, W + 40, H);
-  for (let i = 0; i < W * 0.3; i++) {
-    c.fillStyle = `rgba(255,255,255,${R()})`;
-    c.fillRect(R() * W, R() * H * 0.4, 1.5, 1.5);
+
+const NUBE = [".....cc.....", "...cccccc...", "..cccccccc..", "cccccccccccc", ".pppppppppp."];
+
+function cielo(g, m) {
+  const { w, h, hy, luna } = m;
+  /* franjas planas, con una sola fila a cuadritos entre una y otra */
+  const franjas = [
+    ["#100c30", 0], ["#1c1550", 0.14], ["#2e1e66", 0.26], ["#4a2a7a", 0.35],
+    ["#74388a", 0.42], ["#a84a8c", 0.47], ["#d96a90", 0.505],
+  ];
+  franjas.forEach(([color, desde], n) => {
+    const y = Math.round(h * desde);
+    caja(g, color, 0, y, w, h - y);
+    if (n) for (let x = 0; x < w; x += 2) {
+      caja(g, color, x, y - 1, 1, 1);
+      caja(g, franjas[n - 1][0], x + 1, y, 1, 1);
+    }
+  });
+  for (let i = 0; i < w * 0.7; i++)
+    caja(g, azar(["#fffaf0", "#b9a6ef", "#8a6cc0"]), R() * w, R() ** 1.5 * hy * 0.75, 1, 1);
+  const { x, y, r } = luna;
+  disco(g, "#e8c98a", x, y, r);
+  disco(g, "#fff4d6", x - 1, y - 1, r - 1);
+  for (const [dx, dy] of [[-0.45, -0.3], [0.2, 0.1], [-0.2, 0.45]])
+    caja(g, "#e8d5b0", x + dx * r, y + dy * r, 2, 2);
+  for (const [fx, fy] of [[0.08, 0.62], [0.34, 0.74], [0.66, 0.6], [0.92, 0.72]])
+    dibujo(g, NUBE, { c: "#5d3580", p: "#b0588c" }, Math.round(w * fx - 6 + entre(-4, 4)), Math.round(hy * fy));
+}
+
+function montanas(g, m) {
+  const { w, h, hy } = m;
+  for (const [alto, color, borde] of [[0.1, "#74407f", "#b46a9c"], [0.055, "#553572", "#74407f"]]) {
+    const tope = Math.round(h * alto);
+    let n = R() * tope;
+    let dir = 1;
+    for (let x = 0; x < w; x += 3) {
+      if (n >= tope || R() < 0.12) dir = -1;
+      if (n <= 2) dir = 1;
+      n += dir;
+      const y = hy - Math.round(n);
+      caja(g, color, x, y, 3, hy + h * 0.1 - y);
+      caja(g, borde, x, y, 3, 1);
+    }
   }
-  luz(c, W * 0.82, H * 0.11, 80, "#cdbbff66");
-  c.fillStyle = "#fff4d6";
-  c.beginPath();
-  c.arc(W * 0.82, H * 0.11, 22, 0, 7);
-  c.fill();
-  /* montañas y horizonte */
-  for (const [alto, color] of [[0.09, "#8d5591"], [0.05, "#6c427f"]])
-    cara(l, color, [-20, H * 0.56], ...Array.from({ length: 13 }, (_, i) => [-20 + ((W + 40) * i) / 12, hy - R() * H * alto]), [W + 20, H * 0.56]);
-  ciudad(m, W, H, hy);
-  luz(l, W / 2, hy, W * 0.7, "#ffb0c866");
-  balcon(f, W, H);
+}
+
+/* un edificio plano: contorno, azotea clara, sombra a un lado y ventanas en rejilla; devuelve el tope */
+function edificio(g, x, base, ancho, alto, tono, luces) {
+  x = Math.round(x);
+  ancho = Math.round(ancho);
+  const y = Math.round(base - alto);
+  caja(g, TINTA, x - 1, y - 1, ancho + 2, alto + 1);
+  caja(g, tono.frente, x, y, ancho, alto);
+  caja(g, tono.lado, x + ancho - 2, y, 2, alto);
+  caja(g, tono.techo, x, y, ancho, 1);
+  for (let j = y + 2; j < base - 2; j += 3)
+    for (let i = x + 1; i < x + ancho - 3; i += 3)
+      caja(g, R() < luces ? azar(LUCES) : tono.lado, i, j, 1, 2);
+  return y;
+}
+
+function ciudad(g, m) {
+  const { w, h, hy, rio, puente, torre, noria } = m;
+  /* fila lejana, de un solo color */
+  for (let x = -2; x < w; ) {
+    const ancho = Math.round(entre(4, 8));
+    const alto = Math.round(rio.y - hy + entre(-1, h * 0.06));
+    caja(g, "#4b2f6e", x, rio.y - alto, ancho, alto);
+    caja(g, "#8a5a9c", x, rio.y - alto, ancho, 1);
+    for (let j = rio.y - alto + 2; j < rio.y - 2; j += 3)
+      for (let i = x + 1; i < x + ancho - 1; i += 2) if (R() < 0.12) caja(g, "#ffd45e", i, j, 1, 1);
+    x += ancho + 1;
+  }
+  /* torre central con antena */
+  const azul = { frente: "#35235f", lado: "#241a4e", techo: "#cbb8ff" };
+  const t = torre.ancho;
+  let y = edificio(g, torre.x - t, rio.y, t * 2 + 1, torre.alto * 0.6, azul, 0.5);
+  y = edificio(g, torre.x - t + 2, y, t * 2 - 3, torre.alto * 0.27, azul, 0.6);
+  y = edificio(g, torre.x - 2, y, 5, torre.alto * 0.13, azul, 0.8);
+  caja(g, "#cbb8ff", torre.x, torre.punta, 1, y - torre.punta);
+  /* soporte de la rueda de la fortuna (la rueda gira en la capa viva) */
+  for (let j = 0; j <= rio.y - noria.y; j++)
+    for (const lado of [-1, 1]) caja(g, "#8a6cc0", noria.x + lado * j * 0.5, noria.y + j, 1, 1);
+  /* río */
+  caja(g, "#2b2a6c", 0, rio.y, w, rio.h);
+  caja(g, "#1c1c54", 0, rio.y + rio.h * 0.55, w, rio.h * 0.45);
+  caja(g, "#8a5a9c", 0, rio.y, w, 1);
+  for (let i = 0; i < w / 3; i++)
+    caja(g, azar(["#ffd45e", "#ff8fc7", "#7ee8fa"]), R() * w, rio.y + 2 + R() * (rio.h - 3), 2, 1);
+  for (let j = 2; j < rio.h; j += 2) caja(g, "#cbb8ff", torre.x - 1 + (j % 4 ? 1 : -1), rio.y + j, 3, 1);
+  /* puente colgante */
+  caja(g, TINTA, puente.x, puente.y, puente.w, 2);
+  caja(g, "#cbb8ff", puente.x, puente.y, puente.w, 1);
+  const pilar = [puente.x + Math.round(puente.w * 0.25), puente.x + Math.round(puente.w * 0.75)];
+  for (const px of pilar) caja(g, "#8a6cc0", px - 1, puente.y - puente.alto, 2, puente.alto + rio.h * 0.4);
+  for (let x = 0; x <= puente.w; x++) {
+    const px = puente.x + x;
+    const d = Math.min(...pilar.map((q) => Math.abs(px - q))) / (puente.w * 0.25);
+    caja(g, "#8a6cc0", px, puente.y - puente.alto + Math.min(1, d) ** 0.7 * puente.alto, 1, 1);
+    if (x % 5 === 0) caja(g, "#ffd45e", px, puente.y - 1, 1, 1);
+  }
+  /* barrio cercano: azoteas cada vez más grandes */
+  const desde = rio.y + rio.h;
+  caja(g, "#0f0a2a", 0, desde, w, h - desde);
+  const tonos = [
+    { frente: "#4a2f7a", lado: "#35235f", techo: "#a78ee8" },
+    { frente: "#5b3a80", lado: "#432a63", techo: "#d98ab8" },
+    { frente: "#33307a", lado: "#25235c", techo: "#7f8fe0" },
+  ];
+  for (let fila = 0, base = desde + 9; base < h * 0.95; fila++, base += 11 + fila * 2) {
+    for (let x = entre(-10, 0), n = fila; x < w; n++) {
+      const ancho = Math.round(entre(10 + fila, 17 + fila * 3));
+      const alto = Math.round(entre(8 + fila, 14 + fila * 3));
+      const top = edificio(g, x, base, ancho, alto, tonos[n % 3], 0.28);
+      const cosa = R();
+      if (cosa < 0.18) dibujo(g, ["ccccc", "aaaaa", "aaaaa", ".k.k."], { a: "#a0607e", c: "#d98ab8", k: TINTA }, Math.round(x) + 2, top - 4);
+      else if (cosa < 0.3) dibujo(g, ["r", "a", "a", "a", "a"], { r: "#ff5fb0", a: "#a78ee8" }, Math.round(x + ancho / 2), top - 5);
+      else if (cosa < 0.38 && ancho > 12) {
+        const color = azar(["#ff5fb0", "#7ee8fa", "#8dffa8"]);
+        caja(g, TINTA, x + 2, top - 5, ancho - 4, 5);
+        for (let i = 4; i < ancho - 4; i += 3) caja(g, color, x + i, top - 4, 2, 2);
+      }
+      x += ancho + 2;
+    }
+  }
+}
+
+const HOJAS = [
+  "....kkkk....",
+  "..kkvvvvkk..",
+  ".kvllvvvvvk.",
+  "kvllvvvvvvvk",
+  "kvlvvvvvvvvk",
+  ".kvvvvvvvvk.",
+  "..kkvvvvkk..",
+  "kkkkkkkkkkkk",
+  "kbbbbbbbbbbk",
+  ".kkkkkkkkkk.",
+  "..kaaaaaak..",
+  "..kaaaaaak..",
+  "...kkkkkk...",
+];
+
+/* terraza en lo alto de nuestra torre, con el mismo píxel que las ovejas */
+function terraza(g, w, h, pies) {
+  const piso = pies - 3;
+  const riel = pies - 11;
+  /* suelo de tablas */
+  caja(g, "#4a3578", 0, piso, w, h - piso);
+  caja(g, "#a78ee8", 0, piso, w, 1);
+  for (let y = piso + 4, n = 0; y < h; y += 4, n++) {
+    caja(g, "#35235f", 0, y, w, 1);
+    for (let x = (n % 2) * 9 + 4; x < w; x += 18) caja(g, "#35235f", x, y - 3, 1, 3);
+  }
+  /* barandal: balaustres y pasamanos con contorno */
+  for (let x = 2; x < w; x += 6) {
+    caja(g, TINTA, x - 1, riel + 2, 4, piso - riel - 2);
+    caja(g, "#8a6cc0", x, riel + 2, 1, piso - riel - 2);
+    caja(g, "#6a4ea8", x + 1, riel + 2, 1, piso - riel - 2);
+  }
+  caja(g, TINTA, 0, riel - 1, w, 4);
+  caja(g, "#cbb8ff", 0, riel, w, 1);
+  caja(g, "#8a6cc0", 0, riel + 1, w, 1);
+  /* guirnalda de focos, arriba del todo para no tapar el título */
+  const n = Math.max(5, Math.round(w / 14));
+  const cuelga = (x) => {
+    const p = ((x / w) * 3) % 1;
+    return 1 + Math.round(4 * p * (1 - p) * 2);
+  };
+  for (let x = 0; x < w; x++) caja(g, "#6a4ea8", x, cuelga(x), 1, 1);
+  for (let i = 0; i < n; i++) {
+    const x = Math.round((w * (i + 0.5)) / n);
+    const color = ["#ffd45e", "#ff8fc7", "#7ee8fa"][i % 3];
+    caja(g, TINTA, x, cuelga(x) + 1, 1, 1);
+    caja(g, color, x - 1, cuelga(x) + 2, 3, 2);
+    caja(g, color, x, cuelga(x) + 4, 1, 1);
+    caja(g, "#fffaf0", x - 1, cuelga(x) + 2, 1, 1);
+  }
+  /* macetas en las esquinas */
+  const colores = { k: TINTA, v: "#3f9c76", l: "#8ee0b0", b: "#f59a86", a: "#d9706a" };
+  for (const x of [1, w - 12]) dibujo(g, HOJAS, colores, x, pies - 10);
+}
+
+/* todo lo que se mueve: estrellas que titilan, noria, baliza, coches, río y avión */
+function vida(g, m) {
+  const { w, h, hy, rio, puente, torre, noria } = m;
+  const estrellas = Array.from({ length: Math.round(w / 9) }, () => [R() * w, R() * hy * 0.6, R() * 6]);
+  const coches = Array.from({ length: Math.round(w / 16) }, (_, i) => ({ x: R() * w, v: entre(2, 5) * (i % 2 ? 1 : -1) }));
+  return (t) => {
+    const s = t / 1000;
+    g.clearRect(0, 0, w, h);
+    for (const [x, y, fase] of estrellas)
+      if (Math.sin(s * 2.2 + fase * 3) > 0.75) {
+        const px = Math.round(x);
+        const py = Math.round(y);
+        caja(g, "#b9a6ef", px - 1, py, 3, 1);
+        caja(g, "#b9a6ef", px, py - 1, 1, 3);
+        caja(g, "#fffaf0", px, py, 1, 1);
+      }
+    const { x, y, r } = noria;
+    for (let i = 0; i < 64; i++) {
+      const a = (i / 64) * 6.283;
+      caja(g, "#8a6cc0", x + Math.cos(a) * r, y + Math.sin(a) * r, 1, 1);
+    }
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * 6.283 + s / 4;
+      for (let k = 2; k < r; k++) caja(g, "#6a4ea8", x + Math.cos(a) * k, y + Math.sin(a) * k, 1, 1);
+      const cx = Math.round(x + Math.cos(a) * r);
+      const cy = Math.round(y + Math.sin(a) * r);
+      caja(g, TINTA, cx - 2, cy - 2, 4, 4);
+      caja(g, ["#ff5fb0", "#ffd45e", "#7ee8fa", "#8dffa8"][i % 4], cx - 1, cy - 1, 2, 2);
+    }
+    if (Math.sin(s * 3) > 0) caja(g, "#ff5fb0", torre.x - 1, torre.punta - 2, 3, 3);
+    for (const c of coches) {
+      const cx = (((c.x + c.v * s) % w) + w) % w;
+      caja(g, c.v > 0 ? "#fffaf0" : "#ff5d6e", cx, puente.y - 1, 2, 1);
+    }
+    for (let i = 0; i < w / 6; i++)
+      if ((i * 7 + Math.floor(s * 3)) % 11 < 3)
+        caja(g, "#cbb8ff", (i * 37) % w, rio.y + 2 + ((i * 13) % (rio.h - 3)), 3, 1);
+    const avion = Math.round(((s * 7) % (w + 60)) - 30);
+    caja(g, "#cbb8ff", avion, h * 0.3, 3, 1);
+    caja(g, Math.sin(s * 8) > 0 ? "#ff5d6e" : "#8dffa8", avion - 1, h * 0.3, 1, 1);
+  };
+}
+
+/* lienzos: [cielo, lejos, medio, vivo, frente]. Devuelve la función que anima las luces. */
+export function pintar(lienzos, W, H) {
+  const u = pixel();
+  const c = Math.round((u * 2) / 3); /* la ciudad, un paso más fina: está lejos */
+  const [gc, gl, gm, gv] = lienzos.slice(0, 4).map((k) => lienzo(k, W + 40, H, c));
+  const gf = lienzo(lienzos[4], W + 40, H, u);
+  const w = lienzos[0].width;
+  const h = lienzos[0].height;
+  const ancha = W > H;
+  const hy = Math.round(h * 0.52);
+  const rio = { y: Math.round(h * 0.6), h: Math.max(8, Math.round(h * 0.055)) };
+  const alto = h * 0.25;
+  const torre = {
+    x: Math.round(w / 2),
+    ancho: Math.max(4, Math.round(Math.min(w, h) * 0.04)),
+    alto,
+    punta: Math.round(rio.y - alto - h * 0.05),
+  };
+  const r = Math.max(8, Math.round(Math.min(w, h) * 0.07));
+  const noria = { x: Math.round(w * (ancha ? 0.24 : 0.2)), r, y: rio.y - r - 4 };
+  const puente = { x: Math.round(w * 0.58), w: Math.round(w * 0.5), y: rio.y + Math.round(rio.h * 0.4), alto: Math.round(h * 0.055) };
+  const luna = {
+    x: Math.round(w * (ancha ? 0.85 : 0.8)),
+    y: Math.round(h * (ancha ? 0.2 : 0.4)),
+    r: Math.max(5, Math.round(Math.min(w, h) * 0.06)),
+  };
+  const m = { w, h, hy, rio, torre, noria, puente, luna };
+  cielo(gc, m);
+  montanas(gl, m);
+  ciudad(gm, m);
+  /* los pies de las ovejas quedan a 6 % del borde (más un píxel suyo) */
+  terraza(gf, lienzos[4].width, lienzos[4].height, Math.round((H * 0.94 - u) / u));
+  return vida(gv, m);
 }
