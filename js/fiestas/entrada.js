@@ -1,4 +1,5 @@
-/* Año Nuevo · entrada: el escritorio se guarda, sale una puertita, las dos ovejas suben al ascensor.
+/* Año Nuevo · entrada: el escritorio se guarda, anochece, sale una puertita, las dos ovejas suben al
+   ascensor y las puertas se abren justo en el segundo LLEGADA (la medianoche, si hay cuenta atrás).
    Easter eggs: pon tus imágenes en img/easter/1.png, 2.png y 3.png (salen en los cuadros del ascensor). */
 import { pintarAscensor } from "./ascensor.js";
 const traje = (vb, ...r) =>
@@ -7,16 +8,22 @@ const N = "#17121f", B = "#fff", Rj = "#d92552", O = "#ffd45e";
 export const TRAJE_KX = traje("20 15", [N, 1, 9, 10, 3], [N, 2, 12, 11, 1], [B, 11, 10, 2, 3], [Rj, 12, 10, 3, 1], [O, 11, 12, 1, 1]);
 const TRAJE_OV = traje("18 11", [N, 1, 5, 10, 2], [N, 2, 7, 10, 2], [B, 10, 6, 2, 2], [Rj, 11, 6, 3, 1], [O, 10, 8, 1, 1], [N, 12, 0, 6, 1], [N, 13, -3, 4, 3], [Rj, 13, -1, 4, 1]);
 
-export function otraOveja() {
+/* ms desde que empieza la escena hasta que se abren las puertas en la terraza */
+export const LLEGADA = 11200;
+
+export function otraOveja(extra = "") {
   const s = document.querySelector("#pet .pa svg")?.outerHTML || "";
-  return `<div class="ny-ov"><span>${s}${TRAJE_OV}</span></div>`;
+  return `<div class="ny-ov"><span>${s}${TRAJE_OV}</span>${extra}</div>`;
 }
 
-export const CSS_ENTRADA = `#ny .ny-duo{position:absolute;left:8%;bottom:6%;width:290px;height:96px}
+export const CSS_ENTRADA = `#ny .ny-duo{position:absolute;left:calc(50% - 150px);bottom:6%;width:300px;height:96px}
+#ny .ny-noche{position:absolute;inset:0;background:radial-gradient(#fff9 1px,#0000 2px) 0 0/97px 83px,radial-gradient(#fff6 1px,#0000 2px) 31px 47px/61px 71px,linear-gradient(#0d0826,#2b1a5e 55%,#6b3f86)}
+#ny .ny-noche::after{content:"";position:absolute;left:0;right:0;top:calc(50% + 85px);bottom:0;background:linear-gradient(#4a3578,#1c1240);border-top:4px solid #ffd45e88}
+#ny .ny-num.ny-cuenta{min-width:130px;font-size:64px}
 #ny .ny-kx .kk-f{display:block;position:static;width:120px;height:90px}#ny .ny-ov{--face:#f0b08a}
 #ny .k-w{fill:#fffaf0}#ny .k-s{fill:#d9c9f5}#ny .k-f{fill:#f7b58a}#ny .k-d{fill:#d98f66}#ny .k-e{fill:#2b1a5e}#ny .k-g{fill:#fff}#ny .k-p{fill:#ff8fc7}#ny .k-c{fill:#ff9fb8}#ny .k-m{fill:#b3365e}#ny .k-a{fill:var(--pri)}#ny .k-b{fill:var(--pri-sh)}#ny .k-y{fill:#ffc23a}#ny .k-l{fill:#5a3d7a}
 #ny .ny-kx,#ny .ny-ov{position:absolute;bottom:0;width:120px;height:90px}
-#ny .ny-ov{left:170px;width:108px;height:66px}#ny .ny-ov span{position:absolute;inset:0}#ny .ny-ov svg{position:absolute;inset:0;width:108px;height:66px;overflow:visible}
+#ny .ny-ov{left:192px;width:108px;height:66px}#ny .ny-ov span{position:absolute;inset:0}#ny .ny-ov svg{position:absolute;inset:0;width:108px;height:66px;overflow:visible}
 #ny .ny-kx .ny-traje{position:absolute;inset:0;width:120px;height:90px}
 #ny .ny-cab,#ny .ny-cab *,#ny .ny-marco,#ny .ny-marco *,#ny .ny-mini,#ny .ny-mini i{position:absolute;box-sizing:border-box}
 #ny .ny-cab{inset:0;overflow:hidden}#ny .ny-cab canvas{left:0;width:100%;height:100%}
@@ -33,25 +40,29 @@ export const CSS_ENTRADA = `#ny .ny-duo{position:absolute;left:8%;bottom:6%;widt
 #ny .ny-mini i{top:0;bottom:0;left:0;width:50%;background:linear-gradient(90deg,#6b529e,#9d85d6);border-right:2px solid #2b1a5e}
 #ny .ny-mini i+i{left:50%}`;
 
-export const HTML_CAB = `<div class="ny-cab" hidden><canvas></canvas><div class="ny-cuadros">${[1, 2, 3].map((n) => `<div>?<img src="img/easter/${n}.png" alt=""></div>`).join("")}</div><b class="ny-num">1</b></div><div class="ny-mini" hidden><i></i><i></i></div>`;
+/* rutas escritas enteras para que bump-sw.mjs las guarde sin conexión */
+const CUADROS = ["img/easter/1.png", "img/easter/2.png", "img/easter/3.png"];
+export const HTML_CAB = `<div class="ny-noche" style="opacity:0"></div><div class="ny-cab" hidden><canvas></canvas><div class="ny-cuadros">${CUADROS.map((ruta) => `<div>?<img src="${ruta}" alt=""></div>`).join("")}</div><b class="ny-num">1</b></div><div class="ny-mini" hidden><i></i><i></i></div>`;
 
 const clamp = (p) => Math.min(1, Math.max(0, p));
 const suave = (p) => 1 - (1 - clamp(p)) ** 3;
 
-export function crearEntrada(d, anio) {
+export function crearEntrada(d, anio, { cuenta, calma }) {
   const q = (s) => d.querySelector(s);
   const cab = q(".ny-cab"), mini = q(".ny-mini"), num = q(".ny-num"), duo = q(".ny-duo");
   const [izq, der] = d.querySelectorAll(".ny-puerta");
   const [hojaI, hojaD] = mini.children;
   const ovejas = [q(".ny-kx"), q(".ny-ov")];
+  const noche = q(".ny-noche");
   /* puertas de acero dentro de su marco */
   const marco = document.createElement("div");
   marco.className = "ny-marco";
-  marco.innerHTML = `<div class="ny-hueco"></div><b class="ny-num">▲ ${anio}</b>`;
+  marco.innerHTML = `<div class="ny-hueco"></div><b class="ny-num"></b>`;
   marco.firstChild.append(izq, der);
   marco.hidden = true;
   izq.hidden = der.hidden = false;
   d.append(marco);
+  const letrero = marco.querySelector(".ny-num");
   const lienzo = cab.querySelector("canvas"), cuadros = q(".ny-cuadros");
   let medida = "";
   d.querySelectorAll(".ny-cuadros img").forEach((i) => i.addEventListener("error", () => i.remove()));
@@ -77,6 +88,8 @@ export function crearEntrada(d, anio) {
         if (n !== d && !n.matches(".bub, script, style")) ocultar(n, suave((t - 900) / 800));
     }
     const W = innerWidth, H = innerHeight;
+    noche.hidden = t >= 5400;
+    noche.style.opacity = suave((t - 800) / 900);
     mini.hidden = t < 1800 || t > 5600;
     mini.style.scale = suave((t - 1800) / 500) * (1 + suave((t - 4900) / 700) * 9);
     const abre = suave((t - 2400) / 500) - suave((t - 4600) / 300);
@@ -84,7 +97,13 @@ export function crearEntrada(d, anio) {
     hojaD.style.translate = `${100 * abre}%`;
     cab.hidden = t < 5400 || t >= 11100;
     const piso = t < 9800 ? 1 + Math.floor(clamp((t - 5600) / 4000) * 119) : anio;
-    num.textContent = `▲ ${piso}`;
+    /* con cuenta atrás: 6, 5, 4… y el año justo al abrirse; si ya pasó la medianoche, pisos */
+    const quedan = Math.ceil((LLEGADA - t) / 1000);
+    const texto = cuenta ? (quedan > 0 ? `${quedan}` : `${anio}`) : `▲ ${piso}`;
+    for (const n of [num, letrero]) {
+      if (n.textContent !== texto) n.textContent = texto;
+      n.classList.toggle("ny-cuenta", cuenta);
+    }
     if (!cab.hidden && medida !== `${W}x${H}`) {
       medida = `${W}x${H}`;
       const c = pintarAscensor(lienzo, W, H);
@@ -92,9 +111,10 @@ export function crearEntrada(d, anio) {
     }
     cab.querySelector(".ny-num").hidden = t > 10200;
     /* leve vibración mientras sube y sacudida al frenar */
-    cab.style.translate = `0 ${t < 9600 ? Math.sin(t / 45) * 1.2 : Math.sin((t - 9600) / 90) * 5 * (1 - clamp((t - 9600) / 600))}px`;
+    cab.style.translate = calma ? "0 0" : `0 ${t < 9600 ? Math.sin(t / 45) * 1.2 : Math.sin((t - 9600) / 90) * 5 * (1 - clamp((t - 9600) / 600))}px`;
     /* puertas grandes: se cierran al llegar y se abren en el balcón */
-    const tapa = t < 10200 ? 0 : t < 11200 ? suave((t - 10200) / 800) : 1 - suave((t - 11200) / 1400);
+    const tapa =
+      t < 10200 ? 0 : t < LLEGADA ? suave((t - 10200) / 800) : 1 - suave((t - LLEGADA) / 1400);
     marco.hidden = t < 10200 || t > 13600;
     izq.style.translate = `${-101 * (1 - tapa)}%`;
     der.style.translate = `${101 * (1 - tapa)}%`;
@@ -107,14 +127,16 @@ export function crearEntrada(d, anio) {
     const s = caja.width / duo.offsetWidth || 1;
     ovejas.forEach((o, i) => {
       const centro = caja.left + s * (o.offsetLeft + o.offsetWidth / 2);
-      let x = 0, y = 0, ver = 1, tam = 1;
+      let x = 0, y = 0, ver = 1, tam = 1, brillo = 1;
       if (t < 5400) {
         const p = clamp((t - (i ? 2600 : 3200)) / 1500);
         x = (-80 + (W / 2 + 80) * p - centro) / s;
         y = (H / 2 + 85 - caja.bottom) / s - Math.abs(Math.sin(p * 18)) * 8;
         const entra = clamp((p - 0.75) / 0.25);
         tam = 1 - entra * 0.6;
-        ver = p > 0 ? 1 - entra : 0;
+        /* se funden con la luz de la puerta, sin quedarse «fantasmas» */
+        brillo = 1 + entra * 2;
+        ver = p > 0 ? 1 - clamp((entra - 0.6) / 0.4) : 0;
       } else if (t < 11100) {
         x = (W / 2 + (i ? 75 : -75) * s - centro) / s;
         y = (H * 0.86 - caja.bottom) / s - (t < 9800 ? Math.abs(Math.sin(t / 260 + i * 2)) * 4 : 0);
@@ -127,6 +149,7 @@ export function crearEntrada(d, anio) {
       o.style.translate = `${x}px ${y}px`;
       o.style.scale = i && t >= 11100 ? "-1 1" : tam;
       o.style.opacity = ver;
+      o.style.filter = brillo > 1 ? `brightness(${brillo})` : "";
     });
   }
   return { cuadro, restaurar };
