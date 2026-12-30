@@ -7,10 +7,12 @@ export const LLEGADA = 21000;
 
 export function otraOveja(extra = "") {
   const s = document.querySelector("#pet .pa svg")?.outerHTML || "";
-  return `<div class="ny-ov"><span>${s}${TRAJE_OV}</span>${extra}</div>`;
+  return `<div class="ny-ov"><i class="ny-sombra"></i><span>${s}${TRAJE_OV}</span>${extra}</div>`;
 }
 
-export const CSS_ENTRADA = `#ny .ny-duo{position:absolute;left:calc(50% - 150px);bottom:6%;width:300px;height:96px}
+export const CSS_ENTRADA = `#ny .ny-sombra{position:absolute;left:6px;width:96px;bottom:-12px;height:18px;background:#160f38e6;translate:0 var(--alza,0);clip-path:polygon(0 33%,8px 33%,8px 16%,20px 16%,20px 0,calc(100% - 20px) 0,calc(100% - 20px) 16%,calc(100% - 8px) 16%,calc(100% - 8px) 33%,100% 33%,100% 67%,calc(100% - 8px) 67%,calc(100% - 8px) 84%,calc(100% - 20px) 84%,calc(100% - 20px) 100%,20px 100%,20px 84%,8px 84%,8px 67%,0 67%)}
+#ny .ny-ov .ny-sombra{left:8px;width:92px}
+#ny .ny-duo{position:absolute;left:calc(50% - 150px);bottom:6%;width:300px;height:96px}
 #ny .ny-noche{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='144' shape-rendering='crispEdges'%3E%3Cpath fill='%23b9a6ef' d='M12 18h6v6h-6zM96 6h6v6h-6zM150 60h6v6h-6zM54 84h6v6h-6zM120 114h6v6h-6z'/%3E%3Cpath fill='%23fffaf0' d='M72 36h6v6h-6zM24 126h6v6h-6z'/%3E%3C/svg%3E"),linear-gradient(#100c30 0 22%,#1c1550 0 40%,#2e1e66 0 54%,#4a2a7a 0)}
 #ny .ny-noche::after{content:"";position:absolute;left:0;right:0;top:calc(50% + 85px);bottom:0;background:repeating-linear-gradient(#4a3578 0 calc(var(--u)*3),#35235f 0 calc(var(--u)*4));border-top:var(--u) solid #a78ee8}
 #ny .ny-num.ny-cuenta{min-width:130px;font-size:64px}
@@ -19,7 +21,8 @@ export const CSS_ENTRADA = `#ny .ny-duo{position:absolute;left:calc(50% - 150px)
 @keyframes ny-titila{50%{opacity:.55}}
 #ny>canvas:not(.ny-fx):not(.ny-conf){image-rendering:pixelated}
 #ny .ny-kx .kk-f{display:block;position:static;width:120px;height:90px}#ny .ny-ov{--face:#f0b08a}
-#ny .k-w{fill:#fffaf0}#ny .k-s{fill:#d9c9f5}#ny .k-f{fill:#f7b58a}#ny .k-d{fill:#d98f66}#ny .k-e{fill:#2b1a5e}#ny .k-g{fill:#fff}#ny .k-p{fill:#ff8fc7}#ny .k-c{fill:#ff9fb8}#ny .k-m{fill:#b3365e}#ny .k-a{fill:var(--pri)}#ny .k-b{fill:var(--pri-sh)}#ny .k-y{fill:#ffc23a}#ny .k-l{fill:#5a3d7a}
+#ny .k-w{fill:#fffaf0}#ny .k-s{fill:#d9c9f5}#ny .k-f{fill:#f7b58a}#ny .k-d{fill:#d98f66}#ny .k-e{fill:#2b1a5e}#ny .k-g{fill:#fff}#ny .k-p{fill:#ff8fc7}#ny .k-c{fill:#ff9fb8}#ny .k-m{fill:#b3365e}#ny .k-a{fill:var(--pri)}#ny .k-b{fill:var(--pri-sh)}#ny .k-y{fill:#ffc23a}#ny .k-l{fill:#241650}
+#ny .ny-kx>.kk-f,#ny .ny-ov>span{filter:drop-shadow(3px 0 0 #160f38) drop-shadow(-3px 0 0 #160f38) drop-shadow(0 -3px 0 #160f38)}
 #ny .ny-kx,#ny .ny-ov{position:absolute;bottom:0;width:120px;height:90px}
 #ny .ny-ov{left:192px;width:108px;height:66px}#ny .ny-ov span{position:absolute;inset:0}#ny .ny-ov svg{position:absolute;inset:0;width:108px;height:66px;overflow:visible}
 #ny .ny-kx .ny-traje{position:absolute;inset:0;width:120px;height:90px}
@@ -123,11 +126,12 @@ export function crearEntrada(d, anio, { cuenta, calma, vuelta }) {
     const s = caja.width / duo.offsetWidth || 1;
     ovejas.forEach((o, i) => {
       const centro = caja.left + s * (o.offsetLeft + o.offsetWidth / 2);
-      let x = 0, y = 0, ver = 1, tam = 1, brillo = 1;
+      let x = 0, y = 0, ver = 1, tam = 1, brillo = 1, salto = 0;
       if (t < 5400) {
         const p = clamp((t - (i ? 2600 : 3200)) / 1500);
         x = (-80 + (W / 2 + 80) * p - centro) / s;
-        y = (H / 2 + 85 - caja.bottom) / s - Math.abs(Math.sin(p * 18)) * 8;
+        salto = Math.abs(Math.sin(p * 18)) * 8;
+        y = (H / 2 + 85 - caja.bottom) / s - salto;
         const entra = clamp((p - 0.75) / 0.25);
         tam = 1 - entra * 0.6;
         /* se funden con la luz de la puerta, sin quedarse «fantasmas» */
@@ -135,14 +139,17 @@ export function crearEntrada(d, anio, { cuenta, calma, vuelta }) {
         ver = p > 0 ? 1 - clamp((entra - 0.6) / 0.4) : 0;
       } else if (t < LLEGADA - 100) {
         x = (W / 2 + (i ? 93 : -93) * s - centro) / s;
-        y = (H * 0.86 - caja.bottom) / s - (t < 9800 ? Math.abs(Math.sin(t / 260 + i * 2)) * 4 : 0);
+        salto = t < 9800 ? Math.abs(Math.sin(t / 260 + i * 2)) * 4 : 0;
+        y = (H * 0.86 - caja.bottom) / s - salto;
       } else {
         /* salen por la puerta y caminan hasta su sitio en la terraza */
         const queda = 1 - clamp((t - LLEGADA - 1100) / 1600);
         x = ((W / 2 + (i ? 93 : -93) * s - centro) / s) * queda;
-        y = ((H * 0.86 - caja.bottom) / s) * queda - Math.abs(Math.sin(queda * 14)) * 9;
+        salto = Math.abs(Math.sin(queda * 14)) * 9;
+        y = ((H * 0.86 - caja.bottom) / s) * queda - salto;
       }
       o.style.translate = `${x}px ${y}px`;
+      o.style.setProperty("--alza", `${salto}px`); /* la sombra se queda en el suelo */
       /* dentro del ascensor y en la terraza, Ovejita voltea a ver a Kixki */
       o.style.scale = i && t >= 5400 ? "-1 1" : tam;
       o.style.opacity = ver;

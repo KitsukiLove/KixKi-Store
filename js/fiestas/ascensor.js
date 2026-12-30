@@ -1,6 +1,6 @@
 /* Cabina del ascensor en píxeles (el mismo tamaño que los de las ovejas): acero, madera, espejo,
    barandal y botonera, en colores planos. */
-import { caja, lienzo, pixel } from "./escena.js";
+import { caja, lienzo, pixel, suelo } from "./escena.js";
 
 export function pintarAscensor(cv, W, H) {
   const g = lienzo(cv, W, H, pixel());
@@ -12,7 +12,7 @@ export function pintarAscensor(cv, W, H) {
   const a = x0 + Math.round(cw * 0.14);
   const b = x1 - Math.round(cw * 0.14);
   const t = Math.round(h * 0.11);
-  const s = Math.round(h * 0.78);
+  const s = Math.round(h * 0.69); /* suelo hondo: las ovejas pisan dentro de la cabina */
   const medio = Math.round(h * 0.5);
   caja(g, "#160f38", 0, 0, w, h);
   /* paredes laterales: columna a columna, así las diagonales salen escalonadas */
@@ -61,15 +61,14 @@ export function pintarAscensor(cv, W, H) {
   caja(g, "#160f38", a, riel - 1, b - a, 4);
   caja(g, "#fffaf0", a, riel, b - a, 1);
   caja(g, "#a9aecb", a, riel + 1, b - a, 1);
-  /* suelo de baldosas */
-  for (let y = s; y < h; y++) {
-    const k = (y - s) / (h - s);
-    const izq = Math.round(a + (x0 - a) * k);
-    const der = Math.round(b + (x1 - b) * k);
-    const fila = Math.floor((y - s) / 4);
-    for (let x = izq; x < der; x += 1)
-      caja(g, (Math.floor((x - w / 2) / 6) + fila) % 2 ? "#3a3357" : "#2b2545", x, y, 1, 1);
-  }
+  /* suelo de baldosas en perspectiva, hacia el mismo punto de fuga que las paredes */
+  const borde = (y) => Math.round(a + (x0 - a) * ((y - s) / (h - s)));
+  suelo(g, {
+    y0: s, y1: h, cx: w / 2, horizonte: s + ((w / 2 - a) * (h - s)) / (x0 - a),
+    lados: (y) => [borde(y), x0 + x1 - borde(y)],
+    colores: ["#4a4270", "#3a3359"], ancho: 12, alto: 6,
+  });
+  caja(g, "#241d42", a, s, b - a, 3);
   caja(g, "#d9dcea", a, s, b - a, 1);
   /* botonera en la pared derecha */
   const bx = Math.round(b + (x1 - b) * 0.28);

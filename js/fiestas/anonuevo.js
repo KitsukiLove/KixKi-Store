@@ -20,8 +20,8 @@ const CSS = `#ny{position:fixed;inset:0;z-index:2147483647;overflow:hidden;trans
 #ny:not(.on){opacity:0}
 #ny canvas{position:absolute;left:-20px;top:0;width:calc(100% + 40px);height:100%}#ny canvas.ny-fx{left:0;width:100%}
 #ny.fin{background:transparent}#ny.fin>:not(.ny-fx){opacity:0!important;transition:opacity 3.5s}
-#ny .ny-kx .ny-copa{position:absolute;right:-30px;bottom:6px;width:26px;height:42px}
-#ny .ny-ov svg.ny-copa{inset:auto;right:-20px;bottom:6px;width:22px;height:35px}
+#ny .ny-kx .ny-copa{position:absolute;right:-30px;bottom:0;width:26px;height:42px}
+#ny .ny-ov svg.ny-copa{inset:auto;right:-20px;bottom:0;width:22px;height:35px}
 #ny .ny-conf{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 #ny .ny-gesto .ny-ov{transform:translateX(20px)}#ny .ny-gesto .ny-ov .ny-copa{visibility:hidden}
 #ny .ny-manos b{position:absolute;translate:-50% 0;color:#ffd45e;font:52px/1 'Jersey 10',monospace;text-shadow:3px 3px 0 #7a1f5c,0 0 10px #150c33}
@@ -32,14 +32,14 @@ const CSS = `#ny{position:fixed;inset:0;z-index:2147483647;overflow:hidden;trans
 #ny .ny-feliz.ya{opacity:1;scale:1}
 #ny .ny-saltar{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));z-index:4;padding:8px 14px;background:#150c33cc;color:#fffaf0;border:2px solid #fffaf088;font:16px 'Pixelify Sans',monospace;cursor:pointer}
 #ny .ny-saltar:focus-visible{outline:3px solid #ffd45e}
-#ny .ny-vive{animation:ny-respira 2.4s steps(2,jump-none) infinite}
-#ny .ny-habla{animation:ny-brinco .55s ease-in-out infinite}
+#ny .ny-vive>.kk-f,#ny .ny-vive>.ny-traje,#ny .ny-vive>span{transform-origin:50% 100%;animation:ny-respira 2.4s steps(2,jump-none) infinite}
+#ny .ny-habla>.kk-f,#ny .ny-habla>.ny-traje,#ny .ny-habla>span{animation:ny-brinco .55s ease-in-out infinite}
 #ny .ny-kx,#ny .ny-ov{transition:transform .45s}
 #ny .ny-brindis .ny-kx{transform:translateX(18px) rotate(4deg)}#ny .ny-brindis .ny-ov{transform:translateX(-18px) rotate(-4deg)}
-@keyframes ny-respira{50%{transform:translateY(-3px)}}
-@keyframes ny-brinco{50%{transform:translateY(-9px)}}
+@keyframes ny-respira{50%{transform:scaleY(.96)}}
+@keyframes ny-brinco{50%{transform:translateY(-6px)}}
 @media (min-width:900px) and (min-height:560px){#ny .ny-duo{scale:1.5;transform-origin:50% 100%}#ny .ny-bub{width:400px}}
-@media (prefers-reduced-motion:reduce){#ny .ny-vive,#ny .ny-habla{animation:none}}`;
+@media (prefers-reduced-motion:reduce){#ny .ny-vive>*,#ny .ny-habla>*{animation:none!important}}`;
 
 let abierto = false;
 let intentado = 0; /* año ya mostrado (o saltado) en esta visita */
@@ -67,7 +67,7 @@ function mostrar(real, faltan) {
   d.tabIndex = -1;
   d.setAttribute("role", "dialog");
   d.setAttribute("aria-label", en ? "Happy New Year" : "Feliz Año Nuevo");
-  d.innerHTML = `<canvas></canvas><canvas class="ny-fx"></canvas><canvas></canvas><canvas></canvas><canvas></canvas><canvas></canvas>${HTML_CAB}<div class="ny-duo"><div class="ny-kx">${svg(FOTOGRAMAS.happy, "happy")}${svg(FOTOGRAMAS.idle, "idle")}${TRAJE_KX}${COPA}</div>${otraOveja(COPA)}</div><canvas class="ny-conf"></canvas><b class="ny-feliz"></b><div class="ny-manos" hidden><b>6</b><b>7</b></div><button type="button" class="ny-sonar" hidden>${en ? "🔊 Turn sound on" : "🔊 Activar sonido"}</button><div class="ny-bub" style="opacity:0" aria-live="polite"></div><button type="button" class="ny-saltar">${en ? "Skip ✕" : "Saltar ✕"}</button><i class="ny-puerta" hidden></i><i class="ny-puerta d" hidden></i>`;
+  d.innerHTML = `<canvas></canvas><canvas></canvas><canvas></canvas><canvas></canvas><canvas class="ny-fx"></canvas><canvas></canvas>${HTML_CAB}<div class="ny-duo"><div class="ny-kx"><i class="ny-sombra"></i>${svg(FOTOGRAMAS.happy, "happy")}${svg(FOTOGRAMAS.idle, "idle")}${TRAJE_KX}${COPA}</div>${otraOveja(COPA)}</div><canvas class="ny-conf"></canvas><b class="ny-feliz"></b><div class="ny-manos" hidden><b>6</b><b>7</b></div><button type="button" class="ny-sonar" hidden>${en ? "🔊 Turn sound on" : "🔊 Activar sonido"}</button><div class="ny-bub" style="opacity:0" aria-live="polite"></div><button type="button" class="ny-saltar">${en ? "Skip ✕" : "Saltar ✕"}</button><i class="ny-puerta" hidden></i><i class="ny-puerta d" hidden></i>`;
   /* todo lo demás queda desactivado */
   const otros = [...document.body.children].filter((n) => !n.inert);
   otros.forEach((n) => (n.inert = true));
@@ -78,7 +78,7 @@ function mostrar(real, faltan) {
   d.focus();
   d.classList.add("on");
 
-  const [cielo, fx, lejos, medio, vivo, frente] = d.querySelectorAll("canvas");
+  const [cielo, lejos, medio, vivo, fx, frente] = d.querySelectorAll("canvas");
   const f = fx.getContext("2d");
   const bub = d.querySelector(".ny-bub");
   const hoy = new Date();
@@ -116,7 +116,7 @@ function mostrar(real, faltan) {
   const azar = (a, z) => a + Math.random() * (z - a);
   /* lado para el sonido: -1 izquierda … 1 derecha */
   const lado = (x) => (x / W) * 2 - 1;
-  const punto = Math.round((pixel() * 2) / 3); /* píxel de los fuegos, igual que el de la ciudad */
+  const punto = Math.round((pixel() * 2) / 3); /* píxel de los fuegos: más fino que el del suelo, se ven lejos */
   const rejilla = (v) => Math.round(v / punto) * punto;
   function explotar(x, y, color, lejos = 0, mudo = false) {
     if (!mudo) sonido.estallar(lado(x), lejos);
@@ -168,7 +168,7 @@ function mostrar(real, faltan) {
   function titulo(t) {
     letras = letras || armarTitulo();
     const S = Math.min(W * 0.9 / 54, (H * 0.32) / 28, 600 / 54);
-    const x0 = (W - 54 * S) / 2, y0 = H * 0.06 + pixel() * 5; /* bajo la guirnalda */
+    const x0 = (W - 54 * S) / 2, y0 = H * 0.07;
     const vuelta = suave((t - VUELTA) / 4000);
     const r = vuelta ? wm?.getBoundingClientRect() : null;
     const hay = r && r.width && r.bottom > 0 && r.top < H;
