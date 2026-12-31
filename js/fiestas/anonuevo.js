@@ -9,6 +9,7 @@ import { CSS_ENTRADA, HTML_CAB, LLEGADA, otraOveja, crearEntrada } from "./entra
 import { TRAJE_KX } from "./trajes.js";
 import { dialogos } from "./dialogos.js";
 import { crearSonido } from "./sonido.js";
+import { desbloquear } from "./fondo.js";
 
 const KEY = "kixki-ny";
 const TITULO = 51000; /* salen los cohetes que forman el título */
@@ -25,7 +26,7 @@ const CSS = `#ny{position:fixed;inset:0;z-index:2147483647;overflow:hidden;trans
 #ny .ny-conf{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 #ny .ny-gesto .ny-ov{transform:translateX(20px)}#ny .ny-gesto .ny-ov .ny-copa{visibility:hidden}
 #ny .ny-manos b{position:absolute;translate:-50% 0;color:#ffd45e;font:52px/1 'Jersey 10',monospace;text-shadow:3px 3px 0 #7a1f5c,0 0 10px #150c33}
-#ny .ny-sonar{position:absolute;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));z-index:4;padding:8px 14px;background:#ffd45e;color:#2b1a5e;border:2px solid #fff;font:16px 'Pixelify Sans',monospace;cursor:pointer}
+#ny .ny-sonar{position:absolute;left:50%;translate:-50% 0;top:22%;white-space:nowrap;animation:ny-titila 1s steps(2) infinite;z-index:4;padding:14px 22px;background:#ffd45e;color:#2b1a5e;border:2px solid #fff;font:16px 'Pixelify Sans',monospace;cursor:pointer}
 #ny .ny-bub{position:absolute;z-index:3;left:8px;bottom:180px;width:min(320px,calc(100% - 16px));box-sizing:border-box;padding:12px 14px;background:#fffaf0;color:#2b1a5e;border:3px solid #2b1a5e;box-shadow:5px 5px 0 #0006;font:19px/1.25 'Pixelify Sans',monospace;transition:opacity .5s}
 #ny .ny-bub::after{content:"";position:absolute;top:100%;left:var(--cola,50%);margin-left:-9px;border:9px solid transparent;border-top-color:#2b1a5e}
 #ny .ny-feliz{position:absolute;left:0;right:0;text-align:center;color:#ffd45e;font:clamp(40px,9vw,88px)/1 'Jersey 10',monospace;text-shadow:4px 4px 0 #7a1f5c,0 0 18px #150c33,0 0 30px #150c33;opacity:0;scale:.6;transition:opacity .5s,scale .5s cubic-bezier(.3,1.8,.5,1)}
@@ -52,6 +53,7 @@ function guardarAsistencia(anio) {
   }
   /* el logro: si Kixki aún no cargó, se otorga solo más tarde (ver definiciones.js) */
   window.KXQ?.grant?.("anonuevo");
+  desbloquear();
 }
 
 /* faltan: ms hasta la medianoche (cuenta atrás) o null si ya pasó */
@@ -67,7 +69,7 @@ function mostrar(real, faltan) {
   d.tabIndex = -1;
   d.setAttribute("role", "dialog");
   d.setAttribute("aria-label", en ? "Happy New Year" : "Feliz Año Nuevo");
-  d.innerHTML = `<canvas></canvas><canvas></canvas><canvas></canvas><canvas></canvas><canvas class="ny-fx"></canvas><canvas></canvas>${HTML_CAB}<div class="ny-duo"><div class="ny-kx"><i class="ny-sombra"></i>${svg(FOTOGRAMAS.happy, "happy")}${svg(FOTOGRAMAS.idle, "idle")}${TRAJE_KX}${COPA}</div>${otraOveja(COPA)}</div><canvas class="ny-conf"></canvas><b class="ny-feliz"></b><div class="ny-manos" hidden><b>6</b><b>7</b></div><button type="button" class="ny-sonar" hidden>${en ? "🔊 Turn sound on" : "🔊 Activar sonido"}</button><div class="ny-bub" style="opacity:0" aria-live="polite"></div><button type="button" class="ny-saltar">${en ? "Skip ✕" : "Saltar ✕"}</button><i class="ny-puerta" hidden></i><i class="ny-puerta d" hidden></i>`;
+  d.innerHTML = `<canvas></canvas><canvas></canvas><canvas></canvas><canvas></canvas><canvas class="ny-fx"></canvas><canvas></canvas>${HTML_CAB}<div class="ny-duo"><div class="ny-kx"><i class="ny-sombra"></i>${svg(FOTOGRAMAS.happy, "happy")}${svg(FOTOGRAMAS.idle, "idle")}${TRAJE_KX}${COPA}</div>${otraOveja(COPA)}</div><canvas class="ny-conf"></canvas><b class="ny-feliz"></b><div class="ny-manos" hidden><b>6</b><b>7</b></div><button type="button" class="ny-sonar" hidden>${en ? "🔊 Tap to turn sound on" : "🔊 Toca para activar el sonido"}</button><div class="ny-bub" style="opacity:0" aria-live="polite"></div><button type="button" class="ny-saltar">${en ? "Skip ✕" : "Saltar ✕"}</button><i class="ny-puerta" hidden></i><i class="ny-puerta d" hidden></i>`;
   /* todo lo demás queda desactivado */
   const otros = [...document.body.children].filter((n) => !n.inert);
   otros.forEach((n) => (n.inert = true));
@@ -165,6 +167,67 @@ function mostrar(real, faltan) {
   }
 
   const suave = (p) => 1 - (1 - Math.min(1, Math.max(0, p))) ** 3;
+  /* «¡Feliz año!» también nace de los fuegos: tres cohetes y las chispas forman las letras */
+  let frase = null;
+  function armarFrase() {
+    const c = document.createElement("canvas");
+    const g = c.getContext("2d", { willReadFrequently: true });
+    const letra = "30px 'Jersey 10',monospace";
+    g.font = letra;
+    c.width = Math.ceil(g.measureText(feliz.textContent).width) + 4;
+    c.height = 34;
+    g.font = letra;
+    g.textBaseline = "top";
+    g.fillText(feliz.textContent, 2, 2);
+    const datos = g.getImageData(0, 0, c.width, c.height).data;
+    const pts = [];
+    for (let i = 3; i < datos.length; i += 4)
+      if (datos[i] > 120) {
+        const n = (i - 3) / 4;
+        pts.push({ x: n % c.width, y: Math.floor(n / c.width), a: azar(0, 6.283), r: azar(0.3, 1) });
+      }
+    return { pts, ancho: c.width, boom: [] };
+  }
+  function felicitar(t, top) {
+    const desde = t - (TITULO + 7000);
+    if (desde < 0) return;
+    frase = frase || armarFrase();
+    const S = Math.min((W * 0.88) / frase.ancho, 4.5);
+    const x0 = (W - frase.ancho * S) / 2;
+    const centro = (i) => x0 + (frase.ancho * S * (2 * i + 1)) / 6;
+    const cy = top + 17 * S;
+    const sube = desde / 900;
+    for (let i = 0; i < 3; i++) {
+      if (sube < 1) {
+        f.fillStyle = "#fff3c4";
+        f.fillRect(centro(i), H * 0.75 + (cy - H * 0.75) * suave(sube), 4, 9);
+      } else if (!frase.boom[i]) {
+        frase.boom[i] = true;
+        explotar(centro(i), cy, COLORES[(i * 2 + 1) % COLORES.length]);
+      }
+    }
+    if (sube < 1) return;
+    const p = Math.min(1, (desde - 900) / 1400);
+    const e = suave(p);
+    const abre = Math.sin(Math.PI * p) * S * 7;
+    const puntos = frase.pts.map((q) => {
+      const cx = centro(Math.min(2, Math.floor((q.x / frase.ancho) * 3)));
+      return [
+        cx + (x0 + q.x * S - cx) * e + Math.cos(q.a) * abre * q.r,
+        cy + (top + q.y * S - cy) * e + Math.sin(q.a) * abre * q.r,
+      ];
+    });
+    /* blanco con sombra rosa, igual que el título de la portada */
+    f.globalAlpha = 1 - suave((t - VUELTA) / 1500);
+    f.fillStyle = "#ff5fb0";
+    for (const [x, y] of puntos) f.fillRect(x + S, y + S, S, S);
+    for (const [x, y] of puntos) {
+      f.fillStyle = Math.random() < 0.012 ? "#ffd45e" : "#fff";
+      f.fillRect(x, y, S, S);
+    }
+    f.globalAlpha = 1;
+  }
+
   function titulo(t) {
     letras = letras || armarTitulo();
     const S = Math.min(W * 0.9 / 54, (H * 0.32) / 28, 600 / 54);
@@ -209,7 +272,7 @@ function mostrar(real, faltan) {
         f.fillRect(x - lado / 2, y - lado / 2, lado, lado);
       }
     });
-    feliz.style.top = `${y0 + 28 * S + 8}px`;
+    felicitar(t, y0 + 28 * S + 16);
   }
 
   /* bocadillo sobre quien habla, con su colita */
@@ -320,7 +383,6 @@ function mostrar(real, faltan) {
       wm.style.opacity = "0";
     }
     if (wm && t >= VUELTA + 3900 && wmOpacidad !== null) wm.style.opacity = wmOpacidad;
-    feliz.classList.toggle("ya", t > TITULO + 7500 && t < VUELTA);
     if (t > VUELTA) d.classList.add("fin");
     if (t > VUELTA + 4600) d.classList.remove("on");
     const final = t > TITULO - 1000;
@@ -385,7 +447,7 @@ function mostrar(real, faltan) {
       const resta = cuenta ? faltan - (performance.now() - ini - t0) : 0;
       if (resta > 0) setTimeout(() => guardarAsistencia(anio), resta);
       else guardarAsistencia(anio);
-    }
+    } else desbloquear(); /* también al probar con ?anonuevo */
   }
   /* la barra del navegador en el móvil cambia el alto: no vale la pena redibujar la ciudad */
   const ajustar = () => {
@@ -394,6 +456,7 @@ function mostrar(real, faltan) {
   /* mientras dura, ninguna tecla llega al escritorio; Esc sale antes */
   const tecla = (e) => {
     e.stopImmediatePropagation();
+    sonido.despertar();
     if (e.key === "Escape") cerrar();
   };
   d.querySelector(".ny-saltar").addEventListener("click", cerrar);

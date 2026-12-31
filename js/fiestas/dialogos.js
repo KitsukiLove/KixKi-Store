@@ -28,6 +28,8 @@ export function dialogos(anio, cuenta) {
       ["Kixki: Revisé mi lista de venganzas: te perdono todos los toques. Casi todos. 📝", "Kixki: I checked my revenge list: all your pokes are forgiven. Almost all. 📝"]],
     [46000, 50800, 2,
       ["Las dos: ¡Salud! Por ti y por todo lo que viene. ¡Beee! 🥂", "Both: Cheers! To you and everything ahead. Baaa! 🥂"]],
+    [53000, 59800, 1,
+      ["Ovejita: Gracias por estar en la página justo hoy… de verdad me hiciste muy feliz. 💜", "Ovejita: Thank you for being on the page today of all days… you really made me happy. 💜"]],
     /* despedida, con el título ya formado */
     [60000, 64300, 2,
       ["Las dos: Y no lo olvides: ¡eres muy pro! Nos vemos en la tienda. 💜", "Both: And never forget: you're super pro! See you at the store. 💜"]],
