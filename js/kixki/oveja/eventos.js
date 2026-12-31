@@ -107,6 +107,7 @@ export function iniciar() {
     const t = root.getAttribute("data-theme");
     if (t === prevTheme) return;
     prevTheme = t;
+    if (root.dataset.autotema) return; /* lo cambió el estreno o la cuenta regresiva: no es un logro */
     emit("theme", { dark: t === "dark" });
     if (K.mode === "sleep" && !K.snooze) {
       setMode("idle");

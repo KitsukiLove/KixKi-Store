@@ -51,7 +51,7 @@ const PACKS = [
       "Shizuku",
     ],
   ],
-  ["🎧", "Música", "Para escuchar y descargar tu música.", ["Poweramp", "SpotiFLAC", "ClassiPod"]],
+  ["🎧", "Música", "Para escuchar y descargar tu música.", ["Poweramp", "SpotiFLAC", "Mornye", "ClassiPod"]],
   [
     "⚡",
     "Optimización",

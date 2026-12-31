@@ -6,13 +6,41 @@
 import { guardar, leer } from "../../core/store.js";
 export let catalogoJson, metaApps, categorias;
 
+/* Lote de Año Nuevo: sale tras ver la cinemática o desde el 2 de enero. ?anonuevo lo previsualiza. */
+function loteActivo() {
+  if (Date.now() >= new Date(2027, 0, 2)) return (window.KX_LOTE = true);
+  try {
+    window.KX_LOTE =
+      localStorage.getItem("kixki-ny") === "2027" ||
+      (new URLSearchParams(location.search).has("anonuevo") &&
+        !!sessionStorage.getItem("kixki-lote"));
+  } catch (e) {
+    window.KX_LOTE = false;
+  }
+  return window.KX_LOTE;
+}
+
+async function sumarLote(cat) {
+  try {
+    const lote = await (await fetch("data/anonuevo.json")).json();
+    cat.categories.forEach((c) => {
+      c.apps = c.apps.map((a) => lote.cambios[a.name] || a).concat(lote.apps[c.id] || []);
+    });
+    cat.categories.push({ ...lote.pc, apps: lote.apps.pc });
+  } catch (e) {
+    window.KX_LOTE = false; /* sin lote: queda el catálogo normal */
+  }
+  return cat;
+}
+
 /* getJ comparte la descarga: tienda.js pide los mismos JSON y antes se bajaban dos veces (window.KXJ guarda las promesas) */
 const getJ = (window.KXJ_get = (u) =>
   (window.KXJ = window.KXJ || {})[u] ||
   (window.KXJ[u] = (async () => {
     try {
       const r = await fetch(u);
-      return r.ok ? await r.json() : null;
+      const j = r.ok ? await r.json() : null;
+        return j && u === "apps.json" && loteActivo() ? await sumarLote(j) : j;
     } catch (e) {
       return null;
     }
@@ -35,6 +63,7 @@ export const META = {
   dia: ["Día a día", "#d6a84a"],
   mensajeria: ["Mensajería", "#d86ae0"],
   sistemas: ["Sistemas", "#8e9aaf"],
+  pc: ["Para PC", "#5b8def"],
 };
 
 /** Carga los datos. Devuelve false si no se pudo cargar el catálogo (la página queda con un aviso). */

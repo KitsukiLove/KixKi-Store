@@ -25,6 +25,14 @@ export const now = () => Date.now();
 /** Pausa asíncrona: `await wait(500)`. */
 export const wait = (ms) => new Promise((resolver) => setTimeout(resolver, ms));
 
+/** Cambia claro/oscuro sin que cuente como si lo hubiera hecho la persona (ni logro ni comentario). */
+export const temaAutomatico = (tema) => {
+  const raiz = document.documentElement;
+  raiz.dataset.autotema = "1";
+  raiz.setAttribute("data-theme", tema);
+  setTimeout(() => delete raiz.dataset.autotema, 0);
+};
+
 /** ¿La persona pidió menos animaciones en su sistema? */
 export const reducirMovimiento = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 

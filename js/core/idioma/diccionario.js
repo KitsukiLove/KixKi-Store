@@ -93,6 +93,7 @@ const TRADUCCIONES = {
   "Inicio": "Home",
   "Buscar": "Search",
   "Tema": "Theme",
+  "Carpetas": "Folders",
   "Más": "More",
   "Ejecutar": "Run",
   "saltavallas.exe": "fencejump.exe",

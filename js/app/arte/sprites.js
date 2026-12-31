@@ -611,3 +611,7 @@ export const SHEEP = [
 export const CLOUD = [".....cc.....", "...cccccc...", "..cccccccc..", "cccccccccccc"];
 
 export const CLOUD2 = ["..cccc..", ".cccccc.", "cccccccc"];
+
+/* la categoría «Para PC» reutiliza los dibujos de Sistemas */
+ICO.pc = ICO.sistemas;
+ICF.pc = ICF.sistemas;

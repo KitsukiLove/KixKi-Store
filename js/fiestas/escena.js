@@ -1,328 +1,154 @@
-/* Decorado de Año Nuevo en «pixel 3D»: dibujado en 2D, con caras de frente, costado y techo.
-   Pocas formas y colores planos, como los fondos de la portada. Todo usa el píxel de las ovejas.
-   El fondo puede ser "ciudad" o "campo": cambia FONDO, o prueba con ?anonuevo&fondo=campo. */
-const FONDO = "ciudad";
+/* Decorado 2.5D de Año Nuevo: cielo, ciudad lejana, ciudad con río y balcón. Cada capa es un lienzo. */
 const R = Math.random;
-const entre = (a, b) => a + R() * (b - a);
-const TINTA = "#160f38";
-
-/* lo que mide en pantalla un píxel de las ovejas (en escritorio van escaladas ×1.5) */
-export const pixel = () => (matchMedia("(min-width:900px) and (min-height:560px)").matches ? 9 : 6);
-
-export const caja = (g, color, x, y, w, h) => {
+const grad = (g, x0, y0, x1, y1, ...c) => {
+  const l = g.createLinearGradient(x0, y0, x1, y1);
+  c.forEach((v, i) => l.addColorStop(i / (c.length - 1), v));
+  return l;
+};
+const cara = (g, color, ...p) => {
   g.fillStyle = color;
-  g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  g.beginPath();
+  p.forEach(([x, y]) => g.lineTo(x, y));
+  g.fill();
 };
-/* lienzo de «celdas» que se agranda en múltiplos exactos: cada celda mide u píxeles en pantalla */
-export function lienzo(cv, W, H, u) {
-  cv.width = Math.ceil(W / u);
-  cv.height = Math.ceil(H / u);
-  cv.style.width = `${cv.width * u}px`;
-  cv.style.height = `${cv.height * u}px`;
-  cv.style.imageRendering = "pixelated";
-  return cv.getContext("2d");
-}
-
-/* suelo de baldosas en perspectiva: las juntas se van al punto de fuga (cx, horizonte).
-   `lados(y)` devuelve [desde, hasta] de cada fila. */
-export function suelo(g, { y0, y1, cx, horizonte, lados, colores, ancho = 12, alto = 6 }) {
-  const a = (y1 - horizonte) / ancho;
-  const medio = (y0 + y1) / 2 - horizonte;
-  const b = (medio * medio) / alto;
-  for (let y = y0; y < y1; y++) {
-    const d = y + 0.5 - horizonte;
-    const fila = Math.floor(b / d);
-    const [desde, hasta] = lados(y);
-    for (let x = Math.round(desde); x < hasta; x++) {
-      const col = Math.floor(((x + 0.5 - cx) / d) * a);
-      caja(g, colores[(((col + fila) % 2) + 2) % 2], x, y, 1, 1);
-    }
-  }
-}
-
-/* bloque en 3D: frente, costado (el que mira al centro) y techo, con contorno.
-   (x, y) = esquina de arriba del frente; (dx, dy) = hacia dónde se va el fondo del bloque */
-function bloque(g, x, y, w, base, dx, dy, tono) {
-  x = Math.round(x);
-  y = Math.round(y);
-  w = Math.round(w);
-  dx = Math.round(dx);
-  dy = Math.round(dy);
-  const n = Math.abs(dx);
-  const alza = (i) => Math.round((dy * (i + 1)) / n);
-  const costado = (i) => (dx > 0 ? x + w + i : x - 1 - i);
-  const caras = (ox, oy, techo, lado, frente) => {
-    for (let k = 1; k <= dy; k++) caja(g, techo, x + Math.round((dx * k) / dy) + ox, y - k + oy, w, 1);
-    for (let i = 0; i < n; i++) caja(g, lado, costado(i) + ox, y - alza(i) + oy, 1, base - y + alza(i));
-    caja(g, frente, x + ox, y + oy, w, base - y);
-  };
-  for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) caras(ox, oy, TINTA, TINTA, TINTA);
-  caras(0, 0, tono.techo, tono.lado, tono.frente);
-  caja(g, tono.borde, x, y, w, 1);
-  return { costado, alza, n };
-}
-
-const estrella = (g, x, y, color) => {
-  caja(g, color, x - 1, y, 3, 1);
-  caja(g, color, x, y - 1, 1, 3);
+const luz = (g, x, y, r, color) => {
+  const l = g.createRadialGradient(x, y, 0, x, y, r);
+  l.addColorStop(0, color);
+  l.addColorStop(1, "#0000");
+  g.fillStyle = l;
+  g.fillRect(x - r, y - r, r * 2, r * 2);
 };
 
-function cielo(g, m) {
-  const { w, h, luna } = m;
-  /* franjas planas, como el cielo de noche de la portada */
-  for (const [color, desde] of [["#130b30", 0], ["#1b1143", 0.26], ["#261858", 0.4], ["#34236e", 0.5]])
-    caja(g, color, 0, h * desde, w, h);
-  for (let i = 0; i < w / 3; i++)
-    caja(g, i % 3 ? "#7a66b8" : "#fff4d6", R() * w, R() * h * 0.46, 1, 1);
-  /* luna en cuarto, como la de la portada */
-  const { x, y, r } = luna;
-  for (let j = -r; j <= r; j++) {
-    const m1 = Math.round(Math.sqrt(r * r - j * j));
-    for (let i = -m1; i <= m1; i++)
-      if ((i - r * 0.55) ** 2 + (j + r * 0.3) ** 2 > r * r * 0.8) caja(g, "#ffe08a", x + i, y + j, 1, 1);
-  }
-}
+const mezcla = (a, b, k) => `rgb(${a.map((v, i) => (v + (b[i] - v) * k) | 0)})`;
+const BRUMA = [132, 78, 140];
+const linea = (g, color, ancho, ...p) => {
+  g.strokeStyle = color;
+  g.lineWidth = ancho;
+  g.beginPath();
+  p.forEach(([x, y]) => g.lineTo(x, y));
+  g.stroke();
+};
 
-/* montañas escalonadas, igual que las de la portada */
-function montanas(g, m) {
-  const { w, h } = m;
-  const base = Math.round(h * (0.61 - m.sube));
-  for (const [cx, alto, color] of [[0.16, 0.19, "#2b1d66"], [0.86, 0.15, "#2b1d66"], [0.52, 0.12, "#392879"]]) {
-    const n = Math.round(h * alto);
-    for (let j = 0; j < n; j++) {
-      const medio = 2 + Math.floor(j / 2) * 2;
-      caja(g, color, w * cx - medio, base - n + j, medio * 2, 1);
+/* ciudad vista desde arriba: cajas 3D proyectadas, de lejos a cerca */
+function ciudad(g, W, H, hy) {
+  const F = H * 0.9, C = 60;
+  const P = (x, y, z) => [W / 2 + (F * x) / z, hy + (F * (C - y)) / z];
+  const suelo = hy + (F * C) / 1800;
+  g.fillStyle = grad(g, 0, suelo, 0, H, "#6b3f78", "#1a1240", "#080620");
+  g.fillRect(-20, suelo, W + 40, H - suelo);
+  const calle = (x) => Math.abs((((x + 22) % 110) + 110) % 110 - 55) < 11;
+  /* avenidas con faros y luces traseras */
+  for (let x = -1463; x < 1500; x += 110) {
+    linea(g, "#ffb45e55", 5, P(x, 0, 1800), P(x, 0, 90));
+    for (let z = 100; z < 1500; z *= 1.045)
+      for (const [dx, col] of [[-4, "#fff3c4"], [4, "#ff5d6e"]])
+        if (R() < 0.6) linea(g, col, Math.min(3, 500 / z), P(x + dx, 0, z), P(x + dx, 0, z * 1.015));
+  }
+  const rio = [330, 440];
+  let puente = false, torre = false;
+  const caja = (x, z, w, d, h, luces) => {
+    const k = Math.min(1, z / 1700);
+    const lx = x > 0 ? x : x + w;
+    cara(g, mezcla([22, 15, 54], BRUMA, k), P(lx, h, z), P(lx, h, z + d), P(lx, 0, z + d), P(lx, 0, z));
+    cara(g, mezcla([104, 82, 168], BRUMA, k), P(x, h, z), P(x + w, h, z), P(x + w, h, z + d), P(x, h, z + d));
+    const [a, t] = P(x, h, z), [b, base] = P(x + w, 0, z);
+    g.fillStyle = mezcla([44, 29, 92], BRUMA, k);
+    g.fillRect(a, t, b - a, base - t);
+    linea(g, "#c9b6ff55", 1, [a, t], [b, t]);
+    const paso = z < 260 ? 7 : 5, tam = Math.max(1.2, Math.min(3.5, 420 / z));
+    for (let i = a + 2; i < b - tam; i += paso)
+      for (let j = t + 3; j < Math.min(base - 2, H); j += paso)
+        if (R() < luces) {
+          g.fillStyle = R() < 0.75 ? "#ffd98a" : R() < 0.5 ? "#9fe8ff" : "#ff9ec8";
+          g.fillRect(i, j, tam, tam);
+        }
+  };
+  for (let z = 1700; z > 95; z *= 0.925) {
+    if (!torre && z < 560) {
+      torre = true;
+      const x = -70;
+      caja(x, z, 26, 24, 75, 0.5);
+      caja(x + 5, z + 4, 16, 16, 100, 0.55);
+      linea(g, "#e9ddff", 2, P(x + 13, 100, z + 4), P(x + 13, 128, z + 4));
+      luz(g, ...P(x + 13, 128, z + 4), 14, "#ff5d8f");
+    }
+    if (z < rio[1] && z > rio[0]) {
+      if (!puente) {
+        puente = true;
+        const [, y0] = P(0, 0, rio[1]), [, y1] = P(0, 0, rio[0]);
+        g.fillStyle = grad(g, 0, y0, 0, y1, "#8a5aa0", "#17245a");
+        g.fillRect(-20, y0, W + 40, y1 - y0);
+        for (let i = 0; i < W / 3; i++) {
+          g.fillStyle = ["#ffd98a88", "#ff9ec866", "#9fe8ff66"][i % 3];
+          g.fillRect(R() * W, y0 + R() * (y1 - y0), 2 + R() * 10, 1.5);
+        }
+        const x = 40;
+        cara(g, "#1b1145", P(x, 6, rio[1]), P(x + 16, 6, rio[1]), P(x + 16, 6, rio[0]), P(x, 6, rio[0]));
+        for (const lado of [x, x + 16])
+          for (let q = rio[0]; q <= rio[1]; q += 9) luz(g, ...P(lado, 8, q), 5, "#ffd45e");
+      }
+      continue;
+    }
+    const medio = ((W / 2 + 40) * z) / F;
+    for (let x = -Math.ceil(medio / 22) * 22; x < medio; x += 22) {
+      if (calle(x + 8) || R() < 0.08) continue;
+      const alto = R() < 0.05 && z > 220 ? 50 + R() * 30 : 5 + R() * R() * (z < 200 ? 24 : 36);
+      caja(x, z, 11 + R() * 6, z * 0.045, alto, 0.12 + R() * 0.3);
     }
   }
-  caja(g, "#2b1d66", 0, base, w, h - base);
 }
 
-const TONOS = [
-  { frente: "#47359a", lado: "#2f2274", techo: "#8069d6", borde: "#a996ee" },
-  { frente: "#3d418f", lado: "#292c6c", techo: "#6c7ccc", borde: "#97a8ea" },
-  { frente: "#5a3892", lado: "#3d2570", techo: "#9a68c4", borde: "#c592e0" },
-];
-
-function ciudad(g, m) {
-  const { w, h, sube } = m;
-  const base = h;
-  /* fila de atrás: solo siluetas */
-  for (let x = -3, n = 0; x < w; n++) {
-    const ancho = Math.round(entre(9, 14));
-    const y = Math.round(h * (0.62 - sube + 0.03 * ((n * 2) % 3)));
-    caja(g, "#3a2a7c", x, y, ancho, base - y);
-    caja(g, "#5543a0", x, y, ancho, 1);
-    x += ancho + Math.round(entre(1, 4));
+/* terraza en lo alto de nuestra torre: suelo, fachada que cae, barandal de cristal y luces */
+function balcon(g, W, H) {
+  const riel = H * 0.79, piso = H * 0.89, fin = W + 14;
+  g.fillStyle = grad(g, 0, piso, 0, H, "#6b529e", "#33235f");
+  g.fillRect(-20, piso, W + 40, H - piso);
+  for (let i = -8; i <= 8; i++) linea(g, "#2a1c55", 2, [W / 2 + i * W * 0.11, piso], [W / 2 + i * W * 0.2, H]);
+  linea(g, "#e9ddff", 4, [-20, piso], [W + 20, piso]);
+  /* cristal */
+  g.fillStyle = grad(g, 0, riel, 0, piso, "#bfe4ff30", "#bfe4ff0a");
+  g.fillRect(-20, riel, fin + 20, piso - riel);
+  for (let x = 6; x <= fin; x += (fin - 6) / 4) {
+    linea(g, "#ffffff2e", 9, [x + 46, riel + 8], [x + 20, piso - 6]);
+    g.fillStyle = grad(g, x - 4, 0, x + 4, 0, "#f4edff", "#5f46a0");
+    g.fillRect(x - 4, riel, 8, piso - riel);
   }
-  /* fila de delante: pocos edificios grandes, separados, en 3D */
-  const cuantos = Math.max(4, Math.round(w / 21));
-  const paso = w / cuantos;
-  const alturas = [0.65, 0.61, 0.58, 0.67, 0.63, 0.69];
-  const lista = Array.from({ length: cuantos }, (_, i) => {
-    const ancho = Math.round(paso * 0.55);
-    const x = Math.round(paso * i + (paso - ancho) / 2);
-    const lejos = (x + ancho / 2 - w / 2) / (w / 2);
-    return { x, ancho, lejos, y: Math.round(h * (alturas[(i + 1) % alturas.length] - sube)), tono: TONOS[i % TONOS.length], i };
+  linea(g, "#f4edff", 9, [-20, riel], [fin, riel], [fin + 4, riel + 3]);
+  linea(g, "#6b529e", 4, [-20, riel + 7], [fin, riel + 7]);
+  /* guirnalda de luces */
+  linea(g, "#150d33", 2, ...Array.from({ length: 21 }, (_, i) => [-20 + ((W + 40) * i) / 20, 8 + (i / 20) * (1 - i / 20) * H * 0.22]));
+  for (let i = 0; i <= 10; i++) {
+    const t = i / 10, x = -20 + (W + 40) * t, y = 13 + t * (1 - t) * H * 0.22;
+    luz(g, x, y, 16, "#ffd45e99");
+    g.fillStyle = "#fff3c4";
+    g.fillRect(x - 3, y - 3, 6, 7);
+  }
+}
+
+export function pintar([cielo, lejos, medio, frente], W, H) {
+  const [c, l, m, f] = [cielo, lejos, medio, frente].map((k) => {
+    k.width = W + 40;
+    k.height = H;
+    const g = k.getContext("2d");
+    g.translate(20, 0);
+    return g;
   });
-  /* de las orillas hacia el centro, para que se tapen como deben */
-  lista.sort((a, b) => Math.abs(b.lejos) - Math.abs(a.lejos));
-  for (const e of lista) {
-    const dx = (e.lejos < 0 ? 1 : -1) * Math.max(2, Math.round(2 + Math.abs(e.lejos) * 4));
-    const c = bloque(g, e.x, e.y, e.ancho, base, dx, 5, e.tono);
-    /* ventanas grandes y pocas */
-    for (let j = e.y + 4; j < base - 3; j += 6) {
-      for (let i = e.x + 2; i <= e.x + e.ancho - 4; i += 5)
-        caja(g, R() < 0.2 ? "#ffd45e" : e.tono.lado, i, j, 2, 3);
-      for (let k = 1; k < c.n - 1; k += 3) caja(g, "#221860", c.costado(k), j - c.alza(k), 1, 3);
-    }
-    /* un detalle en la azotea, solo en algunos */
-    const mx = Math.round(e.x + e.ancho / 2 + dx / 2);
-    if (e.i % 3 === 0) bloque(g, mx - 2, e.y - 6, 4, e.y - 2, Math.sign(dx) * 2, 2, e.tono);
-    else if (e.i % 3 === 2) {
-      caja(g, "#a996ee", mx, e.y - 9, 1, 7);
-      m.balizas.push([mx, e.y - 10]);
-    }
+  const hy = H * 0.48;
+  c.fillStyle = grad(c, 0, 0, 0, H * 0.56, "#07061f", "#231856", "#7a3f8c", "#f08aa8");
+  c.fillRect(-20, 0, W + 40, H);
+  for (let i = 0; i < W * 0.3; i++) {
+    c.fillStyle = `rgba(255,255,255,${R()})`;
+    c.fillRect(R() * W, R() * H * 0.4, 1.5, 1.5);
   }
-}
-
-/* casita 3D con tejado */
-function casa(g, x, suelo_, w, alto, lado) {
-  const y = suelo_ - alto;
-  bloque(g, x, y, w, suelo_, lado * 4, 3, { frente: "#8069d6", lado: "#4d3a9e", techo: "#4d3a9e", borde: "#a996ee" });
-  /* tejado a dos aguas visto de frente, con su largo hacia atrás */
-  const medio = Math.ceil(w / 2) + 1;
-  const cx = x + w / 2;
-  const tri = (ox, oy, color) => {
-    for (let j = 0; j < medio; j++) caja(g, color, cx - j - 1 + ox, y - medio + j + 1 + oy, j * 2 + 2, 1);
-  };
-  for (let k = 4; k >= 1; k--) tri(lado * k, -Math.round(k * 0.75), k === 4 ? TINTA : "#a8476f");
-  tri(0, -1, TINTA);
-  tri(0, 0, "#e0709a");
-  caja(g, "#ffd45e", x + 2, y + 2, 3, 3);
-  caja(g, TINTA, x + w - 5, y + 2, 3, alto - 2);
-}
-
-function pino(g, x, base, alto) {
-  caja(g, "#160f38", x - 1, base - 2, 3, 2);
-  for (let j = 0; j < alto; j++) {
-    const k = 1 + Math.floor(j / 2);
-    caja(g, "#2f9c86", x - k, base - 2 - alto + j, k, 1);
-    caja(g, "#1f6f68", x, base - 2 - alto + j, k + 1, 1);
-  }
-}
-
-function campo(g, m) {
-  const { w, h, sube } = m;
-  /* colinas escalonadas con orilla verde, como en la portada */
-  const loma = (alto, amp, periodo, fase) => (x) => Math.round((h * alto + amp * Math.sin(x / periodo + fase)) / 2) * 2;
-  const capa = (f, orilla, relleno) => {
-    for (let x = 0; x < w; x += 2) {
-      const y = f(x);
-      caja(g, relleno, x, y, 2, h - y);
-      caja(g, orilla, x, y, 2, 2);
-    }
-  };
-  const atras = loma(0.57 - sube, 5, 13, 1);
-  capa(atras, "#2f9c86", "#1d4f5e");
-  for (const k of [0.08, 0.13, 0.9]) pino(g, Math.round(w * k), atras(w * k) + 2, 12);
-  casa(g, Math.round(w * 0.26), atras(w * 0.3) + 5, 12, 9, 1);
-  casa(g, Math.round(w * 0.66), atras(w * 0.7) + 7, 10, 8, -1);
-  const delante = loma(0.66 - sube, 4, 17, 4);
-  capa(delante, "#3fb598", "#1b3f55");
-  for (const k of [0.19, 0.8, 0.94]) pino(g, Math.round(w * k), delante(w * k) + 2, 15);
-}
-
-/* nochebuena en maceta, dibujada píxel a píxel (15 × 19) */
-const PLANTA = [
-  "......OOO......", ".....OLMDO.....", "..OO.OLMDO.OO..", ".OLMOOLMDOOMDO.", ".OLMMOLMDOMMDO.",
-  "..OLMMOMDOMDO..", "OOOOLMMMDMDOOOO", "OLMMOOMMDDOOMDO", "OLMMMMOMDOMMDDO", ".OOLMMMMMDDDOO.",
-  "...OOOMMDOOO...", ".OOOOOOOOOOOOO.", ".OBBBBBBBBBBSO.", ".OOOOOOOOOOOOO.", "..OTTTTTTTSSO..",
-  "..OYYYYYYYYYO..", "..OTTTTTTTSSO..", "...OTTTTTSSO...", "...OOOOOOOOO...",
-];
-const COLOR = { O: TINTA, L: "#8ee6a8", M: "#3fb57f", D: "#23786a", B: "#ffb29a", T: "#e07a66", S: "#a84d5c", Y: "#ffd45e" };
-function maceta(g, x, base, lado) {
-  const y = base - PLANTA.length;
-  caja(g, "#2a1c5c", x, base - 1, 15, 3); /* sombra en el suelo */
-  PLANTA.forEach((fila, j) => {
-    for (let i = 0; i < 15; i++) {
-      const c = fila[lado > 0 ? i : 14 - i];
-      if (c !== ".") caja(g, COLOR[c], x + i, y + j, 1, 1);
-    }
-  });
-  /* flores */
-  for (const [fx, fy] of [[4, 4], [10, 7], [3, 8]]) {
-    const px = x + (lado > 0 ? fx : 14 - fx);
-    estrella(g, px, y + fy, "#ff5f8f");
-    caja(g, "#ffd45e", px, y + fy, 1, 1);
-  }
-}
-
-/* balcón en 3D con el mismo píxel que las ovejas. `pies` = fila donde pisan */
-function balcon(g, m, w, h, pies, margen) {
-  const fondo = pies - 13; /* orilla de atrás del suelo: las ovejas pisan bien dentro */
-  const cx = w / 2;
-  const izq = margen + 4;
-  const der = w - margen - 5;
-  const abre = (y) => Math.round((y - fondo) * 0.45);
-  /* suelo */
-  suelo(g, {
-    y0: fondo, y1: h, cx, horizonte: fondo - 34,
-    lados: (y) => [izq - abre(y), der + 1 + abre(y)],
-    colores: ["#6d55b8", "#5f49a6"], ancho: 13, alto: 5,
-  });
-  caja(g, "#43327f", izq, fondo, der - izq + 1, 2);
-  /* alfombra, también en perspectiva */
-  for (let y = fondo + 5; y <= pies + 7; y++) {
-    const medio = 26 + Math.round((y - fondo - 5) * 0.3);
-    const orilla = y < fondo + 7 || y > pies + 5;
-    caja(g, TINTA, cx - medio - 1, y, medio * 2 + 2, 1);
-    caja(g, "#ffc95a", cx - medio, y, medio * 2, 1);
-    if (!orilla) caja(g, "#b14c88", cx - medio + 2, y, medio * 2 - 4, 1);
-  }
-  caja(g, TINTA, cx - 30, pies + 8, 60, 1);
-  /* barandal de atrás: balaustres y pasamanos con grosor */
-  const poste = (x, y, alto) => {
-    caja(g, TINTA, x - 2, y - alto - 1, 5, alto + 2);
-    caja(g, "#b39cf0", x - 1, y - alto, 2, alto);
-    caja(g, "#7459c0", x + 1, y - alto, 1, alto);
-  };
-  for (let x = izq + 8; x < der - 4; x += 8) poste(x, fondo, 8);
-  const riel = fondo - 9;
-  caja(g, TINTA, izq, riel - 2, der - izq, 6);
-  caja(g, "#e4d8ff", izq, riel - 1, der - izq, 2);
-  caja(g, "#9a80dc", izq, riel + 1, der - izq, 2);
-  /* barandales de los lados, que se vienen hacia ti */
-  for (const [x, lado] of [[izq, -1], [der, 1]]) {
-    for (let y = fondo + 11; y < h + 9; y += 11) poste(x + lado * abre(y), y, 8 + Math.round((y - fondo) / 6));
-    for (let y = fondo; y < h + 9; y++) {
-      const px = x + lado * abre(y);
-      const ry = y - 9 - Math.round((y - fondo) / 6);
-      caja(g, TINTA, px - 2, ry - 1, 5, 4);
-      caja(g, "#e4d8ff", px - 1, ry, 3, 1);
-      caja(g, "#9a80dc", px - 1, ry + 1, 3, 1);
-    }
-  }
-  /* postes altos en las esquinas, con farol, y la guirnalda entre ellos */
-  const punta = fondo - (w > h ? 44 : 36); /* en pantallas anchas, por encima de los edificios */
-  const cuelga = (x) => {
-    const p = (x - izq) / (der - izq);
-    return Math.round(punta + 4 + 24 * p * (1 - p));
-  };
-  for (let x = izq; x <= der; x++) caja(g, "#8a72d0", x, cuelga(x), 1, 1);
-  const focos = Math.round((der - izq) / 11);
-  for (let i = 1; i < focos; i++) {
-    const x = Math.round(izq + ((der - izq) * i) / focos);
-    const y = cuelga(x) + 1;
-    caja(g, TINTA, x - 2, y, 5, 4);
-    caja(g, ["#ffd45e", "#ff8fc7", "#7ee8fa"][i % 3], x - 1, y + 1, 3, 2);
-  }
-  for (const x of [izq, der]) {
-    poste(x, fondo, fondo - punta - 1);
-    caja(g, TINTA, x - 4, punta - 7, 9, 9);
-    caja(g, "#ffd45e", x - 3, punta - 5, 7, 6);
-    caja(g, "#fff4d6", x - 1, punta - 4, 3, 4);
-    caja(g, "#e4d8ff", x - 3, punta - 6, 7, 1);
-  }
-  maceta(g, izq - 3, fondo + 5, 1);
-  maceta(g, der - 11, fondo + 5, -1);
-}
-
-/* lo poco que se mueve: estrellas que titilan y balizas o luciérnagas */
-function vida(g, m) {
-  const { w, h } = m;
-  const estrellas = Array.from({ length: Math.round(w / 9) }, () => [Math.round(R() * w), Math.round(R() * h * 0.45), R() * 6]);
-  const bichos = m.fondo === "campo" ? Array.from({ length: 9 }, () => [R() * w, entre(0.55, 0.68) * h, R() * 6]) : [];
-  return (t) => {
-    const s = t / 1000;
-    g.clearRect(0, 0, w, h);
-    for (const [x, y, fase] of estrellas)
-      if (Math.sin(s * 1.6 + fase * 3) > 0.55) estrella(g, x, y, "#fff4d6");
-      else caja(g, "#7a66b8", x, y, 1, 1);
-    if (Math.sin(s * 3) > 0) for (const [x, y] of m.balizas) caja(g, "#ff5fb0", x - 1, y - 1, 3, 2);
-    for (const [x, y, fase] of bichos)
-      if (Math.sin(s * 2 + fase * 4) > 0.2)
-        caja(g, "#ffe08a", x + Math.sin(s * 0.7 + fase) * 3, y + Math.cos(s + fase) * 2, 1, 1);
-  };
-}
-
-/* lienzos: [cielo, lejos, medio, vivo, frente]. Devuelve la función que anima las luces. */
-export function pintar(lienzos, W, H) {
-  const u = pixel();
-  const [gc, gl, gm, gv, gf] = lienzos.map((k) => lienzo(k, W + 40, H, u));
-  const w = lienzos[0].width;
-  const h = lienzos[0].height;
-  const ancha = W > H;
-  const fondo = new URLSearchParams(location.search).get("fondo") === "campo" ? "campo" : FONDO;
-  const luna = {
-    x: Math.round(w * (ancha ? 0.83 : 0.78)),
-    y: Math.round(h * (ancha ? 0.2 : 0.38)),
-    r: Math.max(6, Math.round(Math.min(w, h) * 0.075)),
-  };
-  const m = { w, h, luna, fondo, sube: ancha ? 0.1 : 0, balizas: [] };
-  cielo(gc, m);
-  montanas(gl, m);
-  (fondo === "campo" ? campo : ciudad)(gm, m);
-  /* los pies de las ovejas quedan a 6 % del borde */
-  balcon(gf, m, w, h, Math.round((H * 0.94) / u), Math.round(20 / u));
-  return vida(gv, m);
+  luz(c, W * 0.82, H * 0.11, 80, "#cdbbff66");
+  c.fillStyle = "#fff4d6";
+  c.beginPath();
+  c.arc(W * 0.82, H * 0.11, 22, 0, 7);
+  c.fill();
+  /* montañas y horizonte */
+  for (const [alto, color] of [[0.09, "#8d5591"], [0.05, "#6c427f"]])
+    cara(l, color, [-20, H * 0.56], ...Array.from({ length: 13 }, (_, i) => [-20 + ((W + 40) * i) / 12, hy - R() * H * alto]), [W + 20, H * 0.56]);
+  ciudad(m, W, H, hy);
+  luz(l, W / 2, hy, W * 0.7, "#ffb0c866");
+  balcon(f, W, H);
 }

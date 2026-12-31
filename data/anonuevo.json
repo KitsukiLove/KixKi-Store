@@ -1,0 +1,358 @@
+{
+ "pc": {
+  "id": "pc",
+  "e": "💻",
+  "t": "Para PC",
+  "s": "Programas para tu computadora"
+ },
+ "apps": {
+  "musica": [
+   {
+    "name": "LatentJam",
+    "tag": "Reproductor",
+    "desc": "Música local y sin conexión, sin cuenta ni anuncios. Su aleatorio SMART elige canciones de tu biblioteca que combinan con la actual. Android 7.0+.",
+    "links": [
+     [
+      "Abrir",
+      "https://github.com/Nikita-sud/latentjam"
+     ]
+    ],
+    "added": "2027-01-01",
+    "tip": "Está en beta; la versión de computadora es alfa. Editar etiquetas modifica tus archivos."
+   },
+   {
+    "name": "Mochy",
+    "tag": "Streaming",
+    "desc": "Reproductor libre para escuchar YouTube Music en Android.",
+    "links": [
+     [
+      "Abrir",
+      "https://github.com/realidkroo/Mochy-Music"
+     ]
+    ],
+    "added": "2027-01-01",
+    "tip": "En desarrollo, puede tener errores. Usarlo puede incumplir los términos de YouTube: es bajo tu riesgo. Según tu región puede pedir VPN."
+   }
+  ],
+  "fotos": [
+   {
+    "name": "Findex",
+    "tag": "Archivos",
+    "desc": "Explorador con pestañas, análisis de almacenamiento, bóveda cifrada, comprimidos y red (SMB, FTP, SFTP, WebDAV). Android 8.0+.",
+    "links": [
+     [
+      "Abrir",
+      "https://github.com/aiyu-ayaan/Findex"
+     ]
+    ],
+    "added": "2027-01-01"
+   },
+   {
+    "name": "Flying Carpet",
+    "tag": "Transferencias",
+    "desc": "Pasa archivos entre celular y computadora creando un punto Wi-Fi directo o usando tu red.",
+    "links": [
+     [
+      "Abrir",
+      "https://f-droid.org/packages/dev.spiegl.flyingcarpet"
+     ]
+    ],
+    "added": "2027-01-01",
+    "tip": "La versión 10 no transfiere con la 9 o anteriores: actualiza ambos equipos."
+   },
+   {
+    "name": "AbsentMotion",
+    "tag": "Editor de video",
+    "desc": "Alternativa libre a CapCut y Alight Motion: capas, línea de tiempo y animación, todo en tu dispositivo. Android, iOS y computadora.",
+    "links": [
+     [
+      "Abrir",
+      "https://github.com/Comett1225/AbsentMotion"
+     ]
+    ],
+    "added": "2027-01-01",
+    "tip": "Pide Android 13+ de 64 bits; para Android 8 a 12 descarga la versión «compatible»."
+   }
+  ],
+  "decoracion": [
+   {
+    "name": "Smart Island",
+    "tag": "Isla dinámica",
+    "desc": "Píldora alrededor de la cámara con avisos, música, llamadas, carga y temporizadores. Sin cuenta ni analíticas.",
+    "links": [
+     [
+      "Abrir",
+      "https://github.com/agupta07505/SmartIsland"
+     ]
+    ],
+    "added": "2027-01-01",
+    "tip": "Necesita permisos sensibles (superposición y avisos). Shizuku es opcional."
+   }
+  ],
+  "pantalla": [
+   {
+    "name": "Coffee",
+    "tag": "Pantalla encendida",
+    "desc": "Evita que la pantalla se apague, con un botón en ajustes rápidos y temporizador. Android 10+.",
+    "links": [
+     [
+      "Abrir",
+      "https://apt.izzysoft.de/fdroid/index/apk/com.openappslabs.coffee"
+     ]
+    ],
+    "added": "2027-01-01",
+    "tip": "Gasta batería: apágalo al terminar."
+   }
+  ],
+  "utilidad": [
+   {
+    "name": "RvSystem Monitor",
+    "tag": "Monitor",
+    "desc": "Muestra CPU, GPU, memoria, batería y red, con ventana flotante. Android 14+.",
+    "links": [
+     [
+      "Abrir",
+      "https://github.com/Rve27/RvSystem-Monitor"
+     ]
+    ],
+    "added": "2027-01-01",
+    "tip": "Algunas lecturas necesitan root o Shizuku."
+   }
+  ],
+  "internet": [
+   {
+    "name": "Solipsism Browser",
+    "tag": "Navegador",
+    "desc": "Navegador con barra lateral para usar con una mano, bloqueo de anuncios, incógnito y escáner QR. Android 8.0+.",
+    "links": [
+     [
+      "Abrir",
+      "https://f-droid.org/packages/com.krystelligence.solipsism"
+     ]
+    ],
+    "added": "2027-01-01"
+   }
+  ],
+  "privacidad": [
+   {
+    "name": "Ghost Mode",
+    "tag": "Sin llamadas",
+    "desc": "Quien te llame oye que no estás disponible, pero los datos móviles siguen funcionando.",
+    "links": [
+     [
+      "Abrir",
+      "https://github.com/Foxlape/GhostMode"
+     ]
+    ],
+    "added": "2027-01-01",
+    "priv": true,
+    "tip": "Necesita Shizuku o root y cambia ajustes de red. Mientras esté activo no recibirás llamadas."
+   }
+  ],
+  "control": [
+   {
+    "name": "Morphe",
+    "tag": "Parcheador",
+    "desc": "Parchea YouTube, YouTube Music y Reddit en tu celular para quitar anuncios. Sin root.",
+    "links": [
+     [
+      "Abrir",
+      "https://github.com/MorpheApp"
+     ]
+    ],
+    "added": "2027-01-01",
+    "tip": "Modificar esas apps puede incumplir sus términos. Descárgalo solo de sus canales oficiales."
+   }
+  ],
+  "dia": [
+   {
+    "name": "Th3 Anime",
+    "tag": "Anime · Beta",
+    "desc": "Descubre anime popular y reciente, busca series y guarda tus favoritas.",
+    "links": [
+     [
+      "Abrir",
+      "https://github.com/Th3-Anime/Th3-Anime"
+     ]
+    ],
+    "added": "2027-01-01",
+    "tip": "Es beta: pasa el APK por VirusTotal antes de instalarlo."
+   }
+  ],
+  "emulacion": [
+   {
+    "name": "Horizon",
+    "tag": "Minecraft Java en Rust",
+    "desc": "Minecraft Java reescrito desde cero en Rust para ganar rendimiento; funciona con mundos y servidores existentes.",
+    "links": [
+     [
+      "Abrir",
+      "https://github.com/horizon-rust/horizon"
+     ]
+    ],
+    "added": "2027-01-01",
+    "tip": "Necesitas tu propia copia de Minecraft Java. Descarga solo de playhorizon.dev o de sus Releases."
+   }
+  ],
+  "pc": [
+   {
+    "name": "Limusic",
+    "tag": "YouTube Music",
+    "desc": "Cliente de escritorio nativo y sin anuncios. Windows, macOS y Linux.",
+    "links": [
+     [
+      "Abrir",
+      "https://github.com/SimoHypers/limusic"
+     ]
+    ],
+    "added": "2027-01-01",
+    "tip": "En Linux es AppImage y pide glibc 2.39+, libmpv 2 y WebKitGTK 4.1: puede fallar en NixOS o Void. En macOS no está firmado. No es oficial."
+   },
+   {
+    "name": "Sonora",
+    "tag": "Streaming",
+    "desc": "Cliente nativo para tus servicios de música y archivos locales. Tiene Flatpak, útil si Limusic no te abre.",
+    "links": [
+     [
+      "Abrir",
+      "https://github.com/sonorahq/sonora"
+     ]
+    ],
+    "added": "2027-01-01",
+    "tip": "No sirve para descargar ni saltarse suscripciones."
+   },
+   {
+    "name": "ArtCraft",
+    "tag": "Arte con IA",
+    "desc": "Estudio para crear imágenes y video con IA componiendo en 2D y 3D.",
+    "links": [
+     [
+      "Abrir",
+      "https://getartcraft.com/apps"
+     ]
+    ],
+    "added": "2027-01-01",
+    "tip": "Algunos modelos de IA pueden requerir cuenta o pago."
+   },
+   {
+    "name": "LibreOffice",
+    "tag": "Ofimática",
+    "desc": "Suite libre de documentos, hojas de cálculo y presentaciones; abre archivos de Office.",
+    "links": [
+     [
+      "Abrir",
+      "https://es.libreoffice.org"
+     ]
+    ],
+    "added": "2027-01-01"
+   },
+   {
+    "name": "Rainmeter",
+    "tag": "Personalizar Windows",
+    "desc": "Widgets y temas para el escritorio de Windows.",
+    "links": [
+     [
+      "Abrir",
+      "https://www.rainmeter.net"
+     ]
+    ],
+    "added": "2027-01-01",
+    "tip": "Instala temas solo de fuentes confiables."
+   },
+   {
+    "name": "Sandboxie Plus",
+    "tag": "Aislamiento",
+    "desc": "Ejecuta programas en una caja aislada en Windows.",
+    "links": [
+     [
+      "Abrir",
+      "https://sandboxie-plus.com"
+     ]
+    ],
+    "added": "2027-01-01",
+    "tip": "No es protección total: no abras malware a propósito."
+   },
+   {
+    "name": "FXSound",
+    "tag": "Audio",
+    "desc": "Mejora y ecualiza el sonido de Windows.",
+    "links": [
+     [
+      "Abrir",
+      "https://www.fxsound.com"
+     ]
+    ],
+    "added": "2027-01-01"
+   },
+   {
+    "name": "Recuva",
+    "tag": "Recuperar archivos",
+    "desc": "Recupera archivos borrados en Windows.",
+    "links": [
+     [
+      "Abrir",
+      "https://apps.microsoft.com/detail/xp8lgt18lss4qs?hl=es-ES&gl=ES"
+     ]
+    ],
+    "added": "2027-01-01",
+    "tip": "No guardes nada en ese disco antes de recuperar."
+   },
+   {
+    "name": "Eraser",
+    "tag": "Borrado seguro",
+    "desc": "Borra archivos sobrescribiéndolos para que no se recuperen.",
+    "links": [
+     [
+      "Abrir",
+      "https://sourceforge.net/projects/eraser"
+     ]
+    ],
+    "added": "2027-01-01",
+    "tip": "Es irreversible: revisa bien antes."
+   },
+   {
+    "name": "Bulk Crap Uninstaller",
+    "tag": "Desinstalador",
+    "desc": "Desinstala muchos programas a la vez y limpia restos.",
+    "links": [
+     [
+      "Abrir",
+      "https://github.com/BCUninstaller/Bulk-Crap-Uninstaller"
+     ]
+    ],
+    "added": "2027-01-01",
+    "tip": "Revisa la lista antes de borrar."
+   },
+   {
+    "name": "TranslucentTB",
+    "tag": "Barra de tareas",
+    "desc": "Vuelve transparente la barra de tareas en Windows 10 y 11.",
+    "links": [
+     [
+      "Abrir",
+      "https://github.com/TranslucentTB/TranslucentTB"
+     ]
+    ],
+    "added": "2027-01-01"
+   }
+  ]
+ },
+ "cambios": {
+  "SpotiFLAC": {
+   "name": "Mornye",
+   "tag": "Descargas · antes SpotiFLAC",
+   "old": [
+    "SpotiFLAC"
+   ],
+   "links": [
+    [
+     "Abrir",
+     "https://github.com/mornyeapp/Mornye"
+    ]
+   ],
+   "added": "2027-01-01",
+   "desc": "El nuevo nombre de SpotiFLAC: reproduce y descarga música con extensiones, en celular y computadora.",
+   "tip": "En la pestaña Repo añade un repositorio de extensiones (enlace de GitHub con registry.json). No es oficial de ningún servicio: úsalo solo con contenido que puedas descargar legalmente."
+  }
+ }
+}
