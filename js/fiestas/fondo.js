@@ -122,7 +122,8 @@ export function desbloquear() {
 
 try {
   estado = localStorage.getItem(ON);
-  if (estado !== null) montar();
+  if (/[?&]ver2027\b/.test(location.search)) desbloquear();
+  else if (estado !== null) montar();
   else if (localStorage.getItem("kixki-ny")) desbloquear();
 } catch (e) {
   /* sin almacenamiento */

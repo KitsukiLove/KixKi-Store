@@ -8,7 +8,8 @@ export let catalogoJson, metaApps, categorias;
 
 /* Lote de Año Nuevo: sale tras ver la cinemática o desde el 2 de enero. ?anonuevo lo previsualiza. */
 function loteActivo() {
-  if (Date.now() >= new Date(2027, 0, 2)) return (window.KX_LOTE = true);
+  if (Date.now() >= new Date(2027, 0, 2) || /[?&]ver2027\b/.test(location.search))
+    return (window.KX_LOTE = true);
   try {
     window.KX_LOTE =
       localStorage.getItem("kixki-ny") === "2027" ||
