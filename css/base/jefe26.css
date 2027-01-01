@@ -1,0 +1,127 @@
+/* ---------- 2026.exe · la pelea ---------- */
+#v26{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;font-family:"Pixelify Sans",monospace}
+html.v26on #kixki,html.v26on #pet{visibility:hidden}
+.v26-telon{position:absolute;inset:-30px;pointer-events:auto;background:#0d0620b3}
+.v26-actor,.v26-trozo,.v26-pum,.v26-globo,.v26-astilla{position:absolute;left:0;top:0}
+.v26-jefe,.v26-o{transition:translate .5s steps(10)}
+.v26-jefe{width:132px;height:119px;z-index:3}
+@media (max-width:600px){.v26-jefe{width:96px;height:87px}}
+.v26-m{display:none;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 6px #ff3fa4)}
+[data-g="a"]>.m-a,[data-g="b"]>.m-b,[data-g="golpe"]>.m-golpe{display:block}
+.v26-jefe[data-hp="2"]>.v26-m{filter:drop-shadow(-3px 0 0 #3fe8ff) drop-shadow(3px 0 0 #ff3fa4)}
+.v26-jefe[data-hp="1"]>.v26-m{filter:drop-shadow(-5px 2px 0 #3fe8ff) drop-shadow(5px -2px 0 #ff3fa4) saturate(2)}
+.v26-jefe.aturdido>.v26-m{filter:brightness(1.6) drop-shadow(0 0 10px #fff)}
+.v26-o{width:60px;height:45px;z-index:4}
+.v26-o>svg{position:static;width:100%;height:auto;transform-origin:50% 50%}
+.v26-o>.spr{width:76px}
+.v26-kx>.kk-f{display:none}
+.v26-kx[data-g="idle"]>.f-idle,.v26-kx[data-g="talk"]>.f-talk,.v26-kx[data-g="walkB"]>.f-walkB,.v26-kx[data-g="happy"]>.f-happy,.v26-kx[data-g="jump"]>.f-jump{display:block}
+.v26-alreves>svg{transform:scaleX(-1)}
+.v26-lupa{position:absolute;right:-14px;top:6px;width:18px;height:18px;border:4px solid #ffd45e;background:#3fe8ff66}
+.v26-lupa::after{content:"";position:absolute;right:-9px;bottom:-9px;width:5px;height:12px;background:#ffd45e;rotate:-45deg}
+.v26-alreves .v26-lupa{right:auto;left:-14px;scale:-1 1}
+
+.v26-globo{z-index:9;width:max-content;max-width:min(270px,calc(100vw - 16px));box-sizing:border-box;padding:8px 12px;background:#fffaf0;color:#2b1a5e;border:3px solid #2b1a5e;box-shadow:5px 5px 0 #0006;font:17px/1.25 "Pixelify Sans",monospace;transition:translate .2s steps(3);pointer-events:none}
+.v26-globo b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#6b3fe0}
+.v26-globo[data-n="2026.exe"]{background:#1c0f33;color:#fff;border-color:#ff3fa4}
+.v26-globo[data-n="2026.exe"] b{color:#3fe8ff}
+.v26-globo::after{content:"";position:absolute;left:clamp(6px,var(--cola,50%),calc(100% - 20px));top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#2b1a5e}
+.v26-globo[data-n="2026.exe"]::after{border-top-color:#ff3fa4}
+.v26-globo.abajo::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#2b1a5e}
+.v26-globo.abajo[data-n="2026.exe"]::after{border-top-color:transparent;border-bottom-color:#ff3fa4}
+body>.v26-globo{position:fixed;z-index:2147483100}
+
+/* ventanas de alerta */
+.v26-ventana,.v26-golpe{position:relative;pointer-events:auto;box-sizing:border-box;width:min(330px,calc(100vw - 28px));background:var(--surface);color:var(--ink);border:3px solid var(--line);box-shadow:7px 7px 0 #0008;text-align:center}
+.v26-ventana header,.v26-golpe header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 6px 5px 10px;background:var(--line);color:#fff;font-size:15px;text-align:left}
+.v26-ventana.mal header{background:#c22342}
+.v26-ventana.bien header{background:#2a8a48}
+.v26-x,.v26-boton{font:inherit;cursor:pointer;border:2px solid #2b1a5e}
+.v26-x{width:30px;height:28px;background:#e0344a;color:#fff}
+.v26-cuerpo{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px}
+.v26-cuerpo svg:not(.v26-grieta){width:36px;flex:none}
+.v26-cuerpo p{margin:0;font-size:18px}
+.v26-boton{margin:0 0 12px;padding:8px 26px;background:var(--pri);color:var(--pri-ink);box-shadow:3px 3px 0 var(--sh)}
+.v26-boton:active{transform:translateY(2px)}
+.v26-x:disabled,.v26-boton:disabled{opacity:.4;cursor:default}
+.v26 button:focus-visible,.v26-guarida:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.v26-carga{height:12px;margin:0 14px 12px;border:2px solid var(--line)}
+.v26-carga i{display:block;height:100%;width:0;background:#3ea24d}
+.mal .v26-carga i{background:#e0344a}
+.v26-centro{position:absolute;left:50%;top:42%;translate:-50% -50%;z-index:6}
+.v26-dos{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:22px;padding-bottom:12vh;z-index:6}
+.v26-dos .v26-ventana{width:min(280px,calc(100vw - 28px))}
+.v26-grieta{position:absolute;inset:0;width:100%;height:100%;fill:none;overflow:visible;pointer-events:none}
+.v26-astilla{z-index:7;margin:0}
+.v26-flecha{position:absolute;right:6px;top:40px;width:0;height:0;border:14px solid transparent;border-bottom:20px solid #ffd45e;border-top:0;filter:drop-shadow(2px 2px 0 #2b1a5e);animation:v26-senala .6s steps(3) infinite alternate}
+@keyframes v26-senala{to{translate:0 10px}}
+.v26-titulo{position:absolute;left:0;right:0;bottom:16%;z-index:8;text-align:center;color:#fff;animation:v26-tiembla .18s steps(2) 8}
+.v26-titulo b{display:block;font:400 clamp(52px,13vw,110px)/1 "Jersey 10",monospace;text-shadow:-5px 0 #3fe8ff,5px 0 #ff3fa4,0 6px #12081f}
+.v26-titulo em{display:inline-block;font-style:normal;padding:4px 14px;background:#c22342;border:3px solid #fff;letter-spacing:3px}
+@keyframes v26-tiembla{50%{translate:6px -2px}}
+
+/* pelea */
+.v26-hud{position:absolute;left:50%;translate:-50% 0;pointer-events:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:min(430px,calc(100% - 24px));padding:8px 10px;box-sizing:border-box;z-index:5;background:var(--surface);color:var(--ink);border:3px solid var(--line);box-shadow:5px 5px 0 var(--sh)}
+.v26-hud p{margin:6px 0;font-size:14px}
+.v26-fila{display:grid;grid-template-columns:82px 1fr;align-items:center;gap:8px}
+.v26-fila b{color:#e0344a;font-size:18px;line-height:1.1;letter-spacing:3px}
+.v26-hp,.v26-vida{display:flex;gap:3px;margin:2px 0}
+.v26-hp i,.v26-vida i{flex:1;height:10px;border:2px solid var(--line);background:#e0344a}
+.v26-hp i.no{background:transparent}
+.v26-vida i{background:transparent}
+.v26-vida i.si{background:#ffc23a}
+.v26-no{font:inherit;font-size:13px;background:var(--surface2);color:var(--ink);border:2px solid var(--line);cursor:pointer}
+.v26-golpe{position:absolute;left:50%;top:32%;translate:-50% 0;width:min(440px,calc(100vw - 28px));z-index:6}
+.v26-tiro{position:relative;height:22px;margin:14px 16px;border:3px solid var(--line)}
+.v26-tiro u{position:absolute;top:0;height:100%;background:#3ea24d}
+.v26-tiro i{position:absolute;top:-8px;width:6px;height:38px;margin-left:-3px;background:#e0344a}
+.v26-golpe .v26-boton{padding:12px 44px;font-size:20px}
+.v26-pum{z-index:8;font:400 58px/1 "Jersey 10",monospace;color:#ffd45e;text-shadow:4px 4px 0 #c22342;rotate:-8deg}
+.v26-px{position:absolute;z-index:7;width:7px;height:7px;pointer-events:none}
+.v26-rayo{width:11px;height:11px;opacity:0;animation:v26-rayo .45s steps(2) forwards}
+@keyframes v26-rayo{15%,75%{opacity:1}100%{opacity:0}}
+.v26-destello{position:fixed;inset:0;z-index:2147483200;pointer-events:none;opacity:0}
+.v26-trozo{pointer-events:none;z-index:1}
+.v26-trozo>*{display:block;width:100%!important;height:100%!important;margin:0!important}
+.v26-trozo .deco{position:absolute!important;top:-21.43%!important;height:142.86%!important}
+
+/* lo corrompido */
+.v26-robada{outline:3px dashed #ff3fa4!important;outline-offset:3px;cursor:pointer}
+html.v26-logo h1 .lw,html.v26-logo h1 .wm{filter:none!important}
+html.v26-logo h1 .deco,html.v26-logo h1 .wm .c-arriba,html.v26-logo h1 .wm .c-lado,html.v26-logo h1 .wm .top3d{display:none}
+html.v26-logo h1 .wm path.sh{display:inline}
+#desk .di.v26-robada svg{background:none!important;outline:0!important;box-shadow:none!important;filter:saturate(.55)!important}
+#desk .di.v26-robada span,#desk .di.v26-robada em{text-shadow:-2px 0 #3fe8ff,2px 0 #ff3fa4}
+#desk .di.v26-robada em{display:block!important}
+html:not(.dsk) #desk .di.v26-robada{background:var(--surface)!important;box-shadow:0 -3px 0 var(--line),0 3px 0 var(--line),-3px 0 0 var(--line),3px 0 0 var(--line)!important}
+#desk .di.v26-sin svg{opacity:.25}
+
+/* la corrupción a pantalla completa */
+.v26-mosaico{position:fixed;left:0;top:0;width:100%;height:100%;z-index:2147483300;image-rendering:pixelated}
+.v26-reescribe{position:fixed;left:50%;top:58%;translate:-50% 0;z-index:2147483400;width:min(420px,calc(100vw - 28px));padding:10px;box-sizing:border-box;text-align:center;background:#12081f;color:#fff;border:3px solid #ff3fa4;font:18px "Pixelify Sans",monospace}
+.v26-reescribe p{margin:0}
+.v26-reescribe b{font:400 46px/1 "Jersey 10",monospace;color:#3fe8ff}
+/* cubre la recarga; si algo falla, se quita solo */
+html.v26-tapado::after{content:"";position:fixed;inset:0;z-index:2147483290;background:#12081f;animation:v26-destapa 0s 9s forwards}
+@keyframes v26-destapa{to{visibility:hidden}}
+
+/* ---------- la página que dejó 2026.exe ---------- */
+.v26-dano{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
+.v26-parche{position:absolute;width:64px;height:32px;opacity:.85}
+.v26-parche svg,.v26-zarpazo svg{display:block;width:100%;height:100%}
+.v26-zarpazo{position:absolute;width:96px;height:96px;fill:#ff3fa4;opacity:.45}
+html.v26-inf #desk .di:nth-child(3n+2) svg{rotate:-9deg}
+html.v26-inf #desk .di:nth-child(5n+1) svg{rotate:12deg;translate:2px 5px}
+html.v26-inf #desk .di:nth-child(4n+3) svg{clip-path:polygon(0 0,62% 0,62% 22%,80% 22%,80% 38%,100% 38%,100% 100%,0 100%)}
+html.v26-inf #desk .di:nth-child(7n+4) span{text-shadow:-2px 0 #3fe8ff,2px 0 #ff3fa4}
+html.v26-inf h1{rotate:-2.5deg}
+html.v26-inf h1 svg{filter:drop-shadow(-2px 0 0 #3fe8ff) drop-shadow(2px 0 0 #ff3fa4)}
+html.v26-falla h1{translate:9px -2px}
+html.v26-falla h1 svg{filter:drop-shadow(-12px 0 0 #3fe8ff) drop-shadow(12px 0 0 #ff3fa4)}
+.v26-guarida{position:fixed;right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;background:none;border:0;cursor:pointer;font-family:"Pixelify Sans",monospace}
+html.dsk .v26-guarida{right:440px}
+.v26-mini{display:block;width:80px;height:72px}
+.v26-reto{padding:3px 9px;font-size:13px;background:#c22342;color:#fff;border:2px solid #fff;box-shadow:3px 3px 0 #0006}
+.v26-guarida:hover .v26-reto{background:#ffd45e;color:#2b1a5e}
+html.v26on .v26-guarida{display:none}
+@media (prefers-reduced-motion:reduce){.v26-flecha,.v26-titulo{animation:none}}

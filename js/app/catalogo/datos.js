@@ -14,6 +14,7 @@ function loteActivo() {
   try {
     window.KX_LOTE =
       localStorage.getItem("kixki-ny") === "2027" ||
+      !!sessionStorage.getItem("kixki-revancha") ||
       (new URLSearchParams(location.search).has("anonuevo") &&
         !!sessionStorage.getItem("kixki-lote"));
   } catch (e) {
@@ -42,7 +43,7 @@ const getJ = (window.KXJ_get = (u) =>
     try {
       const r = await fetch(u);
       const j = r.ok ? await r.json() : null;
-        return j && u === "apps.json" && loteActivo() ? await sumarLote(j) : j;
+      return j && u === "apps.json" && loteActivo() ? await sumarLote(j) : j;
     } catch (e) {
       return null;
     }

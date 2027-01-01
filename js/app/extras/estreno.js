@@ -131,6 +131,7 @@ async function saltar(fx, sonido) {
 }
 
 export async function estrenar() {
+  if (window.KX_2026) return; /* 2027 sigue secuestrado por 2026.exe */
   if (enMarcha || raiz.classList.contains("ny27")) return desbloquear();
   enMarcha = true;
   const en = idioma() === "en";

@@ -116,13 +116,16 @@ function montar() {
 }
 
 export function desbloquear() {
+  if (window.KX_2026) return;
   if (estado === null) guardar("1");
   montar();
 }
 
 try {
   estado = localStorage.getItem(ON);
-  if (/[?&]ver2027\b/.test(location.search)) desbloquear();
+  if (window.KX_2026) {
+    /* en 2026 no hay fuegos */
+  } else if (/[?&]ver2027\b/.test(location.search)) desbloquear();
   else if (estado !== null) montar();
   else if (localStorage.getItem("kixki-ny")) desbloquear();
 } catch (e) {

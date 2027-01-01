@@ -3,7 +3,20 @@
    Es la misma condición que usa el lote de apps (js/app/catalogo/datos.js). */
 (function () {
   try {
-    window.KX_2026 = !!localStorage.getItem("kixki-estilo") && !sessionStorage.getItem("kixki-revancha");
+    /* para repetir pruebas: ?reset2026 olvida el resultado de la pelea contra 2026.exe */
+    if (/[?&]reset2026\b/.test(location.search))
+      ["kixki-2026", "kixki-2026-perdido", "kixki-estilo"].forEach((k) =>
+        localStorage.removeItem(k)
+      );
+    window.KX_2026 =
+      !!localStorage.getItem("kixki-estilo") && !sessionStorage.getItem("kixki-revancha");
+  } catch (e) {
+    /* sin almacenamiento */
+  }
+  try {
+    /* venimos de la corrupción de 2026.exe: la pantalla nace tapada para que no se note la recarga */
+    if (sessionStorage.getItem("kixki-v26-entra"))
+      document.documentElement.classList.add("v26-tapado");
   } catch (e) {
     /* sin almacenamiento */
   }
@@ -14,6 +27,7 @@
     si =
       si ||
       localStorage.getItem("kixki-ny") === "2027" ||
+      !!sessionStorage.getItem("kixki-revancha") ||
       (/[?&]anonuevo\b/.test(location.search) && !!sessionStorage.getItem("kixki-lote"));
   } catch (e) {
     /* sin almacenamiento: queda el diseño de siempre hasta el 2 de enero */

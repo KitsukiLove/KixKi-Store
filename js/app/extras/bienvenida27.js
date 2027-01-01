@@ -48,7 +48,10 @@ function mostrar(lote) {
     })
     .join("");
   const cambios = Object.entries(lote.cambios)
-    .map(([viejo, a]) => `<p class="bv-cambio">🔁 ${viejo} ${t("ahora se llama", "is now called")} <b>${a.name}</b></p>`)
+    .map(
+      ([viejo, a]) =>
+        `<p class="bv-cambio">🔁 ${viejo} ${t("ahora se llama", "is now called")} <b>${a.name}</b></p>`
+    )
     .join("");
   const total = Object.values(lote.apps).reduce((n, l) => n + l.length, 0);
 
@@ -86,6 +89,7 @@ async function traerLote() {
 }
 
 export async function anunciar() {
+  if (window.KX_2026) return; /* las apps nuevas siguen bloqueadas */
   try {
     if (!$("#bv27")) mostrar(await traerLote());
   } catch (e) {
@@ -111,7 +115,7 @@ export function iniciar() {
     const arranque = $("#boot");
     if (arranque && !arranque.hidden && intentos++ < 20) return void setTimeout(ir, 400);
     /* si hay cinemática u otra ventana abierta (p. ej. las preguntas de Kixki), queda para la próxima visita */
-    if (!document.getElementById("ny") && !$(".ovl:not([hidden])")) anunciar();
+    if (!document.querySelector("#ny, #v26") && !$(".ovl:not([hidden])")) anunciar();
   };
   setTimeout(ir, 2500);
 }
