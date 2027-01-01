@@ -1,0 +1,288 @@
+{
+ "niveles": {
+  "ShizuCoreFetch": [
+   2,
+   "Necesita Shizuku"
+  ],
+  "Canta": [
+   2,
+   "Necesita Shizuku"
+  ],
+  "App Ops": [
+   2,
+   "Necesita Shizuku"
+  ],
+  "Display Toggle": [
+   2,
+   "Necesita Shizuku"
+  ],
+  "Inure": [
+   2,
+   "Necesita Shizuku o root"
+  ],
+  "PrivacyFlip": [
+   2,
+   "Necesita Shizuku o root"
+  ],
+  "CatSmoker": [
+   2,
+   "Necesita Shizuku o root"
+  ],
+  "Ghost Mode": [
+   2,
+   "Necesita Shizuku o root"
+  ],
+  "LADB": [
+   2,
+   "Necesita ADB o un permiso especial"
+  ],
+  "L.L.E": [
+   2,
+   "Necesita ADB o un permiso especial"
+  ],
+  "No More Background": [
+   2,
+   "Necesita Shizuku, ADB o root"
+  ],
+  "BatStats": [
+   2,
+   "Necesita Shizuku, ADB o root"
+  ],
+  "Ambient Music Mod": [
+   2,
+   "Necesita Shizuku o Magisk"
+  ],
+  "Shizuku": [
+   2,
+   "Hay que activarlo desde las opciones de desarrollador"
+  ],
+  "ShizukuPlus": [
+   2,
+   "Hay que activarlo desde las opciones de desarrollador"
+  ],
+  "Dhizuku": [
+   2,
+   "Hay que activarlo desde las opciones de desarrollador"
+  ],
+  "Termux": [
+   2,
+   "Se usa con comandos"
+  ],
+  "Morphe": [
+   2,
+   "Modifica otras apps (parcheo)"
+  ],
+  "Neo Backup": [
+   3,
+   "Necesita root para copiar los datos"
+  ],
+  "Fedora Linux": [
+   3,
+   "Instalas un sistema operativo: respalda antes"
+  ],
+  "Linux Mint": [
+   3,
+   "Instalas un sistema operativo: respalda antes"
+  ],
+  "Qubes OS": [
+   3,
+   "Instalas un sistema operativo: respalda antes"
+  ],
+  "GrapheneOS": [
+   3,
+   "Instalas un sistema operativo: respalda antes"
+  ],
+  "LineageOS": [
+   3,
+   "Instalas un sistema operativo: respalda antes"
+  ],
+  "App Manager": [
+   1,
+   "Más funciones con root o ADB"
+  ],
+  "SD Maid SE": [
+   1,
+   "Limpia más con root, Shizuku o ADB"
+  ],
+  "EnforceDoze": [
+   1,
+   "Más opciones con root"
+  ],
+  "Essentials": [
+   1,
+   "Algunas funciones usan Shizuku"
+  ],
+  "WEcho": [
+   1,
+   "Shizuku es opcional"
+  ],
+  "Smart Island": [
+   1,
+   "Shizuku es opcional"
+  ],
+  "RvSystem Monitor": [
+   1,
+   "Algunas lecturas piden root o Shizuku"
+  ]
+ },
+ "combina": {
+  "Shizuku": [
+   "Canta",
+   "App Ops",
+   "Inure"
+  ],
+  "F-Droid": [
+   "Droid-ify",
+   "IzzyOnDroid"
+  ],
+  "Obtainium": [
+   "GitHub"
+  ],
+  "LocalSend": [
+   "KDE Connect",
+   "Syncthing-Fork"
+  ],
+  "Canta": [
+   "ADL"
+  ],
+  "Signal": [
+   "Aegis Authenticator",
+   "Bitwarden"
+  ],
+  "Bitwarden": [
+   "Aegis Authenticator",
+   "Proton Mail"
+  ],
+  "Exodus": [
+   "TrackerControl"
+  ],
+  "Tor Browser": [
+   "Orbot"
+  ],
+  "Obsidian": [
+   "Syncthing-Fork"
+  ],
+  "Markor": [
+   "Syncthing-Fork"
+  ],
+  "Tasks.org": [
+   "Fossify Calendar"
+  ],
+  "Fossify Gallery": [
+   "Open Camera",
+   "Image Toolbox"
+  ],
+  "Image Toolbox": [
+   "DeJPEG"
+  ],
+  "Lawnchair": [
+   "Muzei"
+  ],
+  "HeliBoard": [
+   "GifBoard"
+  ],
+  "LeanType": [
+   "GifBoard"
+  ],
+  "LibreWolf": [
+   "SearXNG"
+  ],
+  "YTDLnis": [
+   "Auxio"
+  ],
+  "Material Files": [
+   "Gander"
+  ],
+  "Rainmeter": [
+   "TranslucentTB"
+  ],
+  "Bulk Crap Uninstaller": [
+   "Sandboxie Plus"
+  ],
+  "Limusic": [
+   "FXSound"
+  ]
+ },
+ "cambiar": {
+  "WhatsApp": [
+   "Signal",
+   "Session",
+   "Molly",
+   "Element (Matrix)"
+  ],
+  "Telegram": [
+   "Element (Matrix)",
+   "Signal"
+  ],
+  "Gmail": [
+   "Proton Mail",
+   "Tuta Mail"
+  ],
+  "YouTube": [
+   "NewPipe",
+   "LibreTube"
+  ],
+  "YouTube Music": [
+   "ArchiveTune",
+   "Mochy",
+   "Limusic"
+  ],
+  "Spotify": [
+   "ArchiveTune",
+   "Auxio",
+   "Gramophone"
+  ],
+  "Google Play": [
+   "Aurora Store",
+   "F-Droid",
+   "Droid-ify",
+   "Obtainium"
+  ],
+  "Gboard": [
+   "HeliBoard",
+   "LeanType",
+   "FlorisBoard"
+  ],
+  "Google Fotos": [
+   "Ente Photos",
+   "Fossify Gallery"
+  ],
+  "Google Maps": [
+   "CoMaps"
+  ],
+  "Chrome": [
+   "Iceraven",
+   "LibreWolf"
+  ],
+  "Buscador de Google": [
+   "SearXNG",
+   "Startpage"
+  ],
+  "Google Drive": [
+   "Syncthing-Fork"
+  ],
+  "AirDrop / Quick Share": [
+   "LocalSend",
+   "Flying Carpet"
+  ],
+  "Google Keep / Notion": [
+   "Obsidian",
+   "Markor"
+  ],
+  "Google Authenticator": [
+   "Aegis Authenticator"
+  ],
+  "Reddit": [
+   "RedReader"
+  ],
+  "Google Calendar": [
+   "Fossify Calendar"
+  ],
+  "Microsoft Office": [
+   "LibreOffice"
+  ],
+  "Truecaller": [
+   "Alternate"
+  ]
+ }
+}
