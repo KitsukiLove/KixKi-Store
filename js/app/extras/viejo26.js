@@ -38,7 +38,8 @@ async function correr() {
   }
   const velo = document.createElement("div");
   velo.id = "v26";
-  velo.innerHTML = `<div class="v26-hud"><b class="v26-hp"></b><div class="v26-vida"><i></i></div><p role="status"></p><button type="button" class="v26-no">${t("Ahora no", "Not now")}</button></div>`;
+  const fila = (n, h) => `<div class="v26-fila"><span>${n}</span>${h}</div>`;
+  velo.innerHTML = `<div class="v26-hud">${fila(t("Ovejas", "Sheep"), '<b class="v26-ov"></b>')}${fila("2026.exe", '<b class="v26-hp"></b>')}${fila(t("Golpe", "Charge"), '<div class="v26-vida"><i></i></div>')}<p role="status"></p><button type="button" class="v26-no">${t("Ahora no", "Not now")}</button></div>`;
   document.body.append(velo);
   raiz.classList.add("v26on");
   if (window.KXPET) KXPET.hold = true;
@@ -57,7 +58,7 @@ async function correr() {
 
   const jefe = nuevo("div", "v26-jefe", svg(JEFE, "jefe"));
   poner(jefe, innerWidth / 2 - 45, 180);
-  const casa = (i) => [innerWidth * (i ? 0.72 : 0.28) - 40, innerHeight - 290];
+  const casa = (i) => [innerWidth * (i ? 0.72 : 0.28) - 40, $(".v26-hud").offsetTop - 62];
   const ovejas = [
     svg(FOTOGRAMAS.idle, "idle"),
     spr(FLOJA.ojos, 4),
@@ -71,7 +72,27 @@ async function correr() {
   const logo = document.querySelector("h1 .lw") || document.querySelector("h1");
   const todo = () => [logo, ...document.querySelectorAll("#desk .di")];
   const robadas = () => todo().filter((e) => e.classList.contains("v26-robada"));
+  /* la versión nueva se rompe en trozos y cae; debajo ya está la de antes */
+  const derrumbar = (el) => {
+    const pieza = el === logo ? el : el.querySelector("svg");
+    const r = pieza.getBoundingClientRect(), cs = getComputedStyle(pieza);
+    if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
+    const N = 4;
+    el.trozos = [];
+    for (let y = 0; y < N; y++)
+      for (let x = 0; x < N; x++) {
+        const d = nuevo("div", "v26-trozo");
+        const copia = pieza.cloneNode(true);
+        for (const p of ["background", "outline", "filter"]) copia.style[p] = cs[p];
+        d.append(copia);
+        d.style.cssText = `width:${r.width}px;height:${r.height}px;translate:${r.left}px ${r.top}px;clip-path:inset(${(y * 100) / N}% ${100 - ((x + 1) * 100) / N}% ${100 - ((y + 1) * 100) / N}% ${(x * 100) / N}%)`;
+        d.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${azar(-18, 18)}px,${azar(50, 110)}px) rotate(${azar(-12, 12)}deg)`, opacity: 0 }], { duration: 800, delay: (N - 1 - y) * 350 + azar(0, 300), fill: "forwards", easing: "steps(8)" });
+        el.trozos.push(d);
+        setTimeout(() => d.remove(), 2400);
+      }
+  };
   const robar = (el) => {
+    derrumbar(el);
     el.classList.add("v26-robada");
     if (el === logo) return raiz.classList.add("v26-logo");
     const n = cats.find((c) => c.id === el.dataset.id)?.apps.length;
@@ -82,14 +103,17 @@ async function correr() {
     el.classList.toggle("v26-sin", !n);
   };
   const devolver = (el) => {
+    el.trozos?.forEach((d) => d.remove());
     el.classList.remove("v26-robada", "v26-sin");
     if (el === logo) return raiz.classList.remove("v26-logo");
     const em = el.querySelector("em");
     if (em?.dataset.ny) em.textContent = em.dataset.ny;
   };
   const pintar = () => {
-    $(".v26-hp").textContent = `${t("Ovejas", "Sheep")} ${"♥".repeat(vidas)}  2026.exe ${"♥".repeat(jefeVida)}`;
-    $(".v26-vida i").style.width = `${carga * 20}%`;
+    const vidasTxt = (n) => "♥".repeat(n) + "♡".repeat(3 - n);
+    $(".v26-ov").textContent = vidasTxt(vidas);
+    $(".v26-hp").textContent = vidasTxt(jefeVida);
+    $(".v26-vida i").style.width = `${carga * 25}%`;
   };
   const restaurar = () => robadas().forEach(devolver);
   let gen = 0;
@@ -101,7 +125,7 @@ async function correr() {
   /* tocar algo robado lo recupera (y no lo abre) */
   const tocar = (e) => {
     const el = e.target.closest?.(".v26-robada");
-    if (!el || carga >= 5) return;
+    if (!el || carga >= 4) return;
     e.preventDefault();
     e.stopPropagation();
     const r = el.getBoundingClientRect(), i = turno++ % 2;
@@ -111,7 +135,7 @@ async function correr() {
     window.KXS?.baa?.();
     carga++;
     pintar();
-    if (carga < 5) return;
+    if (carga < 4) return;
     parar();
     golpear();
   };
@@ -140,10 +164,10 @@ async function correr() {
     carga = 0;
     let n = 0;
     pintar();
-    decir("¡Está cambiando tu página por la de 2026! Toca 5 cosas cambiadas para recuperarlas.", "It's turning your page into 2026! Tap 5 changed things to take them back.");
+    decir("¡Está cambiando tu página por la de 2026! Toca 4 cosas cambiadas para recuperarlas.", "It's turning your page into 2026! Tap 4 changed things to take them back.");
     const soltar = () => {
       if (document.hidden) return;
-      if (robadas().length >= 5) {
+      if (robadas().length >= 4) {
         restaurar();
         vidas--;
         pintar();
@@ -153,7 +177,7 @@ async function correr() {
       const libres = todo().filter((e) => !e.classList.contains("v26-robada") && e.getClientRects().length);
       const aLaVista = libres.filter((e) => {
         const r = e.getBoundingClientRect();
-        return r.top >= 0 && r.bottom < innerHeight - 300 && r.left >= 0 && r.right <= innerWidth;
+        return r.top >= 0 && r.bottom < $(".v26-hud").offsetTop - 64 && r.left >= 0 && r.right <= innerWidth;
       });
       const grupo = aLaVista.length ? aLaVista : libres;
       const el = !n++ && libres.includes(logo) ? logo : grupo[Math.floor(Math.random() * grupo.length)];
@@ -163,17 +187,26 @@ async function correr() {
       setTimeout(() => {
         if (mio !== gen) return;
         const r = el.getBoundingClientRect();
-        poner(jefe, r.left + r.width / 2 - 45, r.top - 30);
-        setTimeout(() => mio === gen && robar(el), 300);
-      }, lejos ? 500 : 0);
+        poner(jefe, r.left + r.width / 2 - 45, r.top > 80 ? r.top - 58 : r.bottom - 12);
+        setTimeout(() => {
+          if (mio !== gen) return;
+          jefe.classList.add("come");
+          robar(el);
+        }, 550);
+      }, lejos ? 600 : 0);
     };
-    reloj = setInterval(soltar, 1800 - (3 - jefeVida) * 300);
-    soltar();
+    const turnoJefe = () => {
+      jefe.classList.remove("come");
+      soltar();
+    };
+    reloj = setInterval(turnoJefe, 3600 - (3 - jefeVida) * 500);
+    turnoJefe();
   };
 
   /* paso 2: golpe en equipo, cada oveja detiene la marca en la zona verde */
   const golpear = () => {
     restaurar();
+    jefe.classList.remove("come");
     poner(jefe, innerWidth / 2 - 45, 180);
     const ronda = 3 - jefeVida;
     const ancho = 34 - ronda * 7;
@@ -232,6 +265,7 @@ async function correr() {
   const perder = () => {
     parar();
     todo().forEach(robar);
+    $(".v26-hud").style.zIndex = 9;
     guardar(ESTILO, 2026);
     guardar(PERDIDO, 1);
     $(".v26-no").remove();
@@ -277,12 +311,13 @@ export function iniciar() {
   } catch (e) {
     /* sin almacenamiento */
   }
-  if (vuelve || /[?&]2026\b/.test(location.search)) return void setTimeout(correr, 1500);
-  if (leer(HECHO) || leer(PERDIDO)) return;
+  const prueba = vuelve || /[?&]2026\b/.test(location.search);
+  if (!prueba && (leer(HECHO) || leer(PERDIDO))) return;
   let segundos = 0;
   const espera = setInterval(() => {
-    if (document.hidden || !raiz.classList.contains("ny27")) return;
-    if (++segundos < 60 || document.getElementById("bv27")) return;
+    if (document.hidden || (!prueba && !raiz.classList.contains("ny27"))) return;
+    /* nunca encima de la ventana de bienvenida: primero se cierra */
+    if (++segundos < (prueba ? 4 : 60) || document.getElementById("bv27")) return;
     clearInterval(espera);
     correr();
   }, 1000);
