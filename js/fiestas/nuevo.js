@@ -2,6 +2,11 @@
    Se activa al terminar la cinemática de Año Nuevo, desde el 2 de enero, o probando con ?anonuevo.
    Es la misma condición que usa el lote de apps (js/app/catalogo/datos.js). */
 (function () {
+  try {
+    if (localStorage.getItem("kixki-estilo")) return; /* Estilo 2026, se elige en el menú */
+  } catch (e) {
+    /* sin almacenamiento */
+  }
   var ver = /[?&]ver2027\b/.test(location.search);
   var si = ver || Date.now() >= new Date(2027, 0, 2).getTime();
   try {

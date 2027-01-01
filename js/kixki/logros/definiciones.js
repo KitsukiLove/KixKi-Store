@@ -43,6 +43,21 @@ export function iniciar() {
     },
     { hid: 1, big: 1 }
   );
+  definir(
+    "atrapado",
+    "trophy",
+    "e",
+    ["Atrapado en el tiempo", "Trapped in time"],
+    ["2026.exe te ganó. Desbloqueaste el Estilo 2026.", "2026.exe beat you. You unlocked the 2026 Style."],
+    () => {
+      try {
+        return !!localStorage.getItem("kixki-2026-perdido");
+      } catch (e) {
+        return false;
+      }
+    },
+    { hid: 1, big: 1 }
+  );
   /* — Explorar — */
   definir(
     "fold1",
