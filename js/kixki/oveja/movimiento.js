@@ -40,7 +40,7 @@ export const topWin = () => {
 
 export const PLAT = {};
 
-export const free = (id) => id === "dock" || id === "game" || id === "bask" || !!PLAT[id];
+export const free = (id) => id === "suelo" || id === "dock" || id === "game" || id === "bask" || !!PLAT[id];
 
 export const usable = (id) => {
   const g = geo(id);
@@ -53,7 +53,7 @@ export const usable = (id) => {
 export const home = () => (isPC() ? "search" : "dock");
 
 export const candidates = () =>
-  (isPC() ? ["search", "win"] : ["search", "tiles0", "tiles1", "tiles2", "dock"]).filter(usable);
+  (isPC() ? ["search", "win", ...$$("#desk .di").map((e) => "desk:" + e.dataset.id)] : ["search", "tiles0", "tiles1", "tiles2", "dock"]).filter(usable);
 
 const pickX = (g) => (g.b > g.a ? rnd(g.a, g.b) : g.a);
 
@@ -111,17 +111,19 @@ export function geo(id) {
       },
     };
   }
+  /* encima de una carpeta del escritorio: nunca flotando a un lado */
   if (id.startsWith("desk:")) {
     if (!isPC()) return null;
     const di = $(`#desk .di[data-id="${id.slice(5)}"]`),
       r = R(di);
     if (!r) return null;
-    const mid = (r.top + r.bottom) / 2,
-      row = $$("#desk .di")
-        .map((e) => R(e))
-        .filter((q) => q && Math.abs((q.top + q.bottom) / 2 - mid) < 24);
-    const rx = Math.max(...row.map((q) => q.right)) + 34;
-    return { a: rx, b: rx, y: () => r.top + 86, face: -1, hl: di };
+    const a = r.left + r.width / 2;
+    return { a, b: a, y: () => (R(di) || r).top + 8, hl: di };
+  }
+  /* donde cae cuando le cierran la carpeta */
+  if (id === "suelo") {
+    const r = R("#taskbar");
+    return r ? { a: 80, b: innerWidth - 100, y: () => r.top + 2 } : null;
   }
   /* ventanas de minijuego: borde superior de la caja (Salta Vallas «game» y cancha de básquet «bask») */
   if (id === "game" || id === "bask") {

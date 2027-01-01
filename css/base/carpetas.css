@@ -1,0 +1,15 @@
+.dsk #desk{grid-template-rows:repeat(var(--filas,5),100px);grid-auto-columns:92px;padding-top:52px;height:auto}
+.dsk #desk .di{touch-action:none}
+.dsk #desk .cp-arrastre{z-index:9;opacity:.8;cursor:grabbing}
+.cp-mas{display:none}
+.dsk #desk .cp-mas{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:2px dashed var(--line);color:#fff;font:inherit;font-size:12px;cursor:pointer}
+.cp-mas b{font-size:28px}
+html:not(.dsk) #desk .di-mia{display:none}
+.cp-win{position:fixed;left:50%;top:50%;translate:-50% -50%;z-index:60;width:460px;max-height:75vh;display:flex;flex-direction:column;gap:10px;padding:14px;box-sizing:border-box;color:var(--ink);background:var(--bg);border:4px solid var(--line)}
+.cp-cab{display:flex;gap:8px}.cp-nombre{flex:1;min-width:0;font:inherit;font-weight:700;color:inherit;background:none;border:2px dashed var(--line);padding:6px}
+.cp-b{font:inherit;cursor:pointer;color:var(--ink);background:var(--bg);border:2px solid var(--line);padding:6px 12px}
+.cp-lista{overflow-y:auto;min-height:60px}.cp-op{display:flex;gap:8px;padding:4px 0}
+.cp-app{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0;border-bottom:2px dashed var(--line)}.cp-app strong{flex:1}
+.cp-pie{display:flex;justify-content:space-between;gap:8px;padding-right:76px}
+.cp-metida{scale:.1;opacity:0;pointer-events:none;transition:scale .4s,opacity .4s}
+.cp-dentro{position:absolute;right:10px;bottom:6px;width:64px;z-index:5;pointer-events:none}.cp-dentro svg{display:block!important;position:static!important;visibility:visible!important;opacity:1!important;width:64px!important;height:auto!important}

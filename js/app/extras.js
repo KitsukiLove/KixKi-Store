@@ -23,6 +23,7 @@ import { iniciar as iniciar_swreg } from "./extras/sw-registro.js";
 import { iniciar as iniciar_sombreros } from "./extras/temporada.js";
 import { iniciar as iniciar_viejo26 } from "./extras/viejo26.js";
 import { iniciar as iniciar_guia } from "./extras/guia.js";
+import { iniciar as iniciar_carpetas } from "./extras/carpetas.js";
 export function iniciar() {
   iniciar_base();
   iniciar_sonido();
@@ -45,4 +46,5 @@ export function iniciar() {
   iniciar_swreg();
   iniciar_viejo26();
   iniciar_guia();
+  iniciar_carpetas();
 }
