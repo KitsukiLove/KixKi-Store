@@ -17,7 +17,17 @@ const JEFE = [
 const PERDIDO = "kixki-2026-perdido", ESTILO = "kixki-estilo";
 let abierta = false;
 
+const revancha = () => {
+  try {
+    sessionStorage.setItem("kixki-revancha", "1");
+  } catch (e) {
+    /* sin almacenamiento */
+  }
+  location.replace(location.pathname);
+};
+
 async function correr() {
+  if (window.KX_2026) return revancha(); /* la pelea siempre es sobre la página de 2027 */
   if (abierta) return;
   abierta = true;
   let cats = [];
@@ -47,7 +57,7 @@ async function correr() {
 
   const jefe = nuevo("div", "v26-jefe", svg(JEFE, "jefe"));
   poner(jefe, innerWidth / 2 - 45, 180);
-  const casa = (i) => [innerWidth * (i ? 0.72 : 0.28) - 40, innerHeight - 160];
+  const casa = (i) => [innerWidth * (i ? 0.72 : 0.28) - 40, innerHeight - 290];
   const ovejas = [
     svg(FOTOGRAMAS.idle, "idle"),
     spr(FLOJA.ojos, 4),
@@ -58,81 +68,112 @@ async function correr() {
   });
 
   let vidas = 3, jefeVida = 3, carga = 0, turno = 0, reloj = 0, raf = 0;
-  const tarjetas = () => velo.querySelectorAll(".v26-card");
+  const logo = document.querySelector("h1 .lw") || document.querySelector("h1");
+  const todo = () => [logo, ...document.querySelectorAll("#desk .di")];
+  const robadas = () => todo().filter((e) => e.classList.contains("v26-robada"));
+  const robar = (el) => {
+    el.classList.add("v26-robada");
+    if (el === logo) return raiz.classList.add("v26-logo");
+    const n = cats.find((c) => c.id === el.dataset.id)?.apps.length;
+    const em = el.querySelector("em");
+    if (!em) return;
+    em.dataset.ny ??= em.textContent;
+    em.textContent = n ? `${n} apps` : t("no existía", "didn't exist");
+    el.classList.toggle("v26-sin", !n);
+  };
+  const devolver = (el) => {
+    el.classList.remove("v26-robada", "v26-sin");
+    if (el === logo) return raiz.classList.remove("v26-logo");
+    const em = el.querySelector("em");
+    if (em?.dataset.ny) em.textContent = em.dataset.ny;
+  };
   const pintar = () => {
     $(".v26-hp").textContent = `${t("Ovejas", "Sheep")} ${"♥".repeat(vidas)}  2026.exe ${"♥".repeat(jefeVida)}`;
     $(".v26-vida i").style.width = `${carga * 20}%`;
   };
-  const restaurar = () => {
-    tarjetas().forEach((c) => c.remove());
-    raiz.classList.remove("v26-logo");
-    document.querySelectorAll(".v26-vieja").forEach((d) => d.classList.remove("v26-vieja"));
-  };
+  const restaurar = () => robadas().forEach(devolver);
+  let gen = 0;
   const parar = () => {
+    gen++;
     clearInterval(reloj);
     cancelAnimationFrame(raf);
   };
+  /* tocar algo robado lo recupera (y no lo abre) */
+  const tocar = (e) => {
+    const el = e.target.closest?.(".v26-robada");
+    if (!el || carga >= 5) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const r = el.getBoundingClientRect(), i = turno++ % 2;
+    poner(ovejas[i], r.left + r.width / 2 - 40, r.top);
+    setTimeout(() => poner(ovejas[i], ...casa(i)), 300);
+    devolver(el);
+    window.KXS?.baa?.();
+    carga++;
+    pintar();
+    if (carga < 5) return;
+    parar();
+    golpear();
+  };
+  addEventListener("click", tocar, true);
   const salir = () => {
     parar();
+    removeEventListener("click", tocar, true);
     restaurar();
     abierta = false;
     raiz.classList.remove("v26on");
     if (window.KXPET) KXPET.hold = false;
     velo.remove();
   };
-  $(".v26-no").onclick = salir;
+  $(".v26-no").onclick = () => {
+    salir();
+    if (leer(ESTILO)) location.replace(location.pathname);
+  };
   const boton = (txt, fn) => {
     const b = nuevo("button", "v26-push", txt);
     b.onclick = fn;
     return b;
   };
 
-  /* paso 1: 2026.exe cambia cosas por las del año pasado; al tocarlas, las ovejas las recuperan */
+  /* paso 1: 2026.exe agarra el logo y las carpetas y los deja como antes */
   const recuperar = () => {
     carga = 0;
     let n = 0;
     pintar();
-    decir("¡Está regresando todo a 2026! Toca 5 cosas viejas para cargar el golpe.", "It's turning everything back to 2026! Tap 5 old things to charge your hit.");
+    decir("¡Está cambiando tu página por la de 2026! Toca 5 cosas cambiadas para recuperarlas.", "It's turning your page into 2026! Tap 5 changed things to take them back.");
     const soltar = () => {
       if (document.hidden) return;
-      if (tarjetas().length >= 5) {
+      if (robadas().length >= 5) {
         restaurar();
         vidas--;
         pintar();
         if (!vidas) return perder();
         return decir("¡Demasiado 2026! Pierden un corazón.", "Too much 2026! You lose a heart.");
       }
-      const c = n++ % 4 && cats.length ? cats[Math.floor(Math.random() * cats.length)] : null;
-      const el = nuevo("button", "v26-card", c
-        ? `<b>📁 ${c.t} · 2026</b>${c.apps.slice(0, 3).map((a) => `<span>${a.name}</span>`).join("")}`
-        : `<b>Kixki Store</b><span>${t("Logo de 2026", "2026 logo")}</span>`);
-      const x = azar(6, innerWidth - 156), y = azar(170, innerHeight - 290);
-      poner(el, x, y);
-      poner(jefe, x + 30, y - 40);
-      if (!c) raiz.classList.add("v26-logo");
-      else document.querySelector(`#desk .di[data-id="${c.id}"]`)?.classList.add("v26-vieja");
-      el.onclick = () => {
-        const i = turno++ % 2;
-        poner(ovejas[i], x + 35, y + 20);
-        setTimeout(() => poner(ovejas[i], ...casa(i)), 250);
-        el.remove();
-        if (!c) raiz.classList.remove("v26-logo");
-        else document.querySelector(`#desk .di[data-id="${c.id}"]`)?.classList.remove("v26-vieja");
-        window.KXS?.baa?.();
-        carga++;
-        pintar();
-        if (carga < 5) return;
-        clearInterval(reloj);
-        golpear();
-      };
+      const libres = todo().filter((e) => !e.classList.contains("v26-robada") && e.getClientRects().length);
+      const aLaVista = libres.filter((e) => {
+        const r = e.getBoundingClientRect();
+        return r.top >= 0 && r.bottom < innerHeight - 300 && r.left >= 0 && r.right <= innerWidth;
+      });
+      const grupo = aLaVista.length ? aLaVista : libres;
+      const el = !n++ && libres.includes(logo) ? logo : grupo[Math.floor(Math.random() * grupo.length)];
+      if (!el) return;
+      const lejos = !aLaVista.includes(el), mio = gen;
+      if (lejos) el.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" });
+      setTimeout(() => {
+        if (mio !== gen) return;
+        const r = el.getBoundingClientRect();
+        poner(jefe, r.left + r.width / 2 - 45, r.top - 30);
+        setTimeout(() => mio === gen && robar(el), 300);
+      }, lejos ? 500 : 0);
     };
-    reloj = setInterval(soltar, 1400 - (3 - jefeVida) * 250);
+    reloj = setInterval(soltar, 1800 - (3 - jefeVida) * 300);
     soltar();
   };
 
   /* paso 2: golpe en equipo, cada oveja detiene la marca en la zona verde */
   const golpear = () => {
-    tarjetas().forEach((c) => c.remove());
+    restaurar();
     poner(jefe, innerWidth / 2 - 45, 180);
     const ronda = 3 - jefeVida;
     const ancho = 34 - ronda * 7;
@@ -178,28 +219,25 @@ async function correr() {
 
   const ganar = () => {
     guardar(HECHO, 1);
+    borrar(ESTILO);
     $(".v26-no").remove();
     jefe.remove();
-    decir("¡Ganaron! 2027 se queda. 2026 va a Recuerdos. 💜", "You won! 2027 stays. 2026 goes to Memories. 💜");
+    decir("¡Ganaron! Se quedan el estilo 2027 y las carpetas nuevas. 💜", "You won! The 2027 style and new folders stay. 💜");
     boton(t("¡Feliz 2027!", "Happy 2027!"), () => {
       salir();
-      if (leer(ESTILO)) {
-        borrar(ESTILO);
-        location.replace(location.pathname);
-      }
+      document.getElementById("s-rev")?.remove();
+      menu();
     });
   };
   const perder = () => {
     parar();
-    restaurar();
+    todo().forEach(robar);
+    guardar(ESTILO, 2026);
     guardar(PERDIDO, 1);
-    menu();
-    $(".v26-no").textContent = t("Luego", "Later");
-    decir("Atrapadas en el tiempo… Desbloqueaste el Estilo 2026: actívalo en el menú.", "Trapped in time… You unlocked the 2026 Style: turn it on in the menu.");
-    boton(t("↻ Revancha", "↻ Rematch"), () => {
-      salir();
-      correr();
-    });
+    $(".v26-no").remove();
+    jefe.remove();
+    decir("Atrapadas en el tiempo… Desbloqueaste el Estilo 2026. Para volver a 2027 hay que vencerlo.", "Trapped in time… You unlocked the 2026 Style. Beat it to get 2027 back.");
+    boton(t("Ver mi página de 2026", "See my 2026 page"), () => location.replace(location.pathname));
   };
 
   pintar();
@@ -210,30 +248,36 @@ async function correr() {
   });
 }
 
-/* en el menú, solo si alguna vez perdiste: cambiar de estilo y pedir revancha */
+/* en el menú, solo si alguna vez perdiste: en 2026 se pelea por 2027; en 2027 puedes volver al 2026 */
 function menu() {
   const m = document.getElementById("sm");
   if (!m || !leer(PERDIDO)) return;
-  const poner = (id, texto, fn) => {
-    if (document.getElementById(id)) return;
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "sm";
-    b.id = id;
-    b.textContent = texto;
-    b.onclick = fn;
-    m.append(b);
-  };
-  poner("s-era", `${t("Estilo", "Style")}: ${leer(ESTILO) ? 2026 : 2027}`, () => {
-    leer(ESTILO) ? borrar(ESTILO) : guardar(ESTILO, 2026);
-    location.replace(location.pathname);
-  });
-  if (!leer(HECHO)) poner("s-rev", t("Revancha: 2026.exe", "Rematch: 2026.exe"), correr);
+  const id = window.KX_2026 ? "s-rev" : "s-era";
+  if (document.getElementById(id)) return;
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "sm";
+  b.id = id;
+  b.textContent = window.KX_2026 ? t("Pelear por 2027", "Fight for 2027") : t("Estilo 2026", "2026 Style");
+  b.onclick = window.KX_2026
+    ? revancha
+    : () => {
+        guardar(ESTILO, 2026);
+        location.replace(location.pathname);
+      };
+  m.append(b);
 }
 
 export function iniciar() {
   menu();
-  if (/[?&]2026\b/.test(location.search)) return void setTimeout(correr, 3000);
+  let vuelve = false;
+  try {
+    vuelve = !!sessionStorage.getItem("kixki-revancha");
+    sessionStorage.removeItem("kixki-revancha");
+  } catch (e) {
+    /* sin almacenamiento */
+  }
+  if (vuelve || /[?&]2026\b/.test(location.search)) return void setTimeout(correr, 1500);
   if (leer(HECHO) || leer(PERDIDO)) return;
   let segundos = 0;
   const espera = setInterval(() => {

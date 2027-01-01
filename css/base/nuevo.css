@@ -164,16 +164,16 @@ html.v26on #kixki,html.v26on #pet{visibility:hidden}
 .v26-vida i{display:block;height:100%;width:0;background:#e0344a}
 .v26-no{font:inherit;background:var(--surface2);color:var(--ink);border:2px solid var(--line);cursor:pointer}
 .v26-push{top:45%;z-index:5;padding:14px 22px;white-space:nowrap;cursor:pointer}
-.v26-jefe,.v26-o,.v26-card{position:absolute;left:0;top:0;transition:translate .25s steps(5)}
-.v26-jefe svg{display:block;position:static;width:90px;height:auto;filter:drop-shadow(0 0 5px #e0344a)}
-.v26-o{z-index:3}
-.v26-o svg{display:block;position:static;width:80px;height:auto}
-.v26-card{pointer-events:auto;cursor:pointer;width:150px;display:grid;padding:0 0 4px;font:inherit;font-size:13px;background:#fff7e6;color:#2b1a5e;border:3px solid #2b1a5e;z-index:2;touch-action:manipulation}
-.v26-card b{background:#8b6cf0;color:#fff;padding:2px 4px}
-.v26-tiro{position:absolute;left:10%;width:80%;top:58%;height:22px;background:var(--surface);border:3px solid var(--line)}
+.v26-jefe,.v26-o,.v26-tiro{position:absolute;left:10%;width:80%;top:58%;height:22px;background:var(--surface);border:3px solid var(--line)}
 .v26-tiro u{position:absolute;top:0;height:100%;background:#3ea24d}
 .v26-tiro i{position:absolute;top:-6px;width:6px;height:34px;margin-left:-3px;background:#e0344a}
-.v26-tiro~.v26-push{top:66%}
-html.v26-logo .lw .deco{display:none}
-html.v26-logo h1 .wm{filter:sepia(1) grayscale(.5)}
-#desk .di.v26-vieja{filter:sepia(1) grayscale(.6)}
+.v26-tiro~.v26-push{top:48%}
+.v26-tiro{top:40%}
+.v26-hud{top:auto;bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.v26-robada{outline:3px dashed #e0344a!important;outline-offset:3px;cursor:pointer}
+html.v26-logo h1 .lw{filter:none!important}
+html.v26-logo h1 .deco,html.v26-logo h1 .wm .c-arriba,html.v26-logo h1 .wm .c-lado{display:none}
+html.v26-logo h1 .wm path.sh{display:inline}
+#desk .di.v26-robada svg{background:none!important;outline:0!important;box-shadow:none!important;filter:sepia(.8)!important}
+#desk .di.v26-robada em{display:block!important}
+#desk .di.v26-sin svg{opacity:.25}
