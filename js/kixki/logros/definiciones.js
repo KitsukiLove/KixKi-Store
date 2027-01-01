@@ -28,16 +28,30 @@ export function iniciar() {
       ],
     }
   );
-  /* — 2026.exe (oculto): lo marca js/app/extras/viejo26.js al ganar — */
   definir(
-    "jefe2026",
+    "adios26",
     "trophy",
     "e",
-    ["Adiós, 2026", "Goodbye, 2026"],
-    ["Venciste a 2026.exe y salvaste 2027.", "You beat 2026.exe and saved 2027."],
+    ["Adiós, 2026", "Bye, 2026"],
+    ["Cerraste 2026.exe junto a Kixki y la ovejita.", "You closed 2026.exe with Kixki and the little sheep."],
     () => {
       try {
         return !!localStorage.getItem("kixki-2026");
+      } catch (e) {
+        return false;
+      }
+    },
+    { hid: 1, big: 1 }
+  );
+  definir(
+    "atrapado",
+    "trophy",
+    "e",
+    ["Atrapado en el tiempo", "Trapped in time"],
+    ["2026.exe te ganó. Desbloqueaste el Estilo 2026.", "2026.exe beat you. You unlocked the 2026 Style."],
+    () => {
+      try {
+        return !!localStorage.getItem("kixki-2026-perdido");
       } catch (e) {
         return false;
       }

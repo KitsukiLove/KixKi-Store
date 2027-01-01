@@ -1,4 +1,91 @@
-/* Tema 2027: solo se aplica con html.ny27 */
+/* Rediseño 2027: todo cuelga de html.ny27, así que antes del evento no cambia nada. */
+
+/* ---------- logo vivo ---------- */
+.ny27 .scene{display:none}
+.ny27 h1{margin:46px 0 52px}
+.ny27 .dsk h1,.ny27.dsk h1{margin:24px 0 46px}
+.lw{position:relative;display:block;width:clamp(230px,66vw,370px);margin:0 auto;cursor:pointer}
+.ny27.dsk .lw{width:290px}
+.lw .wm{width:100%}
+.ny27.dsk .lw .wm{width:100%}
+.lw .deco{position:absolute;left:0;top:-21.43%;width:100%;height:142.86%;overflow:visible;pointer-events:none;shape-rendering:crispEdges}
+/* logo en 3D */
+.ny27 h1 .wm{overflow:visible}
+.ny27 h1 .wm path.sh{display:none}
+.wm .c-arriba{fill:#fff6cf}.wm .c-lado{fill:#6a35d9}
+.wm .c-arriba.rosa{fill:#ffd0e6}.wm .c-lado.rosa{fill:#c2468a}
+.t-nieve{fill:#fff;stroke:#9db8f0;stroke-width:.14;paint-order:stroke}.t-pasto{fill:#4cc46a}.t-baba{fill:#8be04e}.t-hojas{fill:#f08a2e}.t-petalos{fill:#ff9fd0}.t-brillos{fill:#fff}
+.t-pasto .d-p{fill:#ff8fc7}
+.top3d .posa{animation:ny-posa 1s steps(3) both}
+.top3d .cae{animation:ny-cae 3.4s linear infinite}
+.t-brillos .posa{animation:ny-brilla 1.8s steps(2) infinite alternate}
+@keyframes ny-posa{from{opacity:0}to{opacity:1}}
+@keyframes ny-brilla{from{opacity:0}to{opacity:1}}
+@keyframes ny-cae{from{transform:translate(1px,-9px);opacity:0}15%{opacity:1}90%{opacity:1}to{transform:translate(0,0);opacity:0}}
+@media (prefers-reduced-motion:reduce){.top3d .posa{animation:none}.top3d .cae{display:none}}
+.deco .d-cuerno{fill:#a8672c;stroke:#4a2a12;stroke-width:.3;paint-order:stroke}
+.deco .d-hilo{fill:var(--muted)}
+.deco .d-r{fill:#e8394d}.deco .d-y{fill:#ffd36e}.deco .d-p{fill:#ff8fc7}.deco .d-m{fill:#7ef0c4}
+.deco .d-v{fill:#3ea24d}.deco .d-c{fill:#7a4a2a}.deco .d-o{fill:#e8742c}.deco .d-w{fill:#fff7e6}.deco .d-k{fill:#2b1a5e}
+.deco .d-cuervo{fill:#56459c;stroke:#fff7e6;stroke-width:.22;paint-order:stroke}
+.deco .s-a{fill:var(--a)}.deco .s-s{fill:var(--s)}.deco .s-w{fill:#fff}.deco .s-y{fill:#ffd36e}.deco .s-k{fill:#2b1a5e}.deco .s-v{fill:#3ea24d}
+.deco .d-cuerda{fill:none;stroke:#3ea24d;stroke-width:.35}
+.deco .colgante{transform-box:fill-box;transform-origin:50% 0;animation:ny-mece 2.6s steps(2,jump-none) infinite alternate}
+.lw.toque .colgante{animation-duration:.5s}
+.lw.toque .cuervito{animation:ny-salto .7s steps(6) 1}
+@keyframes ny-mece{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes ny-salto{40%{transform:translateY(-5px)}70%{transform:translateY(1px)}}
+@media (prefers-reduced-motion:reduce){.deco .colgante,.lw.toque .cuervito{animation:none}}
+
+/* botones pequeños bajo el logo */
+.nb-btns{display:flex;justify-content:center;gap:18px;margin:0 0 16px}
+.ny27 .nb-btns .tg{position:static;width:36px;height:36px;opacity:1;--u:3px}
+
+/* ---------- la ovejita floja ---------- */
+.ny27 #pet .pa svg,.ny27 #pet .ps svg{animation:none}
+.ny27 #pet .pa>svg,.ny27 #pet .ps>.f-vieja{display:none}
+html:not(.ny27) #pet .pa>svg:not(.f-vieja),html:not(.ny27) #pet .ps>.f-nueva{display:none}
+.ny27 #pet[data-f="a"] .pa .f-a,.ny27 #pet[data-f="b"] .pa .f-b,.ny27 #pet[data-f="c"] .pa .f-c,.ny27 #pet[data-f="ojos"] .pa .f-ojos,.ny27 #pet[data-f="echada"] .pa .f-echada{display:block}
+.ny27 #pet .hat{left:46px;margin-top:9px}
+.ny27 #pet .oc{top:-42px}
+/* sus pezuñas miden un píxel: la subimos para que el borde de la barra no las tape */
+.ny27.dsk #pet{bottom:52px}
+.ny27 #pet[data-f="echada"] .hat{margin-top:12px}
+.ny27[data-theme="dark"] #pet .ps{margin-top:0}
+
+/* ---------- repisa de carpetas (móvil): dos filas que se deslizan de lado ---------- */
+html.ny27:not(.dsk):not(.srch) #desk{display:grid;grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:calc((100% - 56px) / 4.5);gap:14px 10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;margin:14px -14px 22px;padding:8px 16px 12px;scroll-padding-inline:16px}
+html.ny27:not(.dsk) #desk::-webkit-scrollbar{display:none}
+html.ny27:not(.dsk) #desk .di{--u:2px;--bc:transparent;transform:none;padding:4px 0;gap:4px;min-width:0;scroll-snap-align:start;background:none;box-shadow:none}
+html.ny27:not(.dsk) #desk .di::after{display:none}
+html.ny27:not(.dsk) #desk .di svg{width:52px;height:auto;padding:6px;background:color-mix(in srgb,var(--h) 30%,transparent);outline:2px solid color-mix(in srgb,var(--h) 65%,transparent)}
+html.ny27:not(.dsk) #desk .di span{font-size:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:1px 1px 0 var(--surface),-1px -1px 0 var(--surface)}
+html.ny27:not(.dsk) #desk .di em{display:none}
+/* con el fondo de fuegos puesto, el botón de quitarlo no tapa la columna derecha */
+html.ny27.dsk.ny-fondo .hero{max-height:calc(100vh - 124px)}
+
+/* brillo de los ojos de la ovejita, igual que Kixki */
+.c-j{fill:#fff}html.bk .c-j{fill:var(--face)}
+
+/* ---------- fuegos del letrero ---------- */
+#fl27{position:fixed;inset:0;z-index:5100;pointer-events:none;image-rendering:pixelated}
+
+/* ---------- bienvenida 2027 ---------- */
+#bv27{position:fixed;inset:0;z-index:5200;display:grid;place-items:center;padding:16px;background:#0a051ecc}
+.bv-caja{display:flex;flex-direction:column;gap:12px;width:min(460px,100%);max-height:min(82vh,640px);box-sizing:border-box;padding:16px;background:var(--surface);color:var(--ink);border:4px solid var(--line);box-shadow:6px 6px 0 #0008;font-family:"Pixelify Sans",monospace;outline:none}
+.bv-caja header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bv-caja h2{margin:0;font-size:28px;line-height:1.1}
+.bv-x{background:none;border:0;color:var(--muted);font:700 22px monospace;cursor:pointer;padding:4px 8px}
+.bv-cuerpo{overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+.bv-cuerpo p{margin:0 0 10px}
+.bv-cuerpo h3{margin:14px 0 6px;font-size:15px;color:var(--ink);border-bottom:3px solid var(--h)}
+.bv-cuerpo h3 small{color:var(--muted)}
+.bv-cuerpo section>div{display:flex;flex-wrap:wrap;gap:8px}
+.bv-app{padding:5px 9px;background:color-mix(in srgb,var(--h) 26%,var(--surface));color:var(--ink);border:2px solid color-mix(in srgb,var(--h) 70%,transparent);font:600 14px "Pixelify Sans",monospace;cursor:pointer}
+.bv-cambio{padding:8px 10px;border:2px dashed var(--line)}
+.bv-pista{margin-top:14px!important;color:var(--muted)}
+.bv-ok{align-self:center;cursor:pointer}
+
 /* =====================================================================
    TEMA «MEDIANOCHE 2027»: noche profunda, dorado y rosa neón
    ===================================================================== */

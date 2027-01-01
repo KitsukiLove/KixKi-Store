@@ -129,13 +129,13 @@ async function correr(esRevancha) {
     velo,
     "div",
     "v26-ventana v26-centro bien",
-    `<header><span>2026.exe</span></header><div class="v26-cuerpo"><p>${t("2026.exe se eliminó correctamente.<br>¡2027 se queda!", "2026.exe was deleted successfully.<br>2027 stays!")}<br><br>${t("Estilo 2026 sin daños disponible en el menú.", "Clean 2026 Style is now in the menu.")}</p></div><button type="button" class="v26-boton">${t("¡Feliz 2027!", "Happy 2027!")}</button>`
+    `<header><span>2026.exe</span></header><div class="v26-cuerpo"><p>${t("2026.exe se eliminó correctamente.<br>¡2027 y las apps nuevas se quedan!", "2026.exe was deleted successfully.<br>2027 and the new apps stay!")}<br><br>${t("Estilo 2026 sin daños disponible en el menú.", "Clean 2026 Style is now in the menu.")}</p></div><button type="button" class="v26-boton">${t("¡Feliz 2027!", "Happy 2027!")}</button>`
   );
   const b = fin.querySelector("button");
   b.focus({ preventScroll: true });
   b.onclick = () => {
     salir();
-    window.KXQ?.grant?.("jefe2026"); /* si Kixki no cargó, se otorga en la próxima visita */
+    window.KXQ?.grant?.("adios26");
     document.getElementById("s-rev")?.remove();
     menu();
   };

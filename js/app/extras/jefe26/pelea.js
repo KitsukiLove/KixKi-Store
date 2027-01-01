@@ -83,7 +83,7 @@ function combate(velo, jefe, kx, cats, facil, resolver) {
       p.style.fill = originales[i].fill;
       p.style.display = originales[i].display;
     });
-    molde.querySelectorAll("g").forEach((g) => (g.style.animation = "none"));
+    molde.querySelectorAll("g, g *").forEach((g) => (g.style.animation = "none"));
     el.trozos = [];
     for (let i = 0; i < 6; i++) {
       const d = crear(velo, "div", "v26-trozo");
