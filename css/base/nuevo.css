@@ -174,3 +174,14 @@ html.v26on #kixki{visibility:hidden}
 .v26-pum{position:absolute;z-index:3;font-size:30px;color:#ffd45e;text-shadow:3px 3px 0 #e8394d}
 .v26-vida{display:flex;gap:8px;align-items:center;margin-bottom:6px}
 .v26-vida i{display:block;height:10px;width:100%;flex:0 1 auto;background:#e8394d;transition:width .2s}
+#v26 .v26-w{left:0;top:0;width:212px;padding:0;font:inherit;cursor:pointer;transition:translate .45s steps(6)}
+#v26 .v26-w header span{padding:0 4px}
+#v26 .v26-w.golpe{animation:v26go .3s steps(4)}
+.v26-p,.v26-push{position:absolute;pointer-events:auto;cursor:pointer;font:inherit;touch-action:manipulation}
+.v26-p{left:0;top:0;width:48px;height:48px;font-size:32px;background:none;border:0;z-index:3;transition:translate 2s linear}
+.v26-pum{left:0;top:0}
+.v26-push{left:50%;bottom:260px;transform:translateX(-50%);z-index:4;padding:14px 22px;white-space:nowrap;background:#e8394d;color:#fff;border:3px solid #fff}
+#v26 .v26-w.guardada{scale:0;rotate:360deg;transition:scale 1s,rotate 1s}
+.v26-glitch{animation:v26gl .25s steps(2) 6}
+@keyframes v26gl{50%{background:#e8394d55;translate:6px 0}}
+@media (prefers-reduced-motion:reduce){.v26-glitch{animation:none}}
