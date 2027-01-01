@@ -1,7 +1,8 @@
-/* Escritorio de PC: mover carpetas, crear las propias y Kixki metiéndose dentro. Todo queda en este navegador. */
+/* Escritorio de PC: mover y decorar carpetas, y Kixki metiéndose dentro. Todo queda en este navegador. */
 import { idioma } from "../../core/util.js";
 import { guardar, leer } from "../../core/store.js";
 import { DSK } from "../escritorio/vista.js";
+import { aplicar, selector } from "./estilos-carpeta.js";
 
 const t = (es, en) => (idioma() === "en" ? en : es);
 const CLAVE = "kixki-escritorio";
@@ -21,8 +22,8 @@ const boton = (texto, clic, clase = "cp-b") => {
   b.onclick = clic;
   return b;
 };
-const carpetas = () => [...desk.querySelectorAll(".di, .cp-mas")];
-const idDe = (d) => d.dataset.id || "mas";
+const carpetas = () => [...desk.querySelectorAll(".di")];
+const idDe = (d) => d.dataset.id;
 const filas = () => Math.max(3, Math.floor((innerHeight - 130) / FILA));
 
 /* cada carpeta en su celda: la guardada si cabe y está libre; si no, el primer hueco */
@@ -95,62 +96,15 @@ function arrastrar() {
   addEventListener("pointerup", soltar);
   addEventListener("pointercancel", soltar);
   desk.addEventListener("dragstart", (e) => e.preventDefault());
-  /* soltar no debe abrir la carpeta; las propias y «Nueva» no pasan por las ventanas de categorías */
+  /* soltar una carpeta no debe abrirla */
   document.addEventListener(
     "click",
     (e) => {
-      const d = e.target.closest("#desk .di, #desk .cp-mas");
-      if (!d) return;
-      if (movido) {
-        movido = false;
-        return e.stopPropagation();
-      }
-      if (d.classList.contains("cp-mas")) {
-        e.stopPropagation();
-        nueva();
-      } else if (d.classList.contains("di-mia")) {
-        e.stopPropagation();
-        abrir(d.dataset.id);
-      }
+      if (movido && e.target.closest("#desk .di")) e.stopPropagation();
+      movido = false;
     },
     true
   );
-}
-
-const apps = () => {
-  const m = new Map();
-  document.querySelectorAll("section.cat:not(#packs) article.app").forEach((a) => {
-    const h = a.querySelector("h3");
-    if (h && a.querySelector(".links")) m.set(h.textContent, a);
-  });
-  return m;
-};
-
-function pintar() {
-  desk.querySelectorAll(".di-mia, .cp-mas").forEach((n) => n.remove());
-  const icono = desk.querySelector(".di svg");
-  est.mias.forEach((c) => {
-    const b = el("button", "di di-mia");
-    b.type = "button";
-    b.dataset.id = c.id;
-    b.style.setProperty("--h", "#5b8def");
-    if (icono) b.append(icono.cloneNode(true));
-    b.append(el("span", "", c.n));
-    desk.append(b);
-  });
-  const mas = el("button", "cp-mas");
-  mas.type = "button";
-  mas.append(el("b", "", "+"), el("span", "", t("Nueva carpeta", "New folder")));
-  desk.append(mas);
-  colocar();
-}
-
-function nueva() {
-  const c = { id: "mia-" + Date.now().toString(36), n: t("Nueva carpeta", "New folder"), apps: [] };
-  est.mias.push(c);
-  salvar();
-  pintar();
-  abrir(c.id, true);
 }
 
 const cerrar = () => {
@@ -158,71 +112,31 @@ const cerrar = () => {
   ventana = null;
 };
 
-function abrir(id, elegir) {
+function personalizar(d) {
   cerrar();
-  const c = est.mias.find((x) => x.id === id);
-  if (!c) return;
-  const todas = apps();
-  ventana = el("div", "cp-win");
-  ventana.dataset.id = id;
-  const nombre = el("input", "cp-nombre");
-  nombre.value = c.n;
-  nombre.maxLength = 24;
-  nombre.setAttribute("aria-label", t("Nombre de la carpeta", "Folder name"));
-  nombre.oninput = () => {
-    c.n = nombre.value.trim() || t("Carpeta", "Folder");
+  const id = d.dataset.id;
+  ventana = selector(id, d.querySelector("span").textContent, est, () => {
     salvar();
-    desk.querySelector(`.di[data-id="${id}"] span`).textContent = c.n;
-  };
-  const cab = el("div", "cp-cab");
-  cab.append(nombre, boton("×", cerrar));
-  const lista = el("div", "cp-lista");
-  if (elegir) {
-    todas.forEach((_, n) => {
-      const l = el("label", "cp-op"),
-        ch = el("input");
-      ch.type = "checkbox";
-      ch.checked = c.apps.includes(n);
-      ch.onchange = () => {
-        c.apps = ch.checked ? [...c.apps, n] : c.apps.filter((x) => x !== n);
-        salvar();
-      };
-      l.append(ch, n);
-      lista.append(l);
-    });
-  } else {
-    c.apps.forEach((n) => {
-      const a = todas.get(n);
-      if (!a) return;
-      const fila = el("div", "cp-app");
-      fila.append(el("strong", "", n));
-      a.querySelectorAll(".links a").forEach((x) => fila.append(x.cloneNode(true)));
-      lista.append(fila);
-    });
-    if (!lista.children.length) lista.append(el("p", "", t("Carpeta vacía.", "Empty folder.")));
-  }
-  const pie = el("div", "cp-pie");
-  pie.append(
-    elegir
-      ? boton(t("Listo", "Done"), () => abrir(id))
-      : boton(t("Elegir apps", "Choose apps"), () => abrir(id, true)),
-    boton(t("Borrar carpeta", "Delete folder"), (e) => {
-      const b = e.currentTarget;
-      if (!b.dataset.ok) {
-        b.dataset.ok = 1;
-        b.textContent = t("Toca otra vez para borrar", "Click again to delete");
-        return;
-      }
-      est.mias = est.mias.filter((x) => x.id !== id);
-      delete est.pos[id];
-      salvar();
-      cerrar();
-      pintar();
-    })
-  );
-  ventana.append(cab, lista, pie);
+    aplicar(desk, est);
+  }, cerrar);
   document.body.append(ventana);
 }
+
+const FRASES = [
+  ["¡Qué buenas apps!", "Great apps in here!"],
+  ["Mmm… ¿cuál instalo?", "Hmm… which one do I install?"],
+  ["Aquí se está calientito ♡", "So cozy in here ♡"],
+  ["¡Bee! No me has visto.", "Baa! You didn't see me."],
+  ["Estoy ordenando, eh.", "Just tidying up."],
+];
+const PROPIAS = {
+  musica: ["¡Temazo! ♪", "What a tune! ♪"],
+  emulacion: ["Solo una partidita…", "Just one quick game…"],
+  privacidad: ["Shh… es privado.", "Shh… it's private."],
+  fotos: ["¡Salgo guapa! ✨", "I look cute! ✨"],
+  decoracion: ["¡Qué bonito todo! ✿", "So pretty! ✿"],
+  tiendas: ["¡De compras gratis!", "Free shopping!"],
+};
 
 /* Kixki: de vez en cuando se mete en la carpeta donde está parada */
 async function kixki() {
@@ -237,11 +151,34 @@ async function kixki() {
     copia = null,
     vista = false,
     salir = 0,
-    ultima = Date.now();
+    ultima = Date.now(),
+    asomo = null,
+    reloj = 0,
+    turno = 0;
+  const frase = () => {
+    const p = PROPIAS[dentro];
+    return t(...(p && turno % 3 === 0 ? p : FRASES[turno % FRASES.length]));
+  };
+  /* se asoma por arriba de la carpeta 2,6 s y vuelve a esconderse */
+  const asomar = () => {
+    const d = desk.querySelector(`.di[data-id="${dentro}"]`);
+    if (!d) return;
+    const r = d.getBoundingClientRect();
+    asomo?.remove();
+    const yo = (asomo = el("div", "cp-asoma"));
+    const hueco = el("div", "cp-hueco");
+    hueco.innerHTML = spr.svg(spr.FOTOGRAMAS.happy, "happy");
+    yo.append(el("span", "cp-globo", frase()), hueco);
+    yo.style.left = Math.max(84, r.left + r.width / 2) + "px";
+    yo.style.top = r.top + 14 + "px";
+    document.body.append(yo);
+    d.classList.add("cp-tiembla");
+    setTimeout(() => d.classList.remove("cp-tiembla"), 500);
+    setTimeout(() => yo.remove(), 2600);
+    turno++;
+  };
   const caja = () =>
-    ventana?.dataset.id === dentro
-      ? ventana
-      : document.querySelector(`section.cat#${CSS.escape(dentro)}:not(.min) .panel`);
+    document.querySelector(`section.cat#${CSS.escape(dentro)}:not(.min) .panel`);
   const ocultar = (si) => {
     const e = cuerpo || document.querySelector("#kxk");
     if (!e) return;
@@ -249,6 +186,8 @@ async function kixki() {
   };
   const afuera = async (cae) => {
     ocultar(false);
+    asomo?.remove();
+    asomo = null;
     copia?.remove();
     dentro = copia = null;
     ultima = Date.now();
@@ -268,38 +207,59 @@ async function kixki() {
     K.off = true;
     vista = false;
     ocultar(true);
-    salir = Date.now() + 15000;
+    salir = Date.now() + 18000;
+    reloj = Date.now() + 900;
+    turno = Math.floor(Math.random() * 15);
     return true;
   };
   window.KXCARP = { meter };
   setInterval(() => {
     if (document.hidden) return;
     if (!dentro) {
-      if (DSK() && K.mode === "idle" && !K.talking && !K.tour && Date.now() - ultima > 60000 && Math.random() < 0.02)
+      if (DSK() && K.mode === "idle" && !K.talking && !K.tour && Date.now() - ultima > 45000 && Math.random() < 0.02)
         meter();
       return;
     }
     const w = DSK() && caja();
     if (w) {
       vista = true;
+      asomo?.remove();
       if (!copia || !w.contains(copia)) {
         copia?.remove();
         copia = el("span", "cp-dentro");
         copia.innerHTML = spr.svg(spr.FOTOGRAMAS.happy, "happy");
         if (getComputedStyle(w).position === "static") w.style.position = "relative";
         w.append(copia);
+        copia.prepend(el("span", "cp-globo", frase()));
       }
     } else if (vista) afuera(true);
     else if (Date.now() > salir || !DSK()) afuera(false);
+    else if (Date.now() > reloj) {
+      reloj = Date.now() + 5000;
+      asomar();
+    }
   }, 300);
 }
 
 export function iniciar() {
   desk = document.getElementById("desk");
   if (!desk) return;
-  est = Object.assign({ pos: {}, mias: [] }, leer(CLAVE));
-  pintar();
+  est = Object.assign({ pos: {} }, leer(CLAVE));
+  /* las carpetas propias se quitaron: se limpian las que quedaran guardadas */
+  (est.mias || []).forEach((c) => delete est.pos[c.id]);
+  delete est.mias;
+  delete est.pos.mas;
+  aplicar(desk, est);
+  colocar();
   arrastrar();
+  /* clic derecho sobre una carpeta: dibujo y color */
+  desk.addEventListener("contextmenu", (e) => {
+    const d = e.target.closest(".di");
+    if (!d || !DSK()) return;
+    e.preventDefault();
+    e.stopPropagation();
+    personalizar(d);
+  });
   let previo = "";
   addEventListener("resize", () => {
     const ahora = `${innerWidth},${innerHeight},${DSK()}`;
@@ -315,7 +275,8 @@ export function iniciar() {
         est.pos = {};
         salvar();
         colocar();
-      }, "sm")
+      }, "sm"),
+      el("p", "cp-pista", t("Clic derecho en una carpeta para decorarla", "Right-click a folder to decorate it"))
     );
   /* Kixki carga aparte: se espera a que exista */
   const espera = setInterval(async () => {

@@ -5,6 +5,22 @@
 import { count, ST } from "./estado.js";
 import { LOGROS, definir } from "./lista.js";
 export function iniciar() {
+  /* — Fondo de Año Nuevo: queda guardado (js/fiestas/fondo.js) — */
+  definir(
+    "fondo27",
+    "drop",
+    "e",
+    ["Cielo de 2027", "2027 sky"],
+    ["Guardaste el fondo de Año Nuevo. Póntelo cuando quieras desde el menú Kixki (PC).", "You kept the New Year background. Turn it on any time from the Kixki menu (PC)."],
+    () => {
+      try {
+        return localStorage.getItem("kixki-ny-fondo") !== null || !!localStorage.getItem("kixki-ny");
+      } catch (e) {
+        return false;
+      }
+    },
+    { hid: 1, big: 1 }
+  );
   /* — Año Nuevo (súper especial, oculto): lo marca js/fiestas/anonuevo.js — */
   definir(
     "anonuevo",

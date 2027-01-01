@@ -60,7 +60,24 @@ function dibujar() {
   fx.height = innerHeight;
 }
 
+/* además del botón flotante, queda en el menú Kixki */
+function enMenu() {
+  const sm = document.getElementById("sm");
+  if (!sm) return;
+  let b = document.getElementById("nyf-m");
+  if (!b) {
+    b = document.createElement("button");
+    b.type = "button";
+    b.className = "sm";
+    b.id = "nyf-m";
+    b.addEventListener("click", () => boton.click());
+    sm.append(b);
+  }
+  b.textContent = "Fondo de Año Nuevo: " + (estado === "1" ? "sí" : "no");
+}
+
 function aplicar() {
+  enMenu();
   const ver = estado === "1" && root.classList.contains("dsk");
   boton.hidden = !root.classList.contains("dsk");
   boton.textContent = estado === "1" ? "🎆 Quitar fondo" : "🎆 Fondo de Año Nuevo";
@@ -113,6 +130,8 @@ function montar() {
     });
   }
   aplicar();
+  setTimeout(enMenu, 4000);
+  window.KXQ?.grant?.("fondo27");
 }
 
 export function desbloquear() {
