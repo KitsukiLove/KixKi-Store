@@ -10,6 +10,12 @@ import { ponerContador, llenarVentana, novedades, refrescarFavoritas } from "./l
 
 const PACKS = [
   [
+    "💻",
+    "Para tu PC",
+    "Lo nuevo para tu computadora: música, oficina y limpieza.",
+    ["Limusic", "Sonora", "LibreOffice", "Rainmeter", "FXSound", "Recuva", "Bulk Crap Uninstaller", "TranslucentTB"],
+  ],
+  [
     "🛡️",
     "Privacidad",
     "Menos rastreo y más control sobre lo que sale de tu móvil.",
@@ -76,6 +82,7 @@ export function iniciar() {
     appsOriginales().forEach((a) => (by[nombreDeApp(a)] = a));
     PACKS.forEach(([ic, t, d, l]) => {
       const ok = l.filter((n) => by[n]);
+      if (!ok.length) return;
       const txt =
         `Pack «${t}» de Kixki Store\n` +
         ok
@@ -89,7 +96,7 @@ export function iniciar() {
         `<article class="app sel" data-pk="${t}" data-s="${nrm(t + " " + d)}"><div class="logo" aria-hidden="true">${ic}</div><div class="info"><div class="line"><h3>${t}</h3><span class="tag">${ok.length} apps</span></div><p class="desc">${d}</p><div class="links">${ok.map((n) => `<button type="button" class="btn" data-go="${n}">${n}</button>`).join("")}<button type="button" class="btn p" data-cp="${txt.replace(/"/g, "&quot;")}">${ICON.copy}Copiar lista</button></div></div></article>`
       );
     });
-    ponerContador("packs", `${PACKS.length} packs`);
+    ponerContador("packs", `${p.querySelectorAll("[data-pk]").length} packs`);
   })();
   llenarVentana(
     "news",

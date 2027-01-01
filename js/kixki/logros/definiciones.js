@@ -28,6 +28,21 @@ export function iniciar() {
       ],
     }
   );
+  definir(
+    "adios26",
+    "trophy",
+    "e",
+    ["Adiós, 2026", "Bye, 2026"],
+    ["Cerraste 2026.exe junto a Kixki y la ovejita.", "You closed 2026.exe with Kixki and the little sheep."],
+    () => {
+      try {
+        return !!localStorage.getItem("kixki-2026");
+      } catch (e) {
+        return false;
+      }
+    },
+    { hid: 1, big: 1 }
+  );
   /* — Explorar — */
   definir(
     "fold1",

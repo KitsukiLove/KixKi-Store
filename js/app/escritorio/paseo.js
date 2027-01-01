@@ -25,17 +25,17 @@ function andarFloja() {
 export function iniciar() {
   pet = document.getElementById("pet");
   imagenOveja = pet.firstElementChild;
-  const floja = root.classList.contains("ny27");
   pet.dataset.f = "a";
   /* de noche no camina: que no se quede dormida encima de las carpetas */
   posicionX = 260;
   direccion = 1;
-  if (floja) pet.style.transform = `translateX(${posicionX}px)`;
+  pet.style.transform = `translateX(${posicionX}px)`;
   setInterval(() => {
+    const floja = root.classList.contains("ny27"); /* puede cambiar sin recargar */
     if (document.hidden || !DSK()) return;
     if (window.KXPET && KXPET.hold) {
       /* KXPET.hold: Kixki está charlando con ella (kixki2.js): se queda de pie */
-      pet.dataset.f = "ojos"; /* abre los ojos para platicar */
+      pet.dataset.f = pet.classList.contains("kq-chat") ? "ojos" : "a"; /* ojos abiertos solo al hablar con Kixki */
       siesta = 0;
       return;
     }

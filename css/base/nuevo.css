@@ -43,7 +43,8 @@
 
 /* ---------- la ovejita floja ---------- */
 .ny27 #pet .pa svg,.ny27 #pet .ps svg{animation:none}
-.ny27 #pet .pa>svg{display:none}
+.ny27 #pet .pa>svg,.ny27 #pet .ps>.f-vieja{display:none}
+html:not(.ny27) #pet .pa>svg:not(.f-vieja),html:not(.ny27) #pet .ps>.f-nueva{display:none}
 .ny27 #pet[data-f="a"] .pa .f-a,.ny27 #pet[data-f="b"] .pa .f-b,.ny27 #pet[data-f="c"] .pa .f-c,.ny27 #pet[data-f="ojos"] .pa .f-ojos,.ny27 #pet[data-f="echada"] .pa .f-echada{display:block}
 .ny27 #pet .hat{left:46px;margin-top:9px}
 .ny27 #pet .oc{top:-42px}
@@ -151,3 +152,25 @@ html.es27-onda::view-transition-new(root){mix-blend-mode:normal;animation:es27-o
 /* ---------- PC con fondo de fuegos: la columna derecha va sobre un panel para que la ciudad no tape el texto ---------- */
 html.dsk.ny-fondo:not([data-style="xp"]) .hero{top:12px;right:16px;padding:10px 12px 14px;max-height:calc(100vh - 92px);background:color-mix(in srgb,var(--surface) 95%,transparent);border:3px solid var(--line);box-shadow:6px 6px 0 #0006}
 html.dsk.ny-fondo #nyf-b{right:auto;left:50%;translate:-50% 0;top:12px;bottom:auto}
+
+/* ---------- 2026.exe ---------- */
+#v26{position:fixed;inset:0;z-index:7000;pointer-events:none;font-family:"Pixelify Sans",monospace}
+.v26-w,.v26-d{position:absolute;pointer-events:auto;background:var(--surface);color:var(--ink);border:3px solid var(--line);box-shadow:5px 5px 0 var(--sh)}
+.v26-w{width:236px;animation:v26in .2s steps(3)}
+.v26-w header{display:flex;justify-content:space-between;align-items:center;padding:4px 8px;background:var(--acc);color:#fff}
+.v26-w header button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;padding:2px 6px}
+.v26-w p{margin:12px;text-align:center}
+.v26-b,.v26-no{display:block;margin:0 auto 10px;font:inherit;padding:6px 12px;cursor:pointer;background:var(--surface2);color:var(--ink);border:2px solid var(--line)}
+.v26-w.jefe{border-color:#e8394d;scale:1.08}
+.v26-w.golpe{animation:v26go .3s steps(4)}
+.v26-d{left:12px;right:12px;bottom:110px;max-width:460px;margin:0 auto;padding:8px 12px}
+.v26-d p{margin:0 0 6px}
+@keyframes v26in{from{opacity:0;transform:scale(.7)}}
+@keyframes v26go{25%{translate:-9px 0}75%{translate:9px 0}}
+@media (prefers-reduced-motion:reduce){.v26-w,.v26-w.golpe{animation:none}}
+html.v26on #kixki{visibility:hidden}
+.v26-k{position:absolute;left:0;top:0;z-index:2;transition:translate .35s steps(6)}
+.v26-k svg{display:block;width:72px;height:auto}
+.v26-pum{position:absolute;z-index:3;font-size:30px;color:#ffd45e;text-shadow:3px 3px 0 #e8394d}
+.v26-vida{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.v26-vida i{display:block;height:10px;width:100%;flex:0 1 auto;background:#e8394d;transition:width .2s}

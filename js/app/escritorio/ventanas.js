@@ -27,10 +27,16 @@ const SPRITE_DORMIDA = [
 const SPRITE_ZZ = ["xxxxx", "...x.", "..x..", ".x...", "xxxxx"];
 
 /* Rediseño 2027: la ovejita floja trae varios dibujos; paseo.js elige cuál se ve (#pet[data-f]) */
-const dibujos = () =>
-  document.documentElement.classList.contains("ny27")
-    ? [Object.keys(FLOJA).map((k) => spr(FLOJA[k], 3, `f-${k}`)).join(""), spr(FLOJA.echada, 3)]
-    : [spr(SHEEP, 4), spr(SPRITE_DORMIDA, 4)];
+/* Se dibujan las dos ovejas (la de antes y la de 2027) porque ny27 puede activarse
+   con la página ya abierta, al terminar la cinemática; el CSS decide cuál se ve. */
+const dibujos = () => {
+  const ny = document.documentElement.classList.contains("ny27");
+  const juntar = (vieja, nueva) => (ny ? nueva + vieja : vieja + nueva);
+  return [
+    juntar(spr(SHEEP, 4, "f-vieja"), Object.keys(FLOJA).map((k) => spr(FLOJA[k], 3, `f-${k}`)).join("")),
+    juntar(spr(SPRITE_DORMIDA, 4, "f-vieja"), spr(FLOJA.echada, 3, "f-nueva")),
+  ];
+};
 
 export function sync() {
   ventanasCategoria.forEach((s) => {

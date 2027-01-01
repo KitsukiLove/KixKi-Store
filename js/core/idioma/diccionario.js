@@ -148,8 +148,8 @@ const TRADUCCIONES = {
   "Actualiza tu oveja a la v2": "Upgrade your sheep to v2",
   "¿Contamos otra vez?": "Count again?",
   "Esto ya es demasiado… ¿o no? 🐑": "This is getting too much… or is it? 🐑",
-  "Pequeña colección de apps para tu Android, con guía básica y para qué sirve cada una.":
-    "A small collection of apps for your Android, with a basic guide and what each one is for.",
+  "Pequeña colección de apps para tu Android y tu PC, con guía básica y para qué sirve cada una.":
+    "A small collection of apps for your Android and PC, with a basic guide and what each one is for.",
   "En el móvil se recomienda activar «Sitio de escritorio» en el menú de tu navegador para ver la página con más comodidad.":
     "On mobile, we recommend turning on “Desktop site” in your browser menu for a more comfortable view.",
   "Para encontrar, instalar y actualizar apps": "To find, install and update apps",

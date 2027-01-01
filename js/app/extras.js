@@ -21,6 +21,7 @@ import { iniciar as iniciar_packs } from "./extras/packs.js";
 import { iniciar as iniciar_sonido } from "./extras/sonido.js";
 import { iniciar as iniciar_swreg } from "./extras/sw-registro.js";
 import { iniciar as iniciar_sombreros } from "./extras/temporada.js";
+import { iniciar as iniciar_viejo26 } from "./extras/viejo26.js";
 export function iniciar() {
   iniciar_base();
   iniciar_sonido();
@@ -41,4 +42,5 @@ export function iniciar() {
   iniciar_github();
   iniciar_actualizaciones();
   iniciar_swreg();
+  iniciar_viejo26();
 }
