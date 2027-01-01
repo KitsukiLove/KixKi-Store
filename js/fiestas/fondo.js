@@ -24,7 +24,7 @@ function cuadro(t) {
   const lado = (x) => (x / W) * 2 - 1;
   f.clearRect(0, 0, W, H);
   if (t > proximo) {
-    const c = { x: W * (0.08 + Math.random() * 0.84), y: H * 0.82, tope: H * (0.08 + Math.random() * 0.3), color: COLORES[(Math.random() * 6) | 0] };
+    const c = { x: W * (0.08 + Math.random() * 0.84), y: H * 0.7, tope: H * (0.08 + Math.random() * 0.3), color: COLORES[(Math.random() * 6) | 0] };
     cohetes.push(c);
     sonido.subir(lado(c.x), (c.y - c.tope) / 420, 0.4);
     proximo = t + 1200 + Math.random() * 2300;
@@ -55,7 +55,7 @@ function cuadro(t) {
 function dibujar() {
   medida = `${innerWidth}x${innerHeight}`;
   const [c, l, m, fx, v, fr] = lienzos;
-  animar = pintar([c, l, m, v, fr], innerWidth, innerHeight, { balcon: false });
+  animar = pintar([c, l, m, v, fr], innerWidth, innerHeight);
   fx.width = innerWidth + 40;
   fx.height = innerHeight;
 }
@@ -116,17 +116,13 @@ function montar() {
 }
 
 export function desbloquear() {
-  if (window.KX_2026) return;
   if (estado === null) guardar("1");
   montar();
 }
 
 try {
   estado = localStorage.getItem(ON);
-  if (window.KX_2026) {
-    /* en 2026 no hay fuegos */
-  } else if (/[?&]ver2027\b/.test(location.search)) desbloquear();
-  else if (estado !== null) montar();
+  if (!window.KX_2026 && estado !== null) montar(); /* en 2026 no hay fuegos */
   else if (localStorage.getItem("kixki-ny")) desbloquear();
 } catch (e) {
   /* sin almacenamiento */

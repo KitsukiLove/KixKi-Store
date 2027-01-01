@@ -6,8 +6,7 @@
 import { idioma, reducirMovimiento, wait } from "../../../core/util.js";
 import { FOTOGRAMAS, svg } from "../../../kixki/oveja/sprites.js";
 import { crearSonido } from "../../../fiestas/sonido.js";
-import { spr } from "../../arte/sprites.js";
-import { FLOJA } from "../../escritorio/oveja-floja.js";
+import { SHEEP, spr } from "../../arte/sprites.js";
 import { cuerpo } from "./monstruo.js";
 
 export const t = (es, en) => (idioma() === "en" ? en : es);
@@ -53,7 +52,7 @@ export function crearKixki(velo) {
   return e;
 }
 
-export const crearOvejita = (velo) => crear(velo, "div", "v26-actor v26-o", spr(FLOJA.ojos, 4));
+export const crearOvejita = (velo) => crear(velo, "div", "v26-actor v26-o", spr(SHEEP, 4));
 
 export function crearMonstruo(velo, clase = "v26-actor v26-jefe") {
   const e = crear(velo, "div", clase, cuerpo());

@@ -27,11 +27,12 @@ const GRITOS = [
   ["¡Todo vuelve a 2026!", "Everything goes back to 2026!"],
 ];
 
-export function pelear(velo, { jefe, kx, cats }) {
-  return new Promise((resolver) => combate(velo, jefe, kx, cats, resolver));
+export function pelear(velo, { jefe, kx, cats, facil }) {
+  return new Promise((resolver) => combate(velo, jefe, kx, cats, facil, resolver));
 }
 
-function combate(velo, jefe, kx, cats, resolver) {
+function combate(velo, jefe, kx, cats, facil, resolver) {
+  let fallosFinal = 0; /* golpes fallados en la última vida del jefe */
   const hud = crear(velo, "div", "v26-hud");
   const fila = (n, h) => `<div class="v26-fila"><span>${n}</span>${h}</div>`;
   hud.innerHTML = `${fila(t("Ovejas", "Sheep"), '<b class="v26-ov"></b>')}${fila("2026.exe", `<div class="v26-hp"><i></i><i></i><i></i></div>`)}${fila(t("Golpe", "Charge"), '<div class="v26-vida"><i></i><i></i><i></i><i></i></div>')}<p role="status"></p><button type="button" class="v26-no">${t("Rendirme", "Give up")}</button>`;
@@ -71,12 +72,44 @@ function combate(velo, jefe, kx, cats, resolver) {
   irJefe(...centroJefe());
 
   /* la versión nueva se la comen cuadro por cuadro; debajo queda la de 2026 */
+  /* el logo se parte en 6 tiras que solo se mueven y desvanecen: sin filtros, no traba el celular */
+  const devorarLogo = (el) => {
+    const pieza = el.querySelector(".wm") || el;
+    const r = pieza.getBoundingClientRect();
+    if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
+    const originales = [...pieza.querySelectorAll("path")].map((p) => getComputedStyle(p));
+    const molde = pieza.cloneNode(true);
+    molde.querySelectorAll("path").forEach((p, i) => {
+      p.style.fill = originales[i].fill;
+      p.style.display = originales[i].display;
+    });
+    molde.querySelectorAll("g").forEach((g) => (g.style.animation = "none"));
+    el.trozos = [];
+    for (let i = 0; i < 6; i++) {
+      const d = crear(velo, "div", "v26-trozo");
+      d.append(molde.cloneNode(true));
+      d.style.cssText = `width:${r.width}px;height:${r.height}px;translate:${r.left}px ${r.top}px;clip-path:inset(${(i * 100) / 6}% 0 ${((5 - i) * 100) / 6}% 0)`;
+      const lado = i % 2 ? 1 : -1;
+      d.animate(
+        [
+          { opacity: 1, transform: "none" },
+          { opacity: 1, transform: `translateX(${lado * 22}px)`, offset: 0.35 },
+          { opacity: 1, transform: `translateX(${-lado * 14}px)`, offset: 0.65 },
+          { opacity: 0, transform: `translateX(${lado * 60}px)` },
+        ],
+        { duration: 700, delay: i * 60, fill: "both", easing: "steps(3)" }
+      );
+      el.trozos.push(d);
+      setTimeout(() => d.remove(), 1100);
+    }
+  };
   const devorar = (el) => {
-    const pieza = el === logo ? el : el.querySelector("svg");
+    if (el === logo) return devorarLogo(el);
+    const pieza = el.querySelector("svg");
     const r = pieza.getBoundingClientRect(),
       cs = getComputedStyle(pieza);
     if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
-    const N = el === logo ? 7 : 4;
+    const N = 4;
     el.trozos = [];
     for (let y = 0; y < N; y++)
       for (let x = 0; x < N; x++) {
@@ -244,7 +277,10 @@ function combate(velo, jefe, kx, cats, resolver) {
     restaurar();
     irJefe(...centroJefe());
     const ronda = 3 - hp;
-    const zona = 34 - ronda * 7;
+    /* última vida: más fácil tras fallarla una vez o en la revancha */
+    const ayuda = ronda === 2 && (facil || fallosFinal > 0);
+    const zona = 34 - ronda * 7 + (ayuda ? 6 : 0);
+    const vaiven = 1500 - ronda * 300 + (ayuda ? 200 : 0);
     const golpe = crear(
       velo,
       "div",
@@ -258,7 +294,7 @@ function combate(velo, jefe, kx, cats, resolver) {
       pos = 0;
     const inicio = performance.now();
     const mover = (ahora) => {
-      const p = ((ahora - inicio) / (1500 - ronda * 300)) % 2;
+      const p = ((ahora - inicio) / vaiven) % 2;
       pos = (p > 1 ? 2 - p : p) * 100;
       marca.style.left = `${pos}%`;
       raf = requestAnimationFrame(mover);
@@ -281,6 +317,7 @@ function combate(velo, jefe, kx, cats, resolver) {
       }
       parar();
       golpe.remove();
+      if (!bien && hp === 1) fallosFinal++;
       await (bien ? acertar() : fallar());
       if (!activa) return;
       ovejas[0].dataset.g = "idle";

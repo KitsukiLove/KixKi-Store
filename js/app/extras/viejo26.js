@@ -114,7 +114,7 @@ async function correr(esRevancha) {
   };
 
   const actores = esRevancha ? await regreso(velo, cubierto) : await presentar(velo);
-  const ganaron = await pelear(velo, { ...actores, cats });
+  const ganaron = await pelear(velo, { ...actores, cats, facil: !!leer(PERDIDO) });
 
   if (!ganaron) {
     guardar(ESTILO, 2026);
@@ -129,21 +129,22 @@ async function correr(esRevancha) {
     velo,
     "div",
     "v26-ventana v26-centro bien",
-    `<header><span>2026.exe</span></header><div class="v26-cuerpo"><p>${t("2026.exe se eliminó correctamente.<br>¡2027 y las apps nuevas se quedan!", "2026.exe was deleted successfully.<br>2027 and the new apps stay!")}</p></div><button type="button" class="v26-boton">${t("¡Feliz 2027!", "Happy 2027!")}</button>`
+    `<header><span>2026.exe</span></header><div class="v26-cuerpo"><p>${t("2026.exe se eliminó correctamente.<br>¡2027 se queda!", "2026.exe was deleted successfully.<br>2027 stays!")}<br><br>${t("Estilo 2026 sin daños disponible en el menú.", "Clean 2026 Style is now in the menu.")}</p></div><button type="button" class="v26-boton">${t("¡Feliz 2027!", "Happy 2027!")}</button>`
   );
   const b = fin.querySelector("button");
   b.focus({ preventScroll: true });
   b.onclick = () => {
     salir();
+    window.KXQ?.grant?.("jefe2026"); /* si Kixki no cargó, se otorga en la próxima visita */
     document.getElementById("s-rev")?.remove();
     menu();
   };
 }
 
-/* en el menú, solo si alguna vez perdiste */
+/* en el menú, después de ganar o perder; si ganaste, el Estilo 2026 sale sin daños */
 function menu() {
   const m = document.getElementById("sm");
-  if (!m || !leer(PERDIDO)) return;
+  if (!m || (!leer(PERDIDO) && !leer(HECHO))) return;
   const infectada = window.KX_2026 && !leer(HECHO);
   const id = window.KX_2026 ? "s-rev" : "s-era";
   if (document.getElementById(id)) return;

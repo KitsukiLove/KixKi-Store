@@ -14,14 +14,13 @@ import { iniciar as iniciar_github } from "./extras/github-info.js";
 import { iniciar as iniciar_instalar } from "./extras/instalar.js";
 import { iniciar as iniciar_listas } from "./extras/listas.js";
 import { iniciar as iniciar_mascota } from "./extras/contador-ovejas.js";
-import { iniciar as iniciar_nuevo } from "./extras/nuevo.js";
 import { iniciar as iniciar_menu } from "./extras/menu-ajustes.js";
 import { iniciar as iniciar_espnav } from "./extras/acciones-apps.js";
 import { iniciar as iniciar_packs } from "./extras/packs.js";
 import { iniciar as iniciar_sonido } from "./extras/sonido.js";
 import { iniciar as iniciar_swreg } from "./extras/sw-registro.js";
 import { iniciar as iniciar_sombreros } from "./extras/temporada.js";
-import { iniciar as iniciar_viejo26 } from "./extras/viejo26.js";
+import { iniciar as iniciar_jefe } from "./extras/viejo26.js";
 export function iniciar() {
   iniciar_base();
   iniciar_sonido();
@@ -36,11 +35,10 @@ export function iniciar() {
   iniciar_radio();
   iniciar_fondos();
   iniciar_filtros();
-  iniciar_nuevo();
   iniciar_avisomovil();
   iniciar_instalar();
   iniciar_github();
   iniciar_actualizaciones();
   iniciar_swreg();
-  iniciar_viejo26();
+  iniciar_jefe();
 }

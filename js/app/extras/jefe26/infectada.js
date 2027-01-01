@@ -118,7 +118,7 @@ export async function llegar(revancha) {
     document.body,
     guarida,
     "2026.exe",
-    t("¿Quieres 2027 y tus apps nuevas? Véncenme.", "Want 2027 and your new apps back? Beat me.")
+    t("¿Quieres 2027 de vuelta? Véncenme.", "Want 2027 back? Beat me.")
   );
   await pausa(4200);
   reto.remove();

@@ -125,3 +125,4 @@ html.dsk .v26-guarida{right:440px}
 .v26-guarida:hover .v26-reto{background:#ffd45e;color:#2b1a5e}
 html.v26on .v26-guarida{display:none}
 @media (prefers-reduced-motion:reduce){.v26-flecha,.v26-titulo{animation:none}}
+html.v26-logo h1 .wm{filter:saturate(.35) drop-shadow(-3px 0 0 #3fe8ff) drop-shadow(3px 0 0 #ff3fa4)!important}
