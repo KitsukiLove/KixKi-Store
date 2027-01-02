@@ -11,6 +11,8 @@ import { iniciar as iniciar_bienvenida } from "./bienvenida27.js";
 import { iniciar as iniciar_cielo } from "./cielo27.js";
 import { iniciar as iniciar_cuenta } from "./cuenta27.js";
 import { iniciar as iniciar_toques } from "./toques-logo.js";
+import { iniciar as iniciar_fede } from "./fede.js";
+import { iniciar as iniciar_aero } from "./aero.js";
 import { diaNoche, dorados } from "./logo-temporada.js";
 
 const raiz = document.documentElement;
@@ -248,6 +250,8 @@ export function estrenarLogo() {
   logoVivo();
   iniciar_fuegos();
   iniciar_toques();
+  iniciar_fede();
+  iniciar_aero();
   iniciar_cielo();
 }
 

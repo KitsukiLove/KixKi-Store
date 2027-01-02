@@ -19,30 +19,23 @@ const emit2 = (n, d) => dispatchEvent(new CustomEvent(n, { detail: d }));
 
 /* ---- modo XP: trazos y gotas suaves con brillo azul Luna ---- */
 export function xStreaks(ctx, arr, n, al, L, wm) {
-  ctx.lineCap = "round";
-  for (let b = 0; b < 3; b++) {
-    const lo = b / 3,
-      hi = (b + 1) / 3 + (b === 2 ? 1 : 0),
-      wd = [0.5, 0.75, 1][b] * wm,
-      aa = [0.5, 0.78, 1][b];
-    [
-      ["rgba(43,106,214,.5)", 1],
-      ["rgba(222,240,255,.95)", 0.5],
-    ].forEach(([c, wf]) => {
-      ctx.globalAlpha = al * 0.8 * aa;
-      ctx.strokeStyle = c;
-      ctx.lineWidth = wd * wf;
-      ctx.beginPath();
-      for (let i = 0; i < n; i++) {
-        const d = arr[i],
-          z = d.z;
-        if (z < lo || z >= hi) continue;
-        const ln = d.l * (0.7 + 0.6 * z);
-        ctx.moveTo(d.x, d.y);
-        ctx.lineTo(d.x - L * ln, d.y - ln);
-      }
-      ctx.stroke();
-    });
+  for (let i = 0; i < n; i++) {
+    const d = arr[i],
+      r = wm * (0.5 + d.z);
+    ctx.globalAlpha = al * 0.55;
+    ctx.strokeStyle = "#bfeaff";
+    ctx.lineWidth = r * 0.5;
+    ctx.beginPath();
+    ctx.moveTo(d.x, d.y);
+    ctx.lineTo(d.x - L * d.l, d.y - d.l);
+    ctx.stroke();
+    ctx.globalAlpha = al;
+    ctx.fillStyle = "rgba(90,185,255,.75)";
+    ctx.beginPath();
+    ctx.arc(d.x, d.y, r, 0, 7);
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(d.x - r * 0.5, d.y - r * 0.5, r * 0.5, r * 0.5);
   }
   ctx.globalAlpha = 1;
 }

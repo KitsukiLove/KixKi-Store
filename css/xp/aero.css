@@ -1,0 +1,12 @@
+#aero{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.al{display:none}
+html.aero #bgx{visibility:hidden}
+html.aero .lw :is(.wm,.deco){display:none}
+html.aero .lw .al{display:block;width:min(92vw,360px);margin:auto;overflow:visible;filter:drop-shadow(0 6px 6px rgb(0 40 90/.45))}
+.al text{font:900 104px 'Trebuchet MS','Segoe UI',sans-serif;fill:url(#ag);stroke:#fff;stroke-width:9px;paint-order:stroke;stroke-linejoin:round;transform-box:fill-box}
+.al text.s{font-size:54px;fill:url(#az);stroke-width:7px}
+/* vidrio Aero: ventanas, menús, barra y controles */
+html.aero[data-style][data-theme] :is(.cat.on .panel,.ovl .panel,#sm,#taskbar,#dock,.chips button,input[type="search"],select,.hero :is(.sub,.count)){background:linear-gradient(180deg,rgb(255 255 255/.82),rgb(205 236 255/.68) 48%,rgb(160 212 250/.72))!important;color:#0b2a4a!important;border:1px solid rgb(255 255 255/.95)!important;border-radius:14px!important;box-shadow:inset 0 1px 0 #fff,0 8px 22px rgb(0 45 100/.35)!important;backdrop-filter:blur(10px) saturate(1.5);text-shadow:none!important}
+html.aero[data-style][data-theme] .cat.on .tb{background:linear-gradient(180deg,#bfe8ff,#48a8f0 48%,#1577d6 52%,#5fd0ff)!important;border-radius:12px 12px 0 0!important;color:#fff!important}
+html.aero[data-style][data-theme] .cat:not(.on) .tb{filter:drop-shadow(0 5px 4px rgb(0 35 80/.4));color:#fff!important;text-shadow:0 1px 3px #003!important}
+html.aero .cat:not(.on) .tb:hover{translate:0 -4px;filter:drop-shadow(0 0 10px #bff6ff)}
