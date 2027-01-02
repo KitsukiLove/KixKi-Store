@@ -17,6 +17,7 @@ import "./modos/tienda.js";
 import "./modos/vallas.js";
 import "./modos/lluvia.js";
 import "./xp/xpbg.js";
+import "./xp/aero/aero.js";
 import "./modos/pxbg.js";
 import "./fiestas/anonuevo.js";
 import { cargaDiferida } from "./core/carga.js";

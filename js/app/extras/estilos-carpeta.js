@@ -4,7 +4,7 @@ import { ICF, spr } from "../arte/sprites.js";
 
 const t = (es, en) => (idioma() === "en" ? en : es);
 /* nombre | inglés | emoji para XP | pixel 10x9 */
-const D = Object.fromEntries([
+export const D = Object.fromEntries([
   "bolsa|Bolsa|Bag|🛍️|...kkkk.../...k..k.../.wwwwwwww./.wwpwwpww./.wwwwwwww./.wwwppwww./.wwwwwwww./.wwwwwwww.",
   "carrito|Carrito|Cart|🛒|kk......../.kwwwwwww./.kwpwpwpw./..wwwwwww./..wpwpwp../...wwwww../...k....../..kk..kk..",
   "puesto|Puesto|Stall|🏪|.pwpwpwpw./pwpwpwpwpw/pwpwpwpwpw/.wwwwwwww./.wkkwwyyw./.wkkwwyyw./.wkkwwwww.",

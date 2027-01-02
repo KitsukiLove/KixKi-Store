@@ -1,0 +1,97 @@
+/* Frutiger Aero: logo y carpetas de cristal. Solo aplica con <html class="aero"> (lo pone js/xp/aero/aero.js). */
+
+.ae-logo,
+.ae-carpeta {
+  display: none;
+}
+
+/* ---------- logo ---------- */
+html.aero:not(.v26-logo) .hero h1 :is(.wm, .deco) {
+  display: none !important;
+}
+html.aero:not(.v26-logo) .hero h1 .lw {
+  display: none;
+}
+html.aero:not(.v26-logo) .hero h1 {
+  animation: none;
+  filter: none;
+}
+html.aero:not(.v26-logo) .hero .ae-logo {
+  display: block;
+  width: 114%;
+  max-width: none;
+  margin: 0 -7%;
+  aspect-ratio: 74 / 46;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+html.aero.ny27 h1 {
+  margin: 4px 0 14px;
+}
+html.aero.ny27.dsk h1 {
+  margin: 0 0 12px;
+}
+
+/* ---------- carpetas ---------- */
+html.aero #desk .di .ae-carpeta {
+  display: block;
+  width: 86px;
+  height: 80px;
+  margin: -8px -3px -6px;
+  transition: transform 0.18s cubic-bezier(0.3, 1.8, 0.6, 1);
+}
+html.aero #desk .di :is(.spr, svg) {
+  display: none !important;
+}
+html.aero #desk .di:is(:hover, :focus-visible) .ae-carpeta {
+  transform: translateY(-4px) scale(1.08);
+}
+html.aero #desk .di:active .ae-carpeta {
+  transform: scale(0.94);
+}
+html.aero #desk .di {
+  gap: 2px;
+}
+html.aero #desk .di span {
+  position: relative;
+  z-index: 1;
+  background: none;
+  box-shadow: none;
+  color: #0a2458;
+  font-weight: 700;
+  text-shadow:
+    0 0 3px #fff,
+    0 0 6px #fff,
+    0 1px 0 #fff;
+}
+html.aero[data-theme="dark"] #desk .di span {
+  color: #fff;
+  text-shadow:
+    0 1px 2px #000,
+    0 0 6px #04103a,
+    0 0 10px #04103a;
+}
+html.aero #desk .di:is(:hover, :focus-visible) span {
+  color: #fff;
+  text-shadow: none;
+  border-radius: 10px;
+  background: linear-gradient(#ffffff80, #ffffff10 48%, #0000 50%), #0a78d8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.aero #desk .di .ae-carpeta {
+    transition: none;
+  }
+}
+html.aero:not(.dsk) #desk .di {
+  transform: none !important;
+}
+
+/* pelea contra 2026.exe: lo que el monstruo roba pierde el cristal y se ve dañado como antes */
+html.aero #desk .di.v26-robada .ae-carpeta,
+html.aero.v26-inf .ae-carpeta {
+  display: none;
+}
+html.aero #desk .di.v26-robada :is(.spr, svg) {
+  display: block !important;
+}
