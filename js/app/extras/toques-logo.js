@@ -103,7 +103,7 @@ function escena(logo, k) {
   if (!e || activo || reducirMovimiento()) return;
   activo = true;
   const [fotos, dur, paso] = e.letra;
-  logo.querySelectorAll(".wm g.gl, .al text").forEach((l, i) => l.animate(fotos, { duration: dur, delay: i * paso }));
+  logo.querySelectorAll(".wm g.gl").forEach((l, i) => l.animate(fotos, { duration: dur, delay: i * paso }));
   const cv = document.createElement("canvas");
   cv.style.cssText = "position:fixed;inset:0;z-index:9999;pointer-events:none";
   cv.width = innerWidth;

@@ -30,15 +30,6 @@ export function iniciar() {
     () => false,
     { big: 1 }
   );
-  definir(
-    "fede",
-    "star",
-    "e",
-    ["¿Quién es Fede?", "Who is Fede?"],
-    ["fede p te dijo «hola» y Kixki sigue sin saber quién es.", "fede p said hi and Kixki still has no idea who that is."],
-    () => false,
-    { hid: 1, big: 1 }
-  );
   /* — Año Nuevo (súper especial, oculto): lo marca js/fiestas/anonuevo.js — */
   definir(
     "anonuevo",
