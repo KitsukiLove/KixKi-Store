@@ -89,6 +89,7 @@ async function traerLote() {
 }
 
 export async function anunciar() {
+  if (window.KX_2026) return; /* las apps nuevas siguen bloqueadas */
   try {
     if (!$("#bv27")) mostrar(await traerLote());
   } catch (e) {

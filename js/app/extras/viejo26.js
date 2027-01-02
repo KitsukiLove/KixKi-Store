@@ -167,27 +167,6 @@ function menu() {
   m.append(b);
 }
 
-/* La pelea ya no arranca sola: se ofrece un botón en cuanto está el diseño 2027
-   (que puede llegar en vivo, al terminar la cinemática). */
-function invitar() {
-  const poner = () => {
-    if (!raiz.classList.contains("ny27")) return false;
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "g-abrir";
-    b.textContent = t("⚔️ Jugar contra 2026.exe", "⚔️ Play against 2026.exe");
-    b.onclick = () => {
-      b.remove();
-      correr(false);
-    };
-    document.getElementById("searchbox")?.after(b);
-    return true;
-  };
-  if (poner()) return;
-  const mira = new MutationObserver(() => poner() && mira.disconnect());
-  mira.observe(raiz, { attributes: true, attributeFilter: ["class"] });
-}
-
 export function iniciar() {
   menu();
   let vuelve = false;
@@ -206,7 +185,6 @@ export function iniciar() {
   }
   raiz.classList.remove("v26-tapado");
   if (!prueba && (leer(HECHO) || leer(PERDIDO))) return;
-  if (!prueba) return void invitar();
   let segundos = 0;
   const espera = setInterval(() => {
     if (document.hidden || (!prueba && !raiz.classList.contains("ny27"))) return;
