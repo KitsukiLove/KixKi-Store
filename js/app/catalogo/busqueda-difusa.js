@@ -60,7 +60,7 @@ function tokOk(t, hay, W) {
   return false;
 }
 
-function fzStrict(a, v) {
+export function fzStrict(a, v) {
   const h = wordsOf(a);
   return h.s.includes(v) || h.j.includes(v.replace(/[^a-z0-9]+/g, ""));
 }

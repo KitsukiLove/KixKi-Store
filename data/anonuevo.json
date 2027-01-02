@@ -18,7 +18,10 @@
      ]
     ],
     "added": "2027-01-01",
-    "tip": "Está en beta; la versión de computadora es alfa. Editar etiquetas modifica tus archivos."
+    "tip": "Está en beta; la versión de computadora es alfa. Editar etiquetas modifica tus archivos.",
+    "logo": [
+     "logos/latentjam.png"
+    ]
    },
    {
     "name": "Mochy",
@@ -31,7 +34,10 @@
      ]
     ],
     "added": "2027-01-01",
-    "tip": "En desarrollo, puede tener errores. Usarlo puede incumplir los términos de YouTube: es bajo tu riesgo. Según tu región puede pedir VPN."
+    "tip": "En desarrollo, puede tener errores. Usarlo puede incumplir los términos de YouTube: es bajo tu riesgo. Según tu región puede pedir VPN.",
+    "logo": [
+     "logos/mochy.png"
+    ]
    }
   ],
   "fotos": [
@@ -45,7 +51,10 @@
       "https://github.com/aiyu-ayaan/Findex"
      ]
     ],
-    "added": "2027-01-01"
+    "added": "2027-01-01",
+    "logo": [
+     "logos/findex.png"
+    ]
    },
    {
     "name": "Flying Carpet",
@@ -71,7 +80,10 @@
      ]
     ],
     "added": "2027-01-01",
-    "tip": "Pide Android 13+ de 64 bits; para Android 8 a 12 descarga la versión «compatible»."
+    "tip": "Pide Android 13+ de 64 bits; para Android 8 a 12 descarga la versión «compatible».",
+    "logo": [
+     "logos/absentmotion.png"
+    ]
    }
   ],
   "decoracion": [
@@ -86,7 +98,10 @@
      ]
     ],
     "added": "2027-01-01",
-    "tip": "Necesita permisos sensibles (superposición y avisos). Shizuku es opcional."
+    "tip": "Necesita permisos sensibles (superposición y avisos). Shizuku es opcional.",
+    "logo": [
+     "logos/smart-island.png"
+    ]
    }
   ],
   "pantalla": [
@@ -116,7 +131,10 @@
      ]
     ],
     "added": "2027-01-01",
-    "tip": "Algunas lecturas necesitan root o Shizuku."
+    "tip": "Algunas lecturas necesitan root o Shizuku.",
+    "logo": [
+     "logos/rvsystem-monitor.png"
+    ]
    }
   ],
   "internet": [
@@ -146,7 +164,10 @@
     ],
     "added": "2027-01-01",
     "priv": true,
-    "tip": "Necesita Shizuku o root y cambia ajustes de red. Mientras esté activo no recibirás llamadas."
+    "tip": "Necesita Shizuku o root y cambia ajustes de red. Mientras esté activo no recibirás llamadas.",
+    "logo": [
+     "logos/ghost-mode.png"
+    ]
    }
   ],
   "control": [
@@ -191,7 +212,10 @@
      ]
     ],
     "added": "2027-01-01",
-    "tip": "Necesitas tu propia copia de Minecraft Java. Descarga solo de playhorizon.dev o de sus Releases."
+    "tip": "Necesitas tu propia copia de Minecraft Java. Descarga solo de playhorizon.dev o de sus Releases.",
+    "logo": [
+     "logos/horizon.png"
+    ]
    }
   ],
   "pc": [
@@ -206,7 +230,10 @@
      ]
     ],
     "added": "2027-01-01",
-    "tip": "En Linux es AppImage y pide glibc 2.39+, libmpv 2 y WebKitGTK 4.1: puede fallar en NixOS o Void. En macOS no está firmado. No es oficial."
+    "tip": "En Linux es AppImage y pide glibc 2.39+, libmpv 2 y WebKitGTK 4.1: puede fallar en NixOS o Void. En macOS no está firmado. No es oficial.",
+    "logo": [
+     "logos/limusic.png"
+    ]
    },
    {
     "name": "Sonora",
@@ -219,7 +246,10 @@
      ]
     ],
     "added": "2027-01-01",
-    "tip": "No sirve para descargar ni saltarse suscripciones."
+    "tip": "No sirve para descargar ni saltarse suscripciones.",
+    "logo": [
+     "logos/sonora.svg"
+    ]
    },
    {
     "name": "ArtCraft",
@@ -321,7 +351,10 @@
      ]
     ],
     "added": "2027-01-01",
-    "tip": "Revisa la lista antes de borrar."
+    "tip": "Revisa la lista antes de borrar.",
+    "logo": [
+     "logos/bulk-crap-uninstaller.png"
+    ]
    },
    {
     "name": "TranslucentTB",
@@ -333,7 +366,10 @@
       "https://github.com/TranslucentTB/TranslucentTB"
      ]
     ],
-    "added": "2027-01-01"
+    "added": "2027-01-01",
+    "logo": [
+     "logos/translucenttb.png"
+    ]
    }
   ]
  },
@@ -352,7 +388,10 @@
    ],
    "added": "2027-01-01",
    "desc": "El nuevo nombre de SpotiFLAC: reproduce y descarga música con extensiones, en celular y computadora.",
-   "tip": "En la pestaña Repo añade un repositorio de extensiones (enlace de GitHub con registry.json). No es oficial de ningún servicio: úsalo solo con contenido que puedas descargar legalmente."
+   "tip": "En la pestaña Repo añade un repositorio de extensiones (enlace de GitHub con registry.json). No es oficial de ningún servicio: úsalo solo con contenido que puedas descargar legalmente.",
+   "logo": [
+    "logos/mornye.png"
+   ]
   }
  }
 }

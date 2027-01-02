@@ -1,4 +1,5 @@
-/* Fondo desbloqueable de Año Nuevo (solo escritorio): la ciudad de la cinemática con fuegos y su sonido. */
+/* Fondo desbloqueable de Año Nuevo (PC y celular): la ciudad de la cinemática con fuegos y su sonido.
+   De noche las casas están apagadas; de día se encienden (lienzos .luz). */
 import { pintar, pixel } from "./escena.js";
 import { crearSonido } from "./sonido.js";
 
@@ -9,6 +10,8 @@ let estado = null, caja, boton, lienzos, raf, sonido, animar, cohetes = [], chis
 
 const css = `#nyf{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 #nyf canvas{position:absolute;left:-20px;top:0;image-rendering:pixelated}
+#nyf canvas.luz{transition:opacity .6s steps(5)}
+html[data-theme="dark"] #nyf canvas.luz{opacity:0}
 #nyf-b{position:fixed;right:12px;bottom:60px;z-index:20;padding:6px 12px;background:#ffd45e;color:#2b1a5e;border:2px solid #2b1a5e;font:15px 'Pixelify Sans',monospace;cursor:pointer}
 .ny-fondo #desk button{color:#fffaf0;text-shadow:2px 2px 0 #160f38}`;
 
@@ -18,7 +21,7 @@ function cuadro(t) {
   const dt = Math.min(3, (t - antes) / 16.7);
   antes = t;
   animar(t);
-  const fx = lienzos[3];
+  const fx = lienzos[4];
   const f = fx.getContext("2d");
   const W = fx.width, H = fx.height, p = Math.round((pixel() * 2) / 3);
   const lado = (x) => (x / W) * 2 - 1;
@@ -54,10 +57,12 @@ function cuadro(t) {
 
 function dibujar() {
   medida = `${innerWidth}x${innerHeight}`;
-  const [c, l, m, fx, v, fr] = lienzos;
-  animar = pintar([c, l, m, v, fr], innerWidth, innerHeight, { balcon: false });
+  const [c, l, m, lm, fx, v, fr, lf] = lienzos;
+  /* en celular sobra un poco abajo: la barra del navegador cambia el alto al deslizar */
+  const alto = innerHeight + (root.classList.contains("dsk") ? 0 : 90);
+  animar = pintar([c, l, m, v, fr], innerWidth, alto, { balcon: false, luces: [lm, lf] });
   fx.width = innerWidth + 40;
-  fx.height = innerHeight;
+  fx.height = alto;
 }
 
 /* además del botón flotante, queda en el menú Kixki */
@@ -78,15 +83,15 @@ function enMenu() {
 
 function aplicar() {
   enMenu();
-  const ver = estado === "1" && root.classList.contains("dsk");
-  boton.hidden = !root.classList.contains("dsk");
+  const ver = estado === "1";
   boton.textContent = estado === "1" ? "🎆 Quitar fondo" : "🎆 Fondo de Año Nuevo";
   if (ver === root.classList.contains("ny-fondo")) return;
   root.classList.toggle("ny-fondo", ver);
   if (ver) {
     caja = document.createElement("div");
     caja.id = "nyf";
-    caja.innerHTML = "<canvas></canvas>".repeat(6);
+    caja.innerHTML =
+      "<canvas></canvas>".repeat(3) + '<canvas class="luz"></canvas>' + "<canvas></canvas>".repeat(3) + '<canvas class="luz"></canvas>';
     document.body.append(caja);
     lienzos = [...caja.children];
     sonido = crearSonido();
@@ -117,16 +122,22 @@ function montar() {
     boton = document.createElement("button");
     boton.type = "button";
     boton.id = "nyf-b";
-    boton.addEventListener("click", () => {
+    const alternar = () => {
       guardar(estado === "1" ? "0" : "1");
       aplicar();
       sonido?.despertar();
-    });
+    };
+    boton.addEventListener("click", alternar);
+    addEventListener("kixki-fondo27", alternar);
+    root.classList.add("ny-fondo-ok");
     document.head.append(s);
     document.body.append(boton);
     new MutationObserver(aplicar).observe(root, { attributeFilter: ["class"] });
     addEventListener("resize", () => {
-      if (root.classList.contains("ny-fondo") && medida !== `${innerWidth}x${innerHeight}`) dibujar();
+      if (!root.classList.contains("ny-fondo")) return;
+      const [w, h] = medida.split("x").map(Number);
+      /* en celular solo se redibuja si cambia el ancho o el alto de verdad */
+      if (w !== innerWidth || Math.abs(h - innerHeight) > (root.classList.contains("dsk") ? 0 : 90)) dibujar();
     });
   }
   aplicar();

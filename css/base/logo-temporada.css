@@ -1,0 +1,56 @@
+/* Letras del logo: un color por estación, distinto de día y de noche. Se genera con data-k en .lw */
+html.ny27[data-theme="dark"] .lw[data-k="navidad"]{--t-ink:#ff5a6a;--l-a:#ffc2c8;--l-b:#a81e38;--t-dot:#6fe08a;--l-c:#c9f7d3;--l-d:#1f7a40}
+html.ny27[data-theme="light"] .lw[data-k="navidad"]{--t-ink:#c81e3c;--l-a:#ff8a98;--l-b:#6e0f24;--t-dot:#1f8a46;--l-c:#7fd69a;--l-d:#0f5228}
+html.ny27[data-theme="dark"] .lw[data-k="invierno"]{--t-ink:#9fdcff;--l-a:#ffffff;--l-b:#3f7fc4;--t-dot:#e6f6ff;--l-c:#ffffff;--l-d:#6f98d0}
+html.ny27[data-theme="light"] .lw[data-k="invierno"]{--t-ink:#1f6fb8;--l-a:#8fd0ff;--l-b:#123f70;--t-dot:#3f8fc8;--l-c:#bfe6ff;--l-d:#245f90}
+html.ny27[data-theme="dark"] .lw[data-k="primavera"]{--t-ink:#ff9fd0;--l-a:#ffe0f0;--l-b:#c2468a;--t-dot:#8be0a0;--l-c:#d4f8dc;--l-d:#2f8a52}
+html.ny27[data-theme="light"] .lw[data-k="primavera"]{--t-ink:#d63c8a;--l-a:#ff9fcb;--l-b:#8a1f58;--t-dot:#2f9c56;--l-c:#8fdca6;--l-d:#1a6236}
+html.ny27[data-theme="dark"] .lw[data-k="valle"]{--t-ink:#8be06c;--l-a:#dcffc8;--l-b:#3c8a34;--t-dot:#ffe27a;--l-c:#fff5c4;--l-d:#b9901a}
+html.ny27[data-theme="light"] .lw[data-k="valle"]{--t-ink:#2f7d32;--l-a:#86cf6a;--l-b:#174a1c;--t-dot:#b07c14;--l-c:#f0c860;--l-d:#6e4a08}
+html.ny27[data-theme="dark"] .lw[data-k="verano"]{--t-ink:#ffb13d;--l-a:#ffe4a8;--l-b:#c4560f;--t-dot:#5fe6e0;--l-c:#c8fbf8;--l-d:#1a8f96}
+html.ny27[data-theme="light"] .lw[data-k="verano"]{--t-ink:#e0621a;--l-a:#ffb054;--l-b:#8a3408;--t-dot:#0f8f9c;--l-c:#6fd6de;--l-d:#075660}
+html.ny27[data-theme="dark"] .lw[data-k="otono"]{--t-ink:#ff8a3d;--l-a:#ffc89a;--l-b:#a63f10;--t-dot:#ffd36e;--l-c:#ffeab5;--l-d:#b07c14}
+html.ny27[data-theme="light"] .lw[data-k="otono"]{--t-ink:#a8460f;--l-a:#e8883c;--l-b:#5c2405;--t-dot:#b07c14;--l-c:#f0c050;--l-d:#6e4a08}
+html.ny27[data-theme="dark"] .lw[data-k="halloween"]{--t-ink:#ff8a1e;--l-a:#ffc47a;--l-b:#a3450a;--t-dot:#b98cff;--l-c:#e2d0ff;--l-d:#5a2fb0}
+html.ny27[data-theme="light"] .lw[data-k="halloween"]{--t-ink:#d9620a;--l-a:#ff9d3c;--l-b:#7a2f05;--t-dot:#6a35d9;--l-c:#a884ff;--l-d:#3a1a80}
+html.ny27[data-theme="dark"] .lw[data-k="anonuevo"]{--t-ink:#ffd45e;--l-a:#fff4c2;--l-b:#b9791a;--t-dot:#ff8fc7;--l-c:#ffd0e6;--l-d:#a3216a}
+html.ny27[data-theme="light"] .lw[data-k="anonuevo"]{--t-ink:#b0246b;--l-a:#ff7fb8;--l-b:#6a0f40;--t-dot:#c98a12;--l-c:#ffd36e;--l-d:#7a5206}
+html.ny27[data-theme="dark"] .lw[data-k="reyes"]{--t-ink:#b79bff;--l-a:#e6dcff;--l-b:#5a2fb0;--t-dot:#ffd45e;--l-c:#fff4c2;--l-d:#b9791a}
+html.ny27[data-theme="light"] .lw[data-k="reyes"]{--t-ink:#6a35d9;--l-a:#a884ff;--l-b:#3a1a80;--t-dot:#c98a12;--l-c:#ffd36e;--l-d:#7a5206}
+html.ny27[data-theme="dark"] .lw[data-k="amor"]{--t-ink:#ff6f91;--l-a:#ffc2d0;--l-b:#b0204a;--t-dot:#ffd0e6;--l-c:#ffffff;--l-d:#c2468a}
+html.ny27[data-theme="light"] .lw[data-k="amor"]{--t-ink:#d11f52;--l-a:#ff7a9c;--l-b:#7a0f2e;--t-dot:#d63c8a;--l-c:#ff9fcb;--l-d:#8a1f58}
+html.ny27[data-theme="dark"] .lw[data-k="muertos"]{--t-ink:#ff5fb0;--l-a:#ffc2e2;--l-b:#a3216a;--t-dot:#ff9b2f;--l-c:#ffd0a0;--l-d:#b05a0a}
+html.ny27[data-theme="light"] .lw[data-k="muertos"]{--t-ink:#b0246b;--l-a:#ff7fc0;--l-b:#6a1040;--t-dot:#e0730f;--l-c:#ffb454;--l-d:#8a4206}
+html.ny27[data-theme="dark"] .lw[data-k="fiesta27"]{--t-ink:#ffd45e;--l-a:#fff4c2;--l-b:#b9791a;--t-dot:#ffe27a;--l-c:#fff8d0;--l-d:#c98a12}
+html.ny27[data-theme="light"] .lw[data-k="fiesta27"]{--t-ink:#ffc62e;--l-a:#ffef9a;--l-b:#9a6200;--t-dot:#ffd84a;--l-c:#fff3b0;--l-d:#a87408}
+html.ny27[data-theme]:not([data-style="xp"]) .lw[data-k] .wm .c-arriba{fill:var(--l-a)}
+html.ny27[data-theme]:not([data-style="xp"]) .lw[data-k] .wm .c-lado{fill:var(--l-b)}
+html.ny27[data-theme]:not([data-style="xp"]) .lw[data-k] .wm .c-arriba.rosa{fill:var(--l-c)}
+html.ny27[data-theme]:not([data-style="xp"]) .lw[data-k] .wm .c-lado.rosa{fill:var(--l-d)}
+
+/* adornos de día o de noche */
+.deco .noche{display:none}
+html[data-theme="dark"] .deco .noche{display:inline}
+html[data-theme="dark"] .deco .dia{display:none}
+.deco .ol rect{fill:#4a2a6a}
+.deco .vuela{animation:lt-vuela 2.8s steps(4) infinite alternate}
+.deco .titila{animation:lt-titila 1.6s steps(3) infinite alternate}
+.deco .cae{animation:lt-cae 3.6s steps(8) infinite}
+.deco .late{animation:lt-late 2.4s steps(2) infinite alternate}
+.deco .mece{transform-box:fill-box;transform-origin:50% 0;animation:ny-mece 2.4s steps(2,jump-none) infinite alternate}
+@keyframes lt-vuela{from{transform:translate(-.8px,.9px)}to{transform:translate(.8px,-.9px)}}
+@keyframes lt-titila{from{opacity:.25}to{opacity:1}}
+@keyframes lt-cae{from{transform:translate(.6px,-2.5px);opacity:0}15%,85%{opacity:1}to{transform:translate(-.6px,2.5px);opacity:0}}
+@keyframes lt-late{from{transform:translate(0,.4px)}to{transform:translate(0,-.4px)}}
+
+/* ---------- fondo exclusivo 2027: de noche el letrero parpadea como neón ---------- */
+html.ny27.ny-fondo[data-theme="dark"] .lw{animation:lt-neon 3.2s steps(1) infinite}
+html.ny27.ny-fondo[data-theme="light"] .lw{filter:drop-shadow(2px 2px 0 #2b1a5e) drop-shadow(-1px -1px 0 #2b1a5e)}
+@keyframes lt-neon{0%{opacity:1}8%{opacity:.25}14%{opacity:1}22%{opacity:.35}30%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.deco .vuela,.deco .titila,.deco .cae,.deco .late,.deco .mece,html.ny27.ny-fondo[data-theme="dark"] .lw{animation:none}}
+
+/* en el celular: el texto lleva su placa para que la ciudad no lo tape; el botón del fondo va junto a los otros */
+.nb-btns #fondo27-b{display:none}
+html.ny-fondo-ok:not(.dsk) .nb-btns #fondo27-b{display:grid;place-items:center}
+html.ny-fondo-ok:not(.dsk) #nyf-b{display:none}
+html.ny-fondo:not(.dsk):not([data-style="xp"]) :is(.hero .sub,.hero .count){background:color-mix(in srgb,var(--surface) 92%,transparent);color:var(--ink);padding:6px 10px;border:2px solid var(--line)}

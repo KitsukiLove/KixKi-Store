@@ -103,6 +103,14 @@ const TONOS = [
   { frente: "#5a3892", lado: "#3d2570", techo: "#9a68c4", borde: "#c592e0" },
 ];
 
+/* Sin capa de luces, la ventana encendida se pinta en el mismo dibujo. Con capa (fondo de la tienda),
+   se pinta aparte para poder apagar las casas, y hay más encendidas para que se note. */
+function ventana(g, capa, apagada, x, y, w, h) {
+  const encendida = R() < (capa ? 0.55 : 0.21);
+  caja(g, encendida && !capa ? "#ffd45e" : apagada, x, y, w, h);
+  if (encendida && capa) caja(capa, "#ffd45e", x, y, w, h);
+}
+
 function ciudad(g, m) {
   const { w, h, sube } = m;
   const base = h;
@@ -131,8 +139,7 @@ function ciudad(g, m) {
     const c = bloque(g, e.x, e.y, e.ancho, base, dx, 5, e.tono);
     /* ventanas grandes y pocas */
     for (let j = e.y + 4; j < base - 3; j += 6) {
-      for (let i = e.x + 2; i <= e.x + e.ancho - 4; i += 5)
-        caja(g, R() < 0.2 ? "#ffd45e" : e.tono.lado, i, j, 2, 3);
+      for (let i = e.x + 2; i <= e.x + e.ancho - 4; i += 5) ventana(g, m.luzMedio, e.tono.lado, i, j, 2, 3);
       for (let k = 1; k < c.n - 1; k += 3) caja(g, "#221860", c.costado(k), j - c.alza(k), 1, 3);
     }
     /* un detalle en la azotea, solo en algunos */
@@ -233,9 +240,10 @@ function primeraLinea(g, m) {
       const dx = x + ancho / 2 < w / 2 ? 3 : -3;
       const tono = tonos[(n + (corrido ? 1 : 0)) % tonos.length];
       bloque(g, x, y, ancho, h + 2, dx, 3, tono);
+      /* este edificio tapa las luces de los que quedan detrás */
+      m.luzFrente?.clearRect(Math.round(x) + Math.min(dx, 0) - 1, y - 4, Math.round(ancho) + Math.abs(dx) + 2, h);
       for (let j = y + 3; j < h - 2; j += 5)
-        for (let i = x + 2; i <= x + ancho - 4; i += 4)
-          caja(g, R() < 0.22 ? "#ffd45e" : tono.lado, i, j, 2, 2);
+        for (let i = x + 2; i <= x + ancho - 4; i += 4) ventana(g, m.luzFrente, tono.lado, i, j, 2, 2);
       x += ancho;
     }
   }
@@ -330,7 +338,7 @@ function vida(g, m) {
 }
 
 /* lienzos: [cielo, lejos, medio, vivo, frente]. Devuelve la función que anima las luces. */
-export function pintar(lienzos, W, H, { balcon: conBalcon = true } = {}) {
+export function pintar(lienzos, W, H, { balcon: conBalcon = true, luces = [] } = {}) {
   const u = pixel();
   const [gc, gl, gm, gv, gf] = lienzos.map((k) => lienzo(k, W + 40, H, u));
   const w = lienzos[0].width;
@@ -343,7 +351,8 @@ export function pintar(lienzos, W, H, { balcon: conBalcon = true } = {}) {
     y: Math.round(h * (ancha ? 0.2 : 0.38)),
     r: Math.max(6, Math.round(Math.min(w, h) * 0.075)),
   };
-  const m = { w, h, luna, fondo, sube: ancha ? 0.1 : 0, balizas: [] };
+  const [luzMedio, luzFrente] = luces.map((k) => lienzo(k, W + 40, H, u));
+  const m = { w, h, luna, fondo, sube: ancha ? 0.1 : 0, balizas: [], luzMedio, luzFrente };
   cielo(gc, m);
   montanas(gl, m);
   (fondo === "campo" ? campo : ciudad)(gm, m);

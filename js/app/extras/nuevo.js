@@ -10,6 +10,7 @@ import { iniciar as iniciar_fuegos } from "./fuegos-logo.js";
 import { iniciar as iniciar_bienvenida } from "./bienvenida27.js";
 import { iniciar as iniciar_cielo } from "./cielo27.js";
 import { iniciar as iniciar_cuenta } from "./cuenta27.js";
+import { diaNoche, dorados } from "./logo-temporada.js";
 
 const raiz = document.documentElement;
 
@@ -161,7 +162,9 @@ function temporada() {
   if (k === "xp") k = raiz.getAttribute("data-xps");
   const hoy = seasonKey(new Date());
   if (!k || k === "clasica") k = hoy;
-  return new URLSearchParams(location.search).get("temp") || (k === hoy && evento(new Date())) || k;
+  const prueba = new URLSearchParams(location.search).get("temp");
+  if (raiz.classList.contains("ny-fondo")) return "fiesta27";
+  return prueba || (k === hoy && evento(new Date())) || k;
 }
 
 const arriba = (filas, c, sitios = [[0, -3.8], [20, 0], [40, -3.8]]) =>
@@ -192,7 +195,10 @@ const ADORNOS = {
   valle: () => guirnalda(S.flor, ["w", "l", "p"]) + arriba(S.flor, "w") + cuervo(false),
 };
 
-const adornos = (k) => ADORNOS[k]?.() || "";
+ADORNOS.fiesta27 = () => guirnalda(S.estrella, ["y"]) + colgar(BOLA, ["y"]) + dorados(pieza);
+ENCIMA.fiesta27 = "brillos";
+
+const adornos = (k) => (ADORNOS[k]?.() || "") + diaNoche(k, pieza);
 
 function logoVivo() {
   const wm = $("h1 .wm");
@@ -204,12 +210,17 @@ function logoVivo() {
   const deco = $(".deco", caja);
   const vestir = () => {
     const k = temporada();
+    caja.dataset.k = k;
     deco.innerHTML = adornos(k);
     encima(k);
   };
   relieve();
   vestir();
   addEventListener("kixki-bg", vestir);
+  /* el fondo exclusivo cambia el letrero a dorado */
+  new MutationObserver(() => {
+    if (temporada() !== caja.dataset.k) vestir();
+  }).observe(raiz, { attributeFilter: ["class"] });
   let t;
   caja.addEventListener("click", () => {
     clearTimeout(t);
@@ -221,6 +232,12 @@ function logoVivo() {
   const fila = document.createElement("div");
   fila.className = "nb-btns";
   fila.append($("#tg"), $("#rd"), $("#bgb"));
+  /* en celular, botón para poner o quitar el fondo exclusivo */
+  fila.insertAdjacentHTML(
+    "beforeend",
+    `<button type="button" class="tg" id="fondo27-b" title="Fondo de Año Nuevo" aria-label="Fondo de Año Nuevo"><svg viewBox="0 0 7 7" width="21" height="21" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M0 0h1v1H0zM3 0h1v1H3zM6 0h1v1H6zM1 1h1v1H1zM3 1h1v1H3zM5 1h1v1H5zM2 2h3v1H2zM0 3h7v1H0zM2 4h3v1H2zM1 5h1v1H1zM3 5h1v1H3zM5 5h1v1H5zM0 6h1v1H0zM3 6h1v1H3zM6 6h1v1H6z"/></svg></button>`
+  );
+  $("#fondo27-b", fila).addEventListener("click", () => dispatchEvent(new Event("kixki-fondo27")));
   $("h1").after(fila);
 }
 

@@ -79,7 +79,7 @@
      "links": [
       [
        "Abrir",
-       "https://github-store.org/app?repo=jksalcedo/librefind"
+       "https://github.com/jksalcedo/librefind"
       ]
      ]
     },
@@ -122,7 +122,7 @@
      "links": [
       [
        "Abrir",
-       "https://github-store.org/app?repo=pass-with-high-score/universal-installer"
+       "https://github.com/pass-with-high-score/universal-installer"
       ]
      ]
     },
@@ -192,7 +192,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=iamr0s/Dhizuku"
+       "https://github.com/iamr0s/Dhizuku"
       ]
      ],
      "tip": "Se activa con un comando ADB y, en muchos móviles, hay que quitar antes las cuentas.",
@@ -206,7 +206,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=tytydraco/LADB"
+       "https://github.com/tytydraco/LADB"
       ]
      ],
      "tip": "Necesita Wi-Fi y la depuración inalámbrica activa; a veces hay que reconectarla tras reiniciar.",
@@ -401,7 +401,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=NeoApplications/Neo-Backup"
+       "https://github.com/NeoApplications/Neo-Backup"
       ]
      ],
      "tip": "Para copiar los datos de las apps necesita root.",
@@ -435,7 +435,7 @@
      "links": [
       [
        "Abrir",
-       "https://github-store.org/app?repo=adil192/no_more_background"
+       "https://github.com/adil192/no_more_background"
       ]
      ],
      "tip": "Algunas apps pueden seguir en segundo plano aunque las apagues.",
@@ -448,7 +448,7 @@
      "links": [
       [
        "Abrir",
-       "https://github-store.org/app?repo=mlm-games/BatStats"
+       "https://github.com/mlm-games/BatStats"
       ]
      ],
      "tip": "Algunos datos detallados no están disponibles en todos los móviles.",
@@ -515,7 +515,7 @@
      "links": [
       [
        "Abrir",
-       "https://github-store.org/app?repo=shynoiddev/FireWall-Blocks"
+       "https://github.com/shynoiddev/FireWall-Blocks"
       ]
      ]
     },
@@ -526,7 +526,7 @@
      "links": [
       [
        "Abrir",
-       "https://github-store.org/app?repo=dorumrr/privacyFlip"
+       "https://github.com/dorumrr/privacyFlip"
       ]
      ],
      "min": 12,
@@ -633,7 +633,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=guardianproject/orbot-android"
+       "https://github.com/guardianproject/orbot-android"
       ]
      ],
      "added": "2026-10-23"
@@ -645,7 +645,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=TrackerControl/tracker-control-android"
+       "https://github.com/TrackerControl/tracker-control-android"
       ]
      ],
      "added": "2026-10-23"
@@ -657,7 +657,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=seemoo-lab/AirGuard"
+       "https://github.com/seemoo-lab/AirGuard"
       ]
      ],
      "added": "2026-10-23"
@@ -756,7 +756,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=mollyim/molly-android"
+       "https://github.com/mollyim/mollyim-android"
       ]
      ],
      "tip": "Es un proyecto independiente de Signal, aunque usa su misma red y cuenta.",
@@ -769,7 +769,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=element-hq/element-x-android"
+       "https://github.com/element-hq/element-x-android"
       ]
      ],
      "added": "2026-10-23"
@@ -781,7 +781,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=ProtonMail/android-mail"
+       "https://github.com/ProtonMail/android-mail"
       ],
       [
        "Web",
@@ -798,7 +798,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=tutao/tutanota"
+       "https://github.com/tutao/tutanota"
       ],
       [
        "Web",
@@ -885,7 +885,7 @@
      "links": [
       [
        "Abrir",
-       "https://github-store.org/app?repo=mokshablr/gander"
+       "https://github.com/mokshablr/gander"
       ]
      ],
      "added": "2026-10-15",
@@ -898,7 +898,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=zhanghai/MaterialFiles"
+       "https://github.com/zhanghai/MaterialFiles"
       ]
      ],
      "added": "2026-10-23"
@@ -910,7 +910,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=FossifyOrg/Gallery"
+       "https://github.com/FossifyOrg/Gallery"
       ]
      ],
      "added": "2026-10-23"
@@ -998,7 +998,7 @@
      "links": [
       [
        "Abrir",
-       "https://github-store.org/app?repo=localsend/localsend"
+       "https://github.com/localsend/localsend"
       ]
      ],
      "tip": "Los dispositivos deben estar en la misma red Wi-Fi.",
@@ -1011,7 +1011,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=TeamNewPipe/NewPipe"
+       "https://github.com/TeamNewPipe/NewPipe"
       ]
      ],
      "tip": "No inicia sesión: tus suscripciones se guardan solo en el móvil y puedes exportarlas.",
@@ -1024,7 +1024,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=libre-tube/LibreTube"
+       "https://github.com/libre-tube/LibreTube"
       ]
      ],
      "tip": "Depende de servidores públicos de terceros: si un vídeo no carga, prueba otra instancia en Ajustes.",
@@ -1037,7 +1037,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=JunkFood02/Seal"
+       "https://github.com/JunkFood02/Seal"
       ]
      ],
      "tip": "⚠ Tiene poco mantenimiento y las descargas de YouTube pueden fallar. Si no te funciona, prueba YTDLnis.",
@@ -1050,7 +1050,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=deniscerri/ytdlnis"
+       "https://github.com/deniscerri/ytdlnis"
       ]
      ],
      "added": "2026-10-23"
@@ -1062,7 +1062,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=AntennaPod/AntennaPod"
+       "https://github.com/AntennaPod/AntennaPod"
       ]
      ],
      "added": "2026-10-23"
@@ -1074,7 +1074,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=researchxxl/syncthing-android"
+       "https://github.com/researchxxl/syncthing-android"
       ]
      ],
      "tip": "La app oficial de Syncthing para Android está obsoleta; este fork es el que se sigue actualizando.",
@@ -1187,7 +1187,7 @@
      "links": [
       [
        "Abrir",
-       "https://github-store.org/app?repo=obsidianmd/obsidian-releases"
+       "https://github.com/obsidianmd/obsidian-releases"
       ]
      ],
      "logo": [
@@ -1274,7 +1274,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=ankidroid/Anki-Android"
+       "https://github.com/ankidroid/Anki-Android"
       ]
      ],
      "added": "2026-10-23"
@@ -1286,7 +1286,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=gsantner/markor"
+       "https://github.com/gsantner/markor"
       ]
      ],
      "added": "2026-10-23"
@@ -1298,7 +1298,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=breezy-weather/breezy-weather"
+       "https://github.com/breezy-weather/breezy-weather"
       ]
      ],
      "added": "2026-10-23"
@@ -1310,7 +1310,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=tasks/tasks"
+       "https://github.com/tasks/tasks"
       ],
       [
        "F-Droid",
@@ -1326,7 +1326,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=FossifyOrg/Calendar"
+       "https://github.com/FossifyOrg/Calendar"
       ]
      ],
      "added": "2026-10-23"
@@ -1375,7 +1375,7 @@
      "links": [
       [
        "Abrir",
-       "https://github-store.org/app?repo=Swordfish90/Lemuroid"
+       "https://github.com/Swordfish90/Lemuroid"
       ]
      ],
      "tip": "No incluye juegos: añade tus propias ROMs.",
@@ -1422,7 +1422,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=azahar-emu/azahar"
+       "https://github.com/azahar-emu/azahar"
       ]
      ],
      "tip": "Usa solo juegos que hayas copiado de tus propios cartuchos.",
@@ -1483,7 +1483,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=Vita3K/Vita3K-Android"
+       "https://github.com/Vita3K/Vita3K-Android"
       ]
      ],
      "tip": "Es experimental y exige un móvil potente con soporte Vulkan; usa solo juegos que hayas sacado de tu propia consola.",
@@ -1519,7 +1519,7 @@
      "links": [
       [
        "Abrir",
-       "https://github-store.org/app?repo=preethamkmr3/WidgetsPro"
+       "https://github.com/preethamkmr3/WidgetsPro"
       ]
      ],
      "tip": "Si los widgets no se actualizan, desactiva la optimización de batería para la app.",
@@ -1532,7 +1532,7 @@
      "links": [
       [
        "Abrir",
-       "https://github-store.org/app?repo=fibelatti/photo-widget"
+       "https://github.com/fibelatti/photo-widget"
       ]
      ]
     },
@@ -1543,7 +1543,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=KitsukiLove/GifWidgets"
+       "https://github.com/KitsukiLove/GifWidgets"
       ],
       [
        "GitHub",
@@ -1578,7 +1578,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=MM2-0/Kvaesitso"
+       "https://github.com/MM2-0/Kvaesitso"
       ]
      ],
      "added": "2026-10-23"
@@ -1590,7 +1590,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=LawnchairLauncher/lawnchair"
+       "https://github.com/LawnchairLauncher/lawnchair"
       ]
      ],
      "added": "2026-10-23"
@@ -1602,7 +1602,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=tanujnotes/Olauncher"
+       "https://github.com/tanujnotes/Olauncher"
       ]
      ],
      "added": "2026-10-23"
@@ -1614,7 +1614,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=muzei/muzei"
+       "https://github.com/muzei/muzei"
       ]
      ],
      "added": "2026-10-23"
@@ -1725,7 +1725,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=OxygenCobalt/Auxio"
+       "https://github.com/OxygenCobalt/Auxio"
       ]
      ],
      "added": "2026-10-23"
@@ -1737,7 +1737,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=koiverse/ArchiveTune"
+       "https://github.com/koiverse/ArchiveTune"
       ]
      ],
      "tip": "No es oficial: puede fallar cuando YouTube Music cambia algo por dentro.",
@@ -1750,7 +1750,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=FoedusProgramme/Gramophone"
+       "https://github.com/FoedusProgramme/Gramophone"
       ]
      ],
      "tip": "Solo reproduce lo que tengas en el móvil: no descarga ni hace streaming.",
@@ -1771,7 +1771,7 @@
      "links": [
       [
        "Abrir",
-       "https://github-store.org/app?repo=LeanBitLab/LeanType"
+       "https://github.com/LeanBitLab/LeanType"
       ]
      ]
     },
@@ -1782,7 +1782,7 @@
      "links": [
       [
        "Abrir",
-       "https://github-store.org/app?repo=MobileFirstLLC/irregular-expressions"
+       "https://github.com/MobileFirstLLC/irregular-expressions"
       ]
      ]
     },
@@ -1793,7 +1793,7 @@
      "links": [
       [
        "Abrir",
-       "https://github-store.org/app?repo=gifboard/gifboard"
+       "https://github.com/gifboard/gifboard"
       ]
      ],
      "tip": "Ojo: usa la búsqueda de imágenes de Google, así que depende de ese servicio."
@@ -1805,7 +1805,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=Helium314/HeliBoard"
+       "https://github.com/Helium314/HeliBoard"
       ]
      ],
      "tip": "No trae escritura por deslizamiento: necesita una librería aparte, porque no hay una de código abierto compatible.",
@@ -1818,7 +1818,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=florisboard/florisboard"
+       "https://github.com/florisboard/florisboard"
       ]
      ],
      "tip": "Sigue en desarrollo activo y puede tener fallos.",
@@ -1831,7 +1831,7 @@
      "links": [
       [
        "Komi Store",
-       "https://github-store.org/app?repo=rkkr/simple-keyboard"
+       "https://github.com/rkkr/simple-keyboard"
       ]
      ],
      "tip": "No tiene emojis, GIFs, corrector ni escritura por deslizamiento.",

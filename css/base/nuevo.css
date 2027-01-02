@@ -54,7 +54,7 @@ html:not(.ny27) #pet .pa>svg:not(.f-vieja),html:not(.ny27) #pet .ps>.f-nueva{dis
 .ny27[data-theme="dark"] #pet .ps{margin-top:0}
 
 /* ---------- repisa de carpetas (móvil): dos filas que se deslizan de lado ---------- */
-html.ny27:not(.dsk):not(.srch) #desk{display:grid;grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:calc((100% - 56px) / 4.5);gap:14px 10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;margin:14px -14px 22px;padding:8px 16px 12px;scroll-padding-inline:16px}
+html.ny27:not(.dsk):not(.srch) #desk{display:grid;grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:max(76px,calc((100% - 56px) / 4.5));gap:14px 10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;margin:14px -14px 22px;padding:8px 16px 12px;scroll-padding-inline:16px}
 html.ny27:not(.dsk) #desk::-webkit-scrollbar{display:none}
 html.ny27:not(.dsk) #desk .di{--u:2px;--bc:transparent;transform:none;padding:4px 0;gap:4px;min-width:0;scroll-snap-align:start;background:none;box-shadow:none}
 html.ny27:not(.dsk) #desk .di::after{display:none}

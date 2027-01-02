@@ -53,7 +53,8 @@ function hscroll(el) {
 }
 
 export function iniciar() {
-  $$(".bdg span").forEach((x) => {
+  /* sin contar las copias de Novedades, Favoritas y Packs */
+  $$("section.cat:not(#favs):not(#news):not(#packs) .bdg span").forEach((x) => {
     const t = x.textContent;
     cuentaPorEtiqueta[t] = (cuentaPorEtiqueta[t] || 0) + 1;
   });

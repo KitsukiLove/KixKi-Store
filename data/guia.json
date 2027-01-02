@@ -284,5 +284,16 @@
   "Truecaller": [
    "Alternate"
   ]
- }
+ },
+ "buscar": [
+  {"alias": ["netflix", "disney", "prime video"], "apps": [], "nota": ["No tengo un reemplazo para eso en la tienda.", "There is no replacement for that in the store."]},
+  {"alias": ["instagram", "tiktok", "facebook"], "apps": [], "nota": ["No tengo un reemplazo para eso en la tienda.", "There is no replacement for that in the store."]},
+  {"alias": ["antivirus", "virus", "malware"], "apps": ["Universal Installer", "Exodus"], "solo": true, "nota": ["No tengo un antivirus. Estas ayudan a revisar apps: APK con VirusTotal y rastreadores.", "There is no antivirus. These help you check apps: APKs with VirusTotal, and trackers."]},
+  {"alias": ["anuncios", "bloqueador de anuncios", "adblock", "ad blocker", "publicidad"], "apps": ["Morphe", "Solipsism Browser", "LibreWolf"], "solo": true, "nota": ["No hay un bloqueador para todo el celular. Estas quitan anuncios en lo suyo.", "There is no system-wide blocker. These remove ads in their own area."]},
+  {"alias": ["grabar pantalla", "grabadora de pantalla", "screen recorder"], "apps": [], "solo": true, "nota": ["Todavía no tengo una grabadora de pantalla.", "There is no screen recorder yet."]},
+  {"alias": ["descargar videos", "descargar video", "descargar musica"], "apps": ["YTDLnis", "Seal", "Mornye"], "titulo": ["Para descargar:", "To download:"]},
+  {"alias": ["google keep", "notion"], "apps": ["Obsidian", "Markor"], "titulo": ["Para tus notas:", "For your notes:"]},
+  {"alias": ["maps"], "apps": ["CoMaps"], "titulo": ["Para mapas:", "For maps:"]},
+  {"alias": ["word", "excel", "powerpoint", "office"], "apps": ["LibreOffice", "Gander"], "titulo": ["Para documentos:", "For documents:"]}
+ ]
 }
