@@ -21,6 +21,15 @@ export function iniciar() {
     },
     { hid: 1, big: 1 }
   );
+  definir(
+    "toques",
+    "star",
+    "e",
+    ["Letrero viviente", "Living sign"],
+    ["Toca el logo en las 7 estaciones y en el fondo de Año Nuevo.", "Tap the logo in all 7 seasons and the New Year background."],
+    () => false,
+    { big: 1 }
+  );
   /* — Año Nuevo (súper especial, oculto): lo marca js/fiestas/anonuevo.js — */
   definir(
     "anonuevo",

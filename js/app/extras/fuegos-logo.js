@@ -79,5 +79,5 @@ function lanzar(logo) {
 
 export function iniciar() {
   const logo = $(".lw");
-  logo.addEventListener("click", () => lanzar(logo));
+  logo.addEventListener("click", () => logo.dataset.k === "fiesta27" && lanzar(logo));
 }

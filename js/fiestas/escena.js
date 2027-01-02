@@ -108,6 +108,7 @@ const TONOS = [
 function ventana(g, capa, apagada, x, y, w, h) {
   const encendida = R() < (capa ? 0.55 : 0.21);
   caja(g, encendida && !capa ? "#ffd45e" : apagada, x, y, w, h);
+  if (capa) (capa.canvas.v ||= []).push([x, y, w, h]);
   if (encendida && capa) caja(capa, "#ffd45e", x, y, w, h);
 }
 
@@ -241,6 +242,8 @@ function primeraLinea(g, m) {
       const tono = tonos[(n + (corrido ? 1 : 0)) % tonos.length];
       bloque(g, x, y, ancho, h + 2, dx, 3, tono);
       /* este edificio tapa las luces de los que quedan detrás */
+      if (m.luzFrente?.canvas.v)
+        m.luzFrente.canvas.v = m.luzFrente.canvas.v.filter(([a, b]) => a < x + ancho && a > x - 2 && b < y - 4 ? false : true);
       m.luzFrente?.clearRect(Math.round(x) + Math.min(dx, 0) - 1, y - 4, Math.round(ancho) + Math.abs(dx) + 2, h);
       for (let j = y + 3; j < h - 2; j += 5)
         for (let i = x + 2; i <= x + ancho - 4; i += 4) ventana(g, m.luzFrente, tono.lado, i, j, 2, 2);

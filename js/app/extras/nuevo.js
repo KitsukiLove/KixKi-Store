@@ -10,6 +10,7 @@ import { iniciar as iniciar_fuegos } from "./fuegos-logo.js";
 import { iniciar as iniciar_bienvenida } from "./bienvenida27.js";
 import { iniciar as iniciar_cielo } from "./cielo27.js";
 import { iniciar as iniciar_cuenta } from "./cuenta27.js";
+import { iniciar as iniciar_toques } from "./toques-logo.js";
 import { diaNoche, dorados } from "./logo-temporada.js";
 
 const raiz = document.documentElement;
@@ -246,6 +247,7 @@ export function estrenarLogo() {
   if ($(".lw")) return;
   logoVivo();
   iniciar_fuegos();
+  iniciar_toques();
   iniciar_cielo();
 }
 

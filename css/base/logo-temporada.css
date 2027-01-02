@@ -44,9 +44,9 @@ html[data-theme="dark"] .deco .dia{display:none}
 @keyframes lt-late{from{transform:translate(0,.4px)}to{transform:translate(0,-.4px)}}
 
 /* ---------- fondo exclusivo 2027: de noche el letrero parpadea como neón ---------- */
-html.ny27.ny-fondo[data-theme="dark"] .lw{animation:lt-neon 3.2s steps(1) infinite}
+html.ny27.ny-fondo[data-theme="dark"] .lw{animation:lt-neon 7s steps(1) infinite}
 html.ny27.ny-fondo[data-theme="light"] .lw{filter:drop-shadow(2px 2px 0 #2b1a5e) drop-shadow(-1px -1px 0 #2b1a5e)}
-@keyframes lt-neon{0%{opacity:1}8%{opacity:.25}14%{opacity:1}22%{opacity:.35}30%,100%{opacity:1}}
+@keyframes lt-neon{0%{opacity:1}3%{opacity:.2}6%{opacity:1}9%{opacity:.35}12%,100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.deco .vuela,.deco .titila,.deco .cae,.deco .late,.deco .mece,html.ny27.ny-fondo[data-theme="dark"] .lw{animation:none}}
 
 /* en el celular: el texto lleva su placa para que la ciudad no lo tape; el botón del fondo va junto a los otros */
@@ -54,3 +54,17 @@ html.ny27.ny-fondo[data-theme="light"] .lw{filter:drop-shadow(2px 2px 0 #2b1a5e)
 html.ny-fondo-ok:not(.dsk) .nb-btns #fondo27-b{display:grid;place-items:center}
 html.ny-fondo-ok:not(.dsk) #nyf-b{display:none}
 html.ny-fondo:not(.dsk):not([data-style="xp"]) :is(.hero .sub,.hero .count){background:color-mix(in srgb,var(--surface) 92%,transparent);color:var(--ink);padding:6px 10px;border:2px solid var(--line)}
+
+/* de día: colores vivos con borde blanco de sticker para despegarse del fondo */
+html.ny27[data-theme="light"] .lw[data-k="navidad"]{--t-ink:#e4143c;--l-a:#ff4d63;--l-b:#a80c2e;--t-dot:#27c466;--l-c:#27c466;--l-d:#0d7a3a}
+html.ny27[data-theme="light"] .lw[data-k="invierno"]{--t-ink:#0a7cf0;--l-a:#35b6ff;--l-b:#0552b8;--t-dot:#7be0ff;--l-c:#7be0ff;--l-d:#1584c4}
+html.ny27[data-theme="light"] .lw[data-k="primavera"]{--t-ink:#f0228c;--l-a:#ff62b4;--l-b:#b80f68;--t-dot:#37d46a;--l-c:#37d46a;--l-d:#148a42}
+html.ny27[data-theme="light"] .lw[data-k="valle"]{--t-ink:#1f9e30;--l-a:#55d63c;--l-b:#14701f;--t-dot:#ffc414;--l-c:#ffc414;--l-d:#c07c00}
+html.ny27[data-theme="light"] .lw[data-k="verano"]{--t-ink:#ff6a00;--l-a:#ff9a14;--l-b:#d24a00;--t-dot:#00cfe0;--l-c:#00cfe0;--l-d:#00889c}
+html.ny27[data-theme="light"] .lw[data-k="otono"]{--t-ink:#e0500a;--l-a:#ff7a1a;--l-b:#a83400;--t-dot:#ffc01f;--l-c:#ffc01f;--l-d:#bf7800}
+html.ny27[data-theme="light"] .lw[data-k="halloween"]{--t-ink:#ff6a00;--l-a:#ff8c14;--l-b:#b83c00;--t-dot:#9b4dff;--l-c:#9b4dff;--l-d:#5c14c2}
+html.ny27[data-theme="light"] .lw[data-k="anonuevo"]{--t-ink:#e0148a;--l-a:#ff4fae;--l-b:#a8086a;--t-dot:#ffc414;--l-c:#ffc414;--l-d:#b87800}
+html.ny27[data-theme="light"] .lw[data-k="reyes"]{--t-ink:#7a30f0;--l-a:#a566ff;--l-b:#5010b8;--t-dot:#ffc414;--l-c:#ffc414;--l-d:#b87800}
+html.ny27[data-theme="light"] .lw[data-k="amor"]{--t-ink:#f0104c;--l-a:#ff4f78;--l-b:#b00434;--t-dot:#ff62c0;--l-c:#ff62c0;--l-d:#b81478}
+html.ny27[data-theme="light"] .lw[data-k="muertos"]{--t-ink:#e0148a;--l-a:#ff45a8;--l-b:#a8086a;--t-dot:#ff9a14;--l-c:#ff9a14;--l-d:#c45400}
+html.ny27[data-theme="light"]:not([data-style="xp"]) .lw[data-k] .wm{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 4px 0 rgb(43 26 94/.4))}

@@ -6,12 +6,12 @@ import { crearSonido } from "./sonido.js";
 const ON = "kixki-ny-fondo"; /* "1" puesto · "0" guardado; sin valor = aún no desbloqueado */
 const COLORES = ["#ffd45e", "#ff5fb0", "#7ee8fa", "#8bdc72", "#b39cf0", "#fff4d6"];
 const root = document.documentElement;
-let estado = null, caja, boton, lienzos, raf, sonido, animar, cohetes = [], chispas = [], proximo = 0, antes = 0, medida = "";
+let estado = null, caja, boton, lienzos, raf, sonido, animar, cohetes = [], chispas = [], proximo = 0, antes = 0, cambio = 0, medida = "";
 
 const css = `#nyf{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 #nyf canvas{position:absolute;left:-20px;top:0;image-rendering:pixelated}
 #nyf canvas.luz{transition:opacity .6s steps(5)}
-html[data-theme="dark"] #nyf canvas.luz{opacity:0}
+.ny-fondo #tg{display:none!important}
 #nyf-b{position:fixed;right:12px;bottom:60px;z-index:20;padding:6px 12px;background:#ffd45e;color:#2b1a5e;border:2px solid #2b1a5e;font:15px 'Pixelify Sans',monospace;cursor:pointer}
 .ny-fondo #desk button{color:#fffaf0;text-shadow:2px 2px 0 #160f38}`;
 
@@ -21,6 +21,16 @@ function cuadro(t) {
   const dt = Math.min(3, (t - antes) / 16.7);
   antes = t;
   animar(t);
+  if (t > cambio) {
+    cambio = t + 180 + Math.random() * 320;
+    for (const cv of [lienzos[3], lienzos[7]]) {
+      const v = cv.v?.[(Math.random() * cv.v.length) | 0];
+      if (!v) continue;
+      const g = cv.getContext("2d");
+      if (g.getImageData(v[0], v[1], 1, 1).data[3]) g.clearRect(...v);
+      else ((g.fillStyle = "#ffd45e"), g.fillRect(...v));
+    }
+  }
   const fx = lienzos[4];
   const f = fx.getContext("2d");
   const W = fx.width, H = fx.height, p = Math.round((pixel() * 2) / 3);
@@ -60,6 +70,8 @@ function dibujar() {
   const [c, l, m, lm, fx, v, fr, lf] = lienzos;
   /* en celular sobra un poco abajo: la barra del navegador cambia el alto al deslizar */
   const alto = innerHeight + (root.classList.contains("dsk") ? 0 : 90);
+  lm.v = [];
+  lf.v = [];
   animar = pintar([c, l, m, v, fr], innerWidth, alto, { balcon: false, luces: [lm, lf] });
   fx.width = innerWidth + 40;
   fx.height = alto;
@@ -80,6 +92,20 @@ function enMenu() {
   }
   b.textContent = "Fondo de Año Nuevo: " + (estado === "1" ? "sí" : "no");
 }
+
+/* en este fondo siempre es de noche; al quitarlo vuelve el tema que había */
+let temaAntes = null;
+function noche() {
+  const puesto = root.classList.contains("ny-fondo"), tema = root.getAttribute("data-theme");
+  if (puesto && tema !== "dark") {
+    temaAntes ??= tema;
+    root.setAttribute("data-theme", "dark");
+  } else if (!puesto && temaAntes) {
+    root.setAttribute("data-theme", temaAntes);
+    temaAntes = null;
+  }
+}
+new MutationObserver(noche).observe(root, { attributeFilter: ["data-theme", "class"] });
 
 function aplicar() {
   enMenu();
