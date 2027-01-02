@@ -68,3 +68,7 @@ html.ny27[data-theme="light"] .lw[data-k="reyes"]{--t-ink:#7a30f0;--l-a:#a566ff;
 html.ny27[data-theme="light"] .lw[data-k="amor"]{--t-ink:#f0104c;--l-a:#ff4f78;--l-b:#b00434;--t-dot:#ff62c0;--l-c:#ff62c0;--l-d:#b81478}
 html.ny27[data-theme="light"] .lw[data-k="muertos"]{--t-ink:#e0148a;--l-a:#ff45a8;--l-b:#a8086a;--t-dot:#ff9a14;--l-c:#ff9a14;--l-d:#c45400}
 html.ny27[data-theme="light"]:not([data-style="xp"]) .lw[data-k] .wm{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 4px 0 rgb(43 26 94/.4))}
+
+/* Valle: rosa claro como el de 2026, con borde morado para que resalte en el cielo azul */
+html.ny27[data-theme][data-theme] .lw[data-k="valle"]{--t-ink:#ff9fd0;--l-a:#ffd6ec;--l-b:#c2468a;--t-dot:#ffd45e;--l-c:#ffd6ec;--l-d:#c2468a}
+html.ny27[data-theme="light"]:not([data-style="xp"]) .lw[data-k="valle"] .wm{filter:drop-shadow(2px 0 0 #3b2480) drop-shadow(-2px 0 0 #3b2480) drop-shadow(0 -2px 0 #3b2480) drop-shadow(0 2px 0 #3b2480) drop-shadow(0 4px 0 rgb(43 26 94/.4))}
