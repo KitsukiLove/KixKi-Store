@@ -4,6 +4,7 @@
 */
 
 import { borrar, guardar, leer } from "../../core/store.js";
+import { setState } from "../catalogo/ventanas-cat.js";
 import {
   mosaico,
   callar,
@@ -63,6 +64,19 @@ function bloquear(velo) {
   return () => tipos.forEach((n) => removeEventListener(n, frenar, true));
 }
 
+/* cierra todo lo que tape la pelea: ventanas, carpetas, menú y búsqueda */
+function despejar() {
+  document.querySelectorAll("dialog[open]").forEach((d) => d.close());
+  document.querySelectorAll(".ovl:not([hidden]) .x[data-x]").forEach((b) => b.click());
+  document.querySelectorAll(".ovl, #boot, #sm").forEach((x) => (x.hidden = true));
+  const q = document.getElementById("q");
+  if (q?.value) {
+    q.value = "";
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  document.querySelectorAll(".cat:not(.min)").forEach((c) => setState(c, "min"));
+}
+
 async function regreso(velo, cubierto) {
   const kx = crearKixki(velo);
   const jefe = crearMonstruo(velo);
@@ -101,6 +115,7 @@ async function correr(esRevancha) {
   velo.id = "v26";
   raiz.classList.add("v26on");
   if (window.KXPET) KXPET.hold = true;
+  despejar();
   scrollTo({ top: 0, behavior: "instant" });
   const soltar = bloquear(velo);
   document.activeElement?.blur?.();

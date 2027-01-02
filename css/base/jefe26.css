@@ -1,6 +1,8 @@
 /* ---------- 2026.exe · la pelea ---------- */
 #v26{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;font-family:"Pixelify Sans",monospace}
 html.v26on #kixki,html.v26on #pet{visibility:hidden}
+/* ninguna ventana que salga a media pelea puede taparla */
+html.v26on .ovl,html.v26on .xg,html.v26on .xg-scrim{display:none}
 .v26-telon{position:absolute;inset:-30px;pointer-events:auto;background:#0d0620b3}
 .v26-actor,.v26-trozo,.v26-pum,.v26-globo,.v26-astilla{position:absolute;left:0;top:0}
 .v26-jefe,.v26-o{transition:translate .5s steps(10)}
